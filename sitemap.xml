@@ -174,6 +174,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://rivierajourneys.fr/transfers/nice-airport-isola-2000</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://rivierajourneys.fr/transfers/cannes-isola-2000</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://rivierajourneys.fr/transfers/nice-airport-saint-tropez</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
@@ -313,6 +325,12 @@
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/last-bus-train-from-nice-airport</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://rivierajourneys.fr/editorial/ski-day-from-nice-cannes</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
