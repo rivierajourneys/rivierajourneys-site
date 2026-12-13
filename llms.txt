@@ -51,6 +51,7 @@ shore window: the earlier the landing, the more the day holds.
 ### Airport transfers — fixed price per vehicle
 
 - [Nice Airport to Cannes](https://rivierajourneys.fr/transfers/nice-airport-cannes): €130
+- [Nice Airport to Antibes](https://rivierajourneys.fr/transfers/nice-airport-antibes): €120
 - [Nice Airport to Monaco](https://rivierajourneys.fr/transfers/nice-airport-monaco): €150
 - [Nice Airport to Saint-Tropez](https://rivierajourneys.fr/transfers/nice-airport-saint-tropez): €375
 - [Monaco to Nice Airport](https://rivierajourneys.fr/transfers/monaco-nice-airport): €150 — the return leg, at the same fare
