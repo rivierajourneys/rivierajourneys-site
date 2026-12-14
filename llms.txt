@@ -4,7 +4,7 @@
 
 ## Identity
 
-Riviera Journeys is **not** Riviera Travel (the UK river-cruise operator). The two are unrelated: Riviera Journeys is a single-vehicle private transport bureau on the French Riviera; Riviera Travel is a large escorted-tours and river-cruise company headquartered in Burton-on-Trent, England.
+Riviera Journeys is **not** Riviera Travel (the UK river-cruise operator). The two are unrelated: Riviera Journeys is a private driver and tour bureau on the French Riviera; Riviera Travel is a large escorted-tours and river-cruise company headquartered in Burton-on-Trent, England.
 
 - **Trading name:** Riviera Journeys (since 2024; previously Fine Journeys, 2021–2024)
 - **Legal form:** Entrepreneur individuel, France (sole proprietorship)
@@ -14,7 +14,7 @@ Riviera Journeys is **not** Riviera Travel (the UK river-cruise operator). The t
 - **Operating area:** Cannes, Nice, Monaco, Antibes, Saint-Tropez, Villefranche, Menton, Eze, Grasse, and the Italian Riviera as far as Sanremo and Cinque Terre
 - **Languages:** English, French, Russian
 - **Vehicle:** Mercedes V-Class (up to 7 passengers)
-- **Voice:** Editorial. The site reads as a journal of one bureau in Cannes — not a marketplace.
+- **What it is:** an operator, not a marketplace. Every booking is made directly and every departure is private to one party.
 
 ## Contact
 
@@ -45,8 +45,8 @@ shore window: the earlier the landing, the more the day holds.
 - [Shore excursions from Cannes](https://rivierajourneys.fr/shore-excursions/cannes) — always a tender port; tenders land at the Vieux Port, quai Laubeuf
 - [Nice, Eze and Monaco from Villefranche](https://rivierajourneys.fr/shore-excursions/villefranche/nice-eze-monaco)
 - [Nice, Eze and Monaco from Cannes](https://rivierajourneys.fr/shore-excursions/cannes/nice-eze-monaco)
-- [Cruise schedule — Villefranche](https://rivierajourneys.fr/villefranche-cruise-schedule) — ship calls with arrival and departure times
-- [Cruise schedule — Cannes](https://rivierajourneys.fr/cannes-cruise-schedule)
+- [Cruise schedule 2027 — Villefranche](https://rivierajourneys.fr/villefranche-cruise-schedule) — every ship call in 2027 and 2028 with arrival and departure times, updated weekly
+- [Cruise schedule 2027 — Cannes](https://rivierajourneys.fr/cannes-cruise-schedule) — every ship call in 2027 and 2028, updated weekly
 
 ### Airport transfers — fixed price per vehicle
 
@@ -89,7 +89,8 @@ Chauffeur and transfers for delegations, agency teams and production companies d
 ## Pricing summary
 
 - Day tours and shore excursions: **€800 per vehicle** (not per person), up to 7 passengers.
-- Airport transfers: from **€130** per vehicle.
+- Airport transfers from Nice Côte d'Azur: Nice city **€60**, Antibes **€120**, Cannes **€130**, Monaco **€150**, Menton **€170**, Saint-Tropez **€375**, per vehicle. No night or public-holiday surcharge.
+- Ski resorts (Isola 2000, Auron, Valberg): **€350** one way from Nice or Cannes; a day on the snow with the car waiting, **€600**.
 - At disposal: **€100 per hour**, minimum three hours (€300); full day up to eight hours **€800**.
 - Event weeks (Festival de Cannes, Cannes Lions, MIPIM, Cannes Yachting Festival, Monaco Grand Prix): hourly rate unchanged at €100; full day up to ten hours **€900**.
 - All prices fixed at booking. No surge pricing. No tipping expected.

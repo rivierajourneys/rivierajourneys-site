@@ -87,3 +87,15 @@
     })();
 
 })();
+
+/* Pricing tables on phones: mark tables whose third column is the constant "up to 7" one (see nav.css) */
+(function(){
+  function mark(){
+    var ts=document.querySelectorAll('table.pricing-table');
+    for(var i=0;i<ts.length;i++){
+      var th=ts[i].querySelectorAll('th');
+      if(th.length===4&&/passengers|group size|capacity/i.test(th[2].textContent)) ts[i].classList.add('pt-compact');
+    }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mark); else mark();
+})();

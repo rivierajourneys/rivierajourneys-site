@@ -93,3 +93,14 @@
 .mobile-menu-cta:hover{background:var(--terra)}
 /* Enquire button — override link padding reset */
 .nav-links>li>a.nav-cta{padding:11px 28px!important;height:auto!important;line-height:normal!important;margin-left:14px!important;font-size:10px!important}
+
+/* Pricing tables on phones: drop the column that says "up to 7" on every row, so headers and prices fit */
+@media(max-width:600px){
+  .pricing-table.pt-compact{table-layout:auto!important}
+  .pricing-table.pt-compact th:nth-child(3),.pricing-table.pt-compact td:nth-child(3),.pricing-table.pt-compact col:nth-child(3){display:none}
+  .pricing-table.pt-compact th,.pricing-table.pt-compact td{padding-left:10px!important;padding-right:10px!important}
+  .pricing-table.pt-compact th:last-child,.pricing-table.pt-compact td:last-child{white-space:nowrap}
+  .pricing-table:not(.pt-compact){table-layout:auto!important}
+  .pricing-table:not(.pt-compact) th,.pricing-table:not(.pt-compact) td{padding-left:8px!important;padding-right:8px!important}
+  .pricing-table:not(.pt-compact) td:last-child,.pricing-table:not(.pt-compact) td:last-child a{white-space:normal!important;letter-spacing:.08em!important}
+}
