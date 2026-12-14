@@ -762,7 +762,7 @@ a { text-decoration: none; color: inherit; }
   font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1;
   letter-spacing: -.012em; color: var(--warm);
 }
-.week-media { position: relative; aspect-ratio: 9/16; overflow: hidden; background: var(--deep); }
+.week-media { position: relative; aspect-ratio: 9/16; overflow: hidden; background: var(--parch); }
 .week-media video, .week-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .week-sound { position: absolute; left: 14px; bottom: 14px; z-index: 2; font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; color: var(--warm); background: var(--bone); border: 0; padding: 10px 14px; cursor: pointer; }
 .week-sound:hover { background: var(--sand); }
@@ -826,10 +826,11 @@ html.js .hero h1 .h1-line + .h1-line > * { animation-delay: .5s; }
 html.js .rv-h > span { transform: translateY(110%); transition: transform 1.1s var(--slow); }
 html.js .rv-h.visible > span { transform: translateY(0); }
 
-html.js .rv-img { clip-path: inset(0 0 100% 0); transition: clip-path 1.5s var(--slow); }
-html.js .rv-img img, html.js .rv-img video { transform: scale(1.1); transition: transform 2.2s var(--slow); }
-html.js .rv-img.visible { clip-path: inset(0 0 0 0); }
-html.js .rv-img.visible img, html.js .rv-img.visible video { transform: scale(1); }
+/* the clip sits on the media, never on the observed box: a clipped box is never 'intersecting' */
+html.js .rv-img > img, html.js .rv-img > video { clip-path: inset(0 0 100% 0); transform: scale(1.1); transition: clip-path 1.5s var(--slow), transform 2.2s var(--slow); }
+html.js .rv-img.visible > img, html.js .rv-img.visible > video { clip-path: inset(0 0 0 0); transform: scale(1); }
+html.js .rv-img > .week-sound { opacity: 0; transition: opacity .6s var(--slow) 1s; }
+html.js .rv-img.visible > .week-sound { opacity: 1; }
 
 html.js .rv-zoom .featured-img { transform: scale(1.08); transition: transform 2.6s var(--slow); }
 html.js .rv-zoom.visible .featured-img { transform: scale(1); }
@@ -844,7 +845,8 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
 
 @media (prefers-reduced-motion: reduce) {
   html.js .hero h1 .h1-line > *, html.js .rv-h > span, html.js .rv-img img, html.js .rv-img video, html.js .rv-zoom .featured-img, html.js .rv-stagger > * { transform: none; opacity: 1; animation: none; transition: none; }
-  html.js .rv-img { clip-path: none; transition: none; }
+  html.js .rv-img > img, html.js .rv-img > video { clip-path: none; }
+  html.js .rv-img > .week-sound { opacity: 1; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-photo img { animation: none; }
 }
@@ -1316,7 +1318,7 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
         if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}
         else{v.pause()}
       });
-    },{threshold:.35}).observe(v);
+    },{threshold:.35}).observe(v.parentElement);
   }
   b.addEventListener('click',function(){
     v.muted=!v.muted;
