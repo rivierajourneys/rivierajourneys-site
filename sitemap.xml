@@ -295,19 +295,19 @@
   <!-- ── Editorial / Roadbook ───────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/editorial</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/villefranche-cruise-port-guide</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/cannes-cruise-port-guide</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -324,14 +324,20 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://rivierajourneys.fr/editorial/cannes-congress-calendar-2027</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://rivierajourneys.fr/editorial/last-bus-train-from-nice-airport</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/ski-day-from-nice-cannes</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
