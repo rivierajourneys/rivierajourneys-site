@@ -884,7 +884,11 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
   .answer-p { font-size: 18px; }
   .week-inner { grid-template-columns: 1fr; padding: 56px 24px 64px; gap: 36px; }
   .week-item:hover { padding-left: 0; }
-  .week-figure { max-width: 320px; }
+  .featured-img { aspect-ratio: auto; height: 620px; }
+  .featured-content { padding: 26px 24px 30px; grid-template-rows: auto 1fr auto auto auto; }
+  .featured-content > .featured-h2 { position: static; transform: none; width: auto; max-width: none; text-align: left; grid-row: 3; align-self: end; margin: 0 0 14px; }
+  .featured-content > .featured-dek { grid-row: 4; font-size: 14.5px; line-height: 1.6; }
+  .featured-content > .featured-meta { grid-row: 5; margin-top: 16px; }
   .prices { padding: 56px 24px 72px; }
   .price-table td { font-size: 14.5px; padding: 14px 0; }
   .price-table td:last-child { font-size: 18px; padding-left: 12px; }
