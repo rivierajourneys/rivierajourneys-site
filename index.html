@@ -9,12 +9,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Analytics + Cookie Consent (Consent Mode v2) -->
 <script src="/cookie-consent.js" defer></script>
-<title>Riviera Journeys — Private Tours from Cannes</title>
-<meta name="description" content="Private day tours and shore excursions along the French and Italian Riviera. Mercedes V-Class, up to seven passengers. From Cannes, Nice and Villefranche.">
+<title>Riviera Journeys — Private Tours, Transfers &amp; Driver in Cannes</title>
+<meta name="description" content="Transfers from €60, car with driver €100 an hour, private day tours and shore excursions €800 per vehicle. Cannes, Nice, Villefranche, Monaco.">
 <link rel="canonical" href="https://rivierajourneys.fr">
 
-<meta property="og:title" content="Riviera Journeys — Private Tours from Cannes">
-<meta property="og:description" content="Private day tours, shore excursions and transfers along the French &amp; Italian Riviera.">
+<meta property="og:title" content="Riviera Journeys — Private Tours, Transfers &amp; Driver in Cannes">
+<meta property="og:description" content="Private transfers, a car with driver by the hour, and private day tours on the French Riviera. Fixed prices per vehicle.">
 <meta property="og:url" content="https://rivierajourneys.fr">
 <meta property="og:image" content="https://rivierajourneys.fr/photos/og-home.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -24,7 +24,7 @@
 <meta property="og:site_name" content="Riviera Journeys">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Riviera Journeys">
-<meta name="twitter:description" content="Private day tours along the French &amp; Italian Riviera.">
+<meta name="twitter:description" content="Private transfers, a car with driver, and day tours on the French Riviera.">
 <meta name="twitter:image" content="https://rivierajourneys.fr/photos/og-home.jpg">
 
 
@@ -252,125 +252,6 @@ a { text-decoration: none; color: inherit; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
 /* ═══════════════════════════════════════════════════════════
-   LEDE — Kinfolk about-section architecture
-   Big main · small body bottom-right · 2 photo cards w/ Jost titles
-   ═══════════════════════════════════════════════════════════ */
-.lede {
-  padding: 96px 64px 80px;
-  max-width: 1320px;
-  margin: 0 auto;
-}
-.lede-grid {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: 32px;
-  row-gap: 32px;
-  align-items: start;
-  margin-bottom: 72px;
-}
-.lede-main {
-  grid-column: 3 / span 8;
-  font-family: var(--body);
-  font-weight: 400;
-  font-size: clamp(15px, 1.3vw, 19px);
-  line-height: 1.5;
-  letter-spacing: -.003em;
-  color: var(--warm);
-  text-align: left;
-  margin: 0;
-}
-.lede-main em { font-style: italic; color: var(--stone); }
-.lede-side {
-  grid-column: 7 / span 4;
-  display: flex; flex-direction: column;
-  gap: 28px;
-  padding-top: 4px;
-}
-.lede-side-text {
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--warm);
-  margin: 0;
-}
-.lede-side-link {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .26em;
-  text-transform: uppercase;
-  color: var(--terra);
-  display: inline-flex; align-items: center; gap: 12px;
-  transition: gap .35s, color .35s;
-}
-.lede-side-link:hover { gap: 18px; color: var(--warm); }
-.lede-side-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; transition: transform .35s; }
-.lede-side-link:hover svg { transform: translateX(4px); }
-
-/* — 2 Kinfolk-style photo cards — */
-.lede-photos {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 32px;
-  align-items: start;
-}
-.lede-photo {
-  display: block;
-  text-decoration: none; color: inherit;
-}
-/* — left card: tall portrait photo — */
-.lede-photo.tall .lede-photo-img {
-  aspect-ratio: 1/1;
-}
-/* — right card: shorter landscape photo — */
-.lede-photo.short .lede-photo-img {
-  aspect-ratio: 3/2;
-}
-.lede-photo-img {
-  overflow: hidden;
-  background: var(--paper-2);
-  margin-bottom: 22px;
-}
-.lede-photo-img img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform .8s var(--slow);
-}
-.lede-photo:hover .lede-photo-img img { transform: scale(1.03); }
-.lede-photo-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -.008em;
-  color: var(--warm);
-  margin-bottom: 8px;
-  transition: color .3s;
-}
-.lede-photo-title em { font-style: italic; color: var(--stone); }
-.lede-photo:hover .lede-photo-title { color: var(--terra); }
-.lede-photo-sub {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--stone);
-}
-.lede-photo-sub-text { flex: 1; }
-.lede-photo-sub-price {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 16px;
-  color: var(--terra);
-  white-space: nowrap;
-  letter-spacing: -.005em;
-}
-
-/* ═══════════════════════════════════════════════════════════
    FEATURED — large image + headline + 1 paragraph + book link
    The single big "story" of the page. Drives commerce subtly.
    ═══════════════════════════════════════════════════════════ */
@@ -481,124 +362,6 @@ a { text-decoration: none; color: inherit; }
 .featured-cta:hover svg { transform: translateX(4px); }
 
 /* ═══════════════════════════════════════════════════════════
-   TOUR-INDEX — Kinfolk's "Latest Stories" pattern
-   3 columns of journal-cards: photo · category · title · 1 line · link
-   This IS the commerce, presented as editorial.
-   ═══════════════════════════════════════════════════════════ */
-.tour-index {
-  padding: 80px 64px 128px;
-  max-width: 1380px;
-  margin: 0 auto;
-  border-top: .5px solid var(--rule);
-}
-.tour-index-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 72px;
-  padding-top: 56px;
-  flex-wrap: wrap;
-  gap: 16px;
-}
-.tour-index-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(28px, 2.6vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -.012em;
-  color: var(--warm);
-}
-.tour-index-h2 em { font-style: italic; color: var(--stone); }
-.tour-index-link {
-  font-family: var(--sans);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--terra);
-  display: inline-flex; align-items: center; gap: 12px;
-  transition: gap .35s;
-}
-.tour-index-link:hover { gap: 18px; }
-.tour-index-link svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
-
-.tour-grid {
-  column-count: 2;
-  column-gap: 40px;
-}
-.tour-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  break-inside: avoid;
-  margin-bottom: 80px;
-}
-/* Left column: square / Right column: landscape 3:2 */
-.tour-card.square .tour-card-img-wrap { aspect-ratio: 1/1; }
-.tour-card.landscape .tour-card-img-wrap { aspect-ratio: 3/2; }
-.tour-card-img-wrap {
-  position: relative;
-  overflow: hidden;
-  background: var(--paper-2);
-  margin-bottom: 24px;
-}
-.tour-card-img-wrap img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  transition: transform .9s var(--slow);
-}
-.tour-card:hover .tour-card-img-wrap img { transform: scale(1.04); }
-.tour-card-rubric {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 14px;
-}
-.tour-card-rubric .sep { margin: 0 8px; color: var(--stone); }
-.tour-card-title {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -.008em;
-  color: var(--warm);
-  margin-bottom: 12px;
-  transition: color .3s;
-}
-.tour-card-title em { font-style: italic; color: var(--stone); }
-.tour-card:hover .tour-card-title { color: var(--terra); }
-.tour-card-dek {
-  font-family: var(--sans);
-  font-weight: 400;
-  font-size: 13.5px;
-  line-height: 1.6;
-  color: var(--slate);
-  margin-bottom: 18px;
-  max-width: 380px;
-}
-.tour-card-foot {
-  display: flex; justify-content: space-between; align-items: baseline;
-  padding-top: 14px;
-  border-top: .5px solid var(--rule);
-}
-.tour-card-price {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 16px;
-  color: var(--warm);
-}
-.tour-card-price em { font-style: italic; color: var(--stone); font-size: 15px; }
-.tour-card-action {
-  font-family: var(--sans);
-  font-size: 10px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-  display: inline-flex; align-items: center; gap: 8px;
-  transition: gap .35s;
-}
-.tour-card:hover .tour-card-action { gap: 12px; }
-
-
-/* ═══════════════════════════════════════════════════════════
    SERVICES — index of categories, kinfolk Issue contents
    Horizontal list with rubric/headline/note/aside
    ═══════════════════════════════════════════════════════════ */
@@ -689,77 +452,6 @@ a { text-decoration: none; color: inherit; }
   font-size: 10px; font-weight: 500;
   letter-spacing: .26em; text-transform: uppercase;
   color: var(--terra);
-}
-
-/* ═══════════════════════════════════════════════════════════
-   FIELD — full-bleed strip of latest photographs (Instagram)
-   Kinfolk's photo essay rhythm
-   ═══════════════════════════════════════════════════════════ */
-.field {
-  padding: 80px 64px 128px;
-  max-width: 1380px;
-  margin: 0 auto;
-  border-top: .5px solid var(--rule);
-}
-.field-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: 56px;
-  padding-top: 56px;
-  flex-wrap: wrap; gap: 16px;
-}
-.field-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(28px, 2.6vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -.012em;
-  color: var(--warm);
-}
-.field-h2 em { font-style: italic; color: var(--stone); }
-.field-handle {
-  font-family: var(--sans);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--stone);
-  display: inline-flex; align-items: center; gap: 12px;
-  transition: color .3s, gap .3s;
-}
-.field-handle:hover { color: var(--terra); gap: 18px; }
-.field-handle svg { width: 14px; height: 14px; stroke: currentColor; fill: none; }
-.field-strip {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 16px;
-}
-.field-plate {
-  display: block;
-  text-decoration: none; color: inherit;
-}
-.field-plate-img {
-  aspect-ratio: 3/4;
-  overflow: hidden;
-  background: var(--paper-2);
-  margin-bottom: 12px;
-}
-.field-plate-img img {
-  width: 100%; height: 100%; object-fit: cover;
-  transition: transform .9s var(--slow);
-}
-.field-plate:hover .field-plate-img img { transform: scale(1.04); }
-.field-plate-cap {
-  font-family: var(--body); font-style: italic;
-  font-weight: 400; font-size: 13px;
-  line-height: 1.5;
-  color: var(--slate);
-  margin-bottom: 4px;
-}
-.field-plate-loc {
-  font-family: var(--sans);
-  font-size: 9.5px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--stone);
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -884,74 +576,6 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* ═══════════════════════════════════════════════════════════
-   NEWSLETTER — Kinfolk's quiet "never miss out" line
-   ═══════════════════════════════════════════════════════════ */
-.newsletter {
-  padding: 96px 64px;
-  max-width: 760px;
-  margin: 0 auto;
-  text-align: center;
-  border-top: .5px solid var(--rule);
-}
-.nl-rubric {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 24px;
-}
-.nl-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(26px, 2.5vw, 34px);
-  line-height: 1.15;
-  letter-spacing: -.01em;
-  color: var(--warm);
-  margin-bottom: 32px;
-}
-.nl-h2 em { font-style: italic; color: var(--stone); }
-.nl-form {
-  display: flex;
-  border-bottom: .5px solid var(--warm);
-  padding-bottom: 12px;
-  max-width: 480px;
-  margin: 0 auto 18px;
-  align-items: baseline;
-}
-.nl-input {
-  flex: 1;
-  font-family: var(--body);
-  font-weight: 400; font-size: 16px;
-  color: var(--warm);
-  background: transparent;
-  border: none;
-  outline: none;
-  padding: 4px 0;
-  text-align: left;
-}
-.nl-input::placeholder { color: var(--stone); font-style: italic; }
-.nl-submit {
-  font-family: var(--sans);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--terra);
-  background: transparent; border: none;
-  cursor: pointer;
-  padding: 4px 0 4px 16px;
-  transition: color .3s, letter-spacing .35s;
-}
-.nl-submit:hover { color: var(--warm); letter-spacing: .3em; }
-.nl-promise {
-  font-family: var(--body); font-style: italic;
-  font-weight: 400; font-size: 13px;
-  color: var(--stone);
-  line-height: 1.6;
-  max-width: 480px;
-  margin: 0 auto;
-}
-.nl-promise a { color: var(--terra); border-bottom: .5px solid var(--terra); }
-
-/* ═══════════════════════════════════════════════════════════
    COLOPHON — minimal black footer, kinfolk-grade restraint
    ═══════════════════════════════════════════════════════════ */
 .colophon {
@@ -1020,22 +644,10 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 1100px) {
   .hero-title-block, .hero-actions-block { padding: 0 40px; }
   .hero-actions-block { padding-bottom: 48px; }
-  .lede { padding: 80px 40px 64px; }
-  .lede-grid { column-gap: 24px; row-gap: 24px; margin-bottom: 56px; }
-  .lede-main { grid-column: 1 / span 12; font-size: clamp(17px, 1.8vw, 20px); }
-  .lede-side { grid-column: 6 / span 7; gap: 20px; }
-  .lede-side-text { font-size: 13px; }
-  .lede-photos { gap: 24px; }
-  .lede-photo-title { font-size: 17px; }
   .featured-content { padding-left: 40px; padding-right: 40px; }
-  .tour-index { padding: 64px 40px 96px; }
-  .tour-grid { gap: 56px 32px; }
   .services { padding: 80px 40px 96px; }
-  .field { padding: 64px 40px 96px; }
-  .field-strip { grid-template-columns: repeat(3, 1fr); gap: 24px; }
   .quote { padding: 96px 40px; }
   .faq { padding: 80px 40px 96px; }
-  .newsletter { padding: 80px 40px; }
   .colophon { padding: 80px 40px 36px; }
   .colophon-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
 }
@@ -1052,14 +664,6 @@ a { text-decoration: none; color: inherit; }
   .hero-meta { gap: 6px 14px; margin-bottom: 24px; }
   .btn-sand, .btn-ghost { padding: 14px 24px; font-size: 10.5px; letter-spacing: .22em; }
   
-  .lede { padding: 64px 24px 48px; }
-  .lede-grid { display: block; margin-bottom: 56px; }
-  .lede-main { font-size: clamp(16px, 4.2vw, 19px); margin-bottom: 28px; }
-  .lede-side { padding-top: 0; }
-  .lede-side-text { font-size: 13.5px; max-width: 100%; }
-  .lede-photos { grid-template-columns: 1fr; gap: 32px; }
-  .lede-photo-title { font-size: 17px; }
-  .lede-photo-img { aspect-ratio: 4/3; }
   
   .featured { padding: 64px 0 96px; }
   .featured-img { aspect-ratio: 4/5; }
@@ -1073,11 +677,6 @@ a { text-decoration: none; color: inherit; }
   .featured-dek { font-size: 17px; }
   .featured-meta { flex-direction: column; gap: 18px; }
   
-  .tour-index { padding: 56px 24px 80px; }
-  .tour-index-head { margin-bottom: 56px; padding-top: 40px; }
-  .tour-grid { grid-template-columns: 1fr; gap: 56px; }
-  .tour-card.square .tour-card-img-wrap, .tour-card.landscape .tour-card-img-wrap { aspect-ratio: 4/3; }
-  .tour-card-title { font-size: 22px; }
   
   .services { padding: 64px 24px 80px; }
   .services-head { padding-top: 40px; margin-bottom: 56px; }
@@ -1086,9 +685,6 @@ a { text-decoration: none; color: inherit; }
   .service-row:hover { padding-left: 0; padding-right: 0; }
   .service-headline { font-size: 20px; }
   
-  .field { padding: 56px 24px 80px; }
-  .field-head { padding-top: 40px; margin-bottom: 48px; flex-direction: column; align-items: flex-start; }
-  .field-strip { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   
   .quote { padding: 80px 24px; }
   .quote-body { font-size: 17px; }
@@ -1098,10 +694,6 @@ a { text-decoration: none; color: inherit; }
   .faq-q-text { font-size: 17px; }
   .faq-q { padding: 24px 0; }
   
-  .newsletter { padding: 64px 24px; }
-  .nl-form { flex-direction: column; align-items: stretch; gap: 16px; padding-bottom: 0; border: none; }
-  .nl-input { border-bottom: .5px solid var(--warm); padding: 12px 0; }
-  .nl-submit { align-self: flex-end; padding: 12px 0; }
   
   .colophon { padding: 64px 24px 28px; }
   .colophon-grid { grid-template-columns: 1fr; gap: 36px; }
@@ -1113,12 +705,169 @@ a { text-decoration: none; color: inherit; }
 
 @media (max-width: 480px) {
   .hero-h1 { font-size: 42px; }
-  .field-strip { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HOME v2 (December 2026) — one-screen hero, answer, this week,
+   prices, reviews, roadbook. Tokens, fonts and cursor unchanged.
+   ═══════════════════════════════════════════════════════════ */
+.hero { height: 100vh; height: 100svh; min-height: 620px; }
+.hero-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 0 96px 56px; }
+.hero-title-block, .hero-actions-block { position: static; padding: 0; }
+.hero-title-block { margin-bottom: 28px; }
+.hero h1 { font-size: clamp(40px, 4.6vw, 76px); }
+.hero-prices {
+  font-family: var(--serif); font-weight: 400;
+  font-size: clamp(18px, 1.7vw, 24px); line-height: 1.35;
+  color: var(--bone);
+  margin-bottom: 14px;
+  opacity: 0; animation: fadeUp .7s var(--slow) .55s forwards;
+}
+.hero-prices span { white-space: nowrap; }
+.hero-prices i { font-style: normal; color: rgba(196,170,130,.7); padding: 0 10px; }
+
+.answer { padding: 88px 64px 80px; max-width: 1180px; margin: 0 auto; }
+.answer-grid { display: grid; grid-template-columns: 7fr 4fr; gap: 72px; align-items: start; }
+.answer-rubric, .week-rubric, .prices-rubric, .more-rubric, .roadbook-rubric {
+  font-family: var(--sans); font-size: 11px; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--terra);
+  margin-bottom: 24px;
+}
+.answer-p {
+  font-family: var(--body); font-weight: 400;
+  font-size: clamp(18px, 1.55vw, 22px); line-height: 1.55;
+  letter-spacing: -.003em; color: var(--warm);
+}
+.answer-p + .answer-p { margin-top: 18px; font-size: 17px; color: var(--slate); }
+.answer-link, .section-link {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
+  font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+  letter-spacing: .22em; text-transform: uppercase; color: var(--warm);
+  border-bottom: .5px solid var(--warm); padding-bottom: 4px;
+  transition: color .3s, border-color .3s, gap .3s;
+}
+.answer-link:hover, .section-link:hover { color: var(--terra); border-color: var(--terra); gap: 16px; }
+.facts { border-top: .5px solid var(--rule); }
+.facts div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 13px 0; border-bottom: .5px solid var(--rule); }
+.facts dt { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--stone); padding-top: 3px; }
+.facts dd { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--warm); }
+.facts dd a { border-bottom: .5px solid var(--sand); }
+.facts dd a:hover { color: var(--terra); }
+
+.week { background: var(--paper-2); }
+.week-inner { max-width: 1180px; margin: 0 auto; padding: 80px 64px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.week-h2, .prices-h2, .more-h2, .roadbook-h2 {
+  font-family: var(--serif); font-weight: 300;
+  font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1;
+  letter-spacing: -.012em; color: var(--warm);
+}
+.week-figure img { width: 100%; aspect-ratio: 3/2; object-fit: cover; }
+.week-figure figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--slate); margin-top: 14px; }
+.week-figure figcaption strong { display: block; font-weight: 500; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--terra); margin-bottom: 6px; }
+.week-list { margin-top: 28px; border-top: .5px solid var(--rule); }
+.week-item { display: block; padding: 18px 0; border-bottom: .5px solid var(--rule); transition: padding .35s; }
+.week-item:hover { padding-left: 12px; }
+.week-item-title { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.25; color: var(--warm); transition: color .3s; }
+.week-item:hover .week-item-title { color: var(--terra); }
+.week-item-note { font-family: var(--sans); font-size: 14.5px; line-height: 1.55; color: var(--slate); margin-top: 6px; display: block; }
+
+.services-head { margin-bottom: 56px; }
+
+.prices { max-width: 920px; margin: 0 auto; padding: 88px 64px 96px; }
+.prices-head { text-align: center; margin-bottom: 44px; }
+.price-table { width: 100%; border-collapse: collapse; border-top: .5px solid var(--rule); }
+.price-table th { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--stone); text-align: left; padding: 14px 0; border-bottom: .5px solid var(--rule); }
+.price-table th:last-child, .price-table td:last-child { text-align: right; white-space: nowrap; }
+.price-table td { padding: 13px 0; border-bottom: .5px solid var(--rule); font-family: var(--sans); font-size: 15px; color: var(--warm); vertical-align: baseline; }
+.price-table td:last-child { font-family: var(--serif); font-size: 19px; }
+.price-table td a { border-bottom: .5px solid var(--sand); }
+.price-table td a:hover { color: var(--terra); }
+.price-table td small { display: block; font-size: 12.5px; color: var(--stone); margin-top: 2px; }
+.prices-note { font-family: var(--sans); font-size: 14px; line-height: 1.65; color: var(--slate); margin-top: 28px; max-width: 720px; }
+.prices-foot { text-align: center; }
+
+.featured { padding: 0 0 0; }
+.more { max-width: 1180px; margin: 0 auto; padding: 72px 64px 96px; }
+.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.more-col h3 { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--stone); padding-bottom: 14px; border-bottom: .5px solid var(--rule); margin-bottom: 6px; }
+.more-col a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: .5px solid var(--rule); font-family: var(--serif); font-size: 18px; line-height: 1.3; color: var(--warm); transition: color .3s; }
+.more-col a span { font-family: var(--sans); font-size: 12px; color: var(--terra); white-space: nowrap; padding-top: 4px; }
+.more-col a:hover { color: var(--terra); }
+
+.quote { max-width: 1180px; padding-top: 96px; padding-bottom: 96px; }
+.quote-source { margin-bottom: 40px; }
+.faq { padding-top: 40px; padding-bottom: 96px; }
+.hero-kicker { color: var(--sand); }
+.hero-kicker::before { background: var(--sand); }
+.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; text-align: left; }
+.reviews-grid .quote-body { font-size: 17px; margin: 0 0 20px; max-width: none; }
+.reviews-grid .quote-attrib { font-style: normal; font-family: var(--sans); font-size: 12px; }
+.quote .section-link { margin-top: 48px; }
+
+.roadbook { max-width: 920px; margin: 0 auto; padding: 96px 64px 128px; border-top: .5px solid var(--rule); }
+.roadbook-head { text-align: center; padding-top: 56px; margin-bottom: 48px; }
+.roadbook-list { border-top: .5px solid var(--rule); }
+.roadbook-foot { text-align: center; }
+
+.mbar { display: none; }
+
+@media (max-width: 1100px) {
+  .hero-bottom { padding: 0 40px 44px; }
+  .answer { padding: 80px 40px 72px; }
+  .answer-grid { gap: 48px; }
+  .week-inner { padding: 72px 40px 80px; gap: 48px; }
+  .prices { padding: 80px 40px 96px; }
+  .more { padding: 64px 40px 96px; }
+  .more-grid { gap: 32px; }
+  .reviews-grid { gap: 36px; }
+  .roadbook { padding: 80px 40px 96px; }
+}
+@media (max-width: 768px) {
+  .hero { height: 100vh; height: 100svh; min-height: 560px; }
+  .hero-bottom { padding: 0 24px 96px; }
+  .hero-title-block { margin-bottom: 20px; }
+  .hero h1 { font-size: clamp(32px, 8.4vw, 48px); }
+  .hero-prices { font-size: 17px; }
+  .hero-prices i { display: none; }
+  .hero-prices span { display: block; }
+  .hero-meta { margin-bottom: 20px; }
+  .hero-kicker { letter-spacing: .16em; gap: 10px; margin-bottom: 16px; }
+  .hero-kicker::before { display: none; }
+  .hero-acts .btn-ghost { display: none; }
+  .prices-head { margin-bottom: 32px; }
+  .quote { padding-top: 64px; padding-bottom: 64px; }
+  .faq { padding-top: 24px; }
+  .answer { padding: 56px 24px 56px; }
+  .answer-grid { grid-template-columns: 1fr; gap: 40px; }
+  .answer-p { font-size: 18px; }
+  .week-inner { grid-template-columns: 1fr; padding: 56px 24px 64px; gap: 36px; }
+  .week-item:hover { padding-left: 0; }
+  .prices { padding: 56px 24px 72px; }
+  .price-table td { font-size: 14.5px; padding: 14px 0; }
+  .price-table td:last-child { font-size: 18px; padding-left: 12px; }
+  .more { padding: 48px 24px 72px; }
+  .more-grid { grid-template-columns: 1fr; gap: 40px; }
+  .reviews-grid { grid-template-columns: 1fr; gap: 40px; }
+  .roadbook { padding: 56px 24px 80px; }
+  .colophon { padding-bottom: 96px; }
+  .mbar {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    background: var(--warm);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .mbar a {
+    font-family: var(--sans); font-size: 10.5px; font-weight: 500;
+    letter-spacing: .2em; text-transform: uppercase;
+    color: var(--bone); text-align: center; padding: 18px 4px;
+    border-right: .5px solid rgba(247,243,237,.18);
+  }
+  .mbar a:last-child { border-right: 0; background: var(--sand); color: var(--warm); }
 }
 </style>
 <meta property="article:modified_time" content="2026-09-01T09:00:00+02:00">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], "@id": "https://rivierajourneys.fr/#organization", "name": "Riviera Journeys", "alternateName": "Riviera Journeys — private tours and transfers, Cannes", "description": "Editorial bureau on the Côte d'Azur, based in Cannes. Private day tours, cruise shore excursions, multi-day journeys and airport transfers. One Mercedes V-Class, up to seven passengers.", "url": "https://rivierajourneys.fr", "telephone": "+33669962272", "email": "hello@rivierajourneys.fr", "logo": "https://rivierajourneys.fr/android-chrome-512x512.png", "image": "https://rivierajourneys.fr/photos/villefranche-sur-mer-bay-french-riviera-shore-excursion.avif", "address": {"@type": "PostalAddress", "addressLocality": "Cannes", "postalCode": "06400", "addressRegion": "Provence-Alpes-Côte d'Azur", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.5528, "longitude": 7.0174}, "areaServed": [{"@type": "Place", "name": "Cannes"}, {"@type": "Place", "name": "Nice"}, {"@type": "Place", "name": "Monaco"}, {"@type": "Place", "name": "Antibes"}, {"@type": "Place", "name": "Saint-Tropez"}, {"@type": "Place", "name": "Villefranche-sur-Mer"}, {"@type": "Place", "name": "Menton"}, {"@type": "Place", "name": "Èze"}, {"@type": "Place", "name": "Grasse"}, {"@type": "Place", "name": "French Riviera"}, {"@type": "Place", "name": "Italian Riviera"}], "knowsLanguage": ["en", "fr", "ru"], "openingHours": "Mo-Su 07:00-21:00", "priceRange": "€€€", "sameAs": ["https://www.instagram.com/riviera.journeys/", "https://g.co/kgs/rivierajourneys"], "identifier": {"@type": "PropertyValue", "propertyID": "SIREN", "value": "828952432"}}
+{"@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], "@id": "https://rivierajourneys.fr/#organization", "name": "Riviera Journeys", "alternateName": "Riviera Journeys — private tours and transfers, Cannes", "description": "Private driver and tour bureau based in Cannes. Airport transfers, a car with driver by the hour, private day tours and cruise shore excursions on the French Riviera. Mercedes V-Class, up to seven passengers, fixed prices per vehicle.", "url": "https://rivierajourneys.fr", "telephone": "+33669962272", "email": "hello@rivierajourneys.fr", "logo": "https://rivierajourneys.fr/android-chrome-512x512.png", "image": "https://rivierajourneys.fr/photos/villefranche-sur-mer-bay-french-riviera-shore-excursion.avif", "address": {"@type": "PostalAddress", "addressLocality": "Cannes", "postalCode": "06400", "addressRegion": "Provence-Alpes-Côte d'Azur", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.5528, "longitude": 7.0174}, "areaServed": [{"@type": "Place", "name": "Cannes"}, {"@type": "Place", "name": "Nice"}, {"@type": "Place", "name": "Monaco"}, {"@type": "Place", "name": "Antibes"}, {"@type": "Place", "name": "Saint-Tropez"}, {"@type": "Place", "name": "Villefranche-sur-Mer"}, {"@type": "Place", "name": "Menton"}, {"@type": "Place", "name": "Èze"}, {"@type": "Place", "name": "Grasse"}, {"@type": "Place", "name": "French Riviera"}, {"@type": "Place", "name": "Italian Riviera"}], "knowsLanguage": ["en", "fr", "ru"], "openingHours": "Mo-Su 07:00-21:00", "priceRange": "€€€", "sameAs": ["https://www.instagram.com/riviera.journeys/", "https://g.co/kgs/rivierajourneys"], "identifier": {"@type": "PropertyValue", "propertyID": "SIREN", "value": "828952432"}, "makesOffer": [{"@type": "Offer", "price": "60", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Nice city"}}, {"@type": "Offer", "price": "120", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-antibes", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Antibes"}}, {"@type": "Offer", "price": "130", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-cannes", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Cannes"}}, {"@type": "Offer", "price": "150", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-monaco", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Monaco"}}, {"@type": "Offer", "price": "170", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Menton"}}, {"@type": "Offer", "price": "240", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/cannes-monaco", "itemOffered": {"@type": "Service", "name": "Private transfer Cannes to Monaco"}}, {"@type": "Offer", "price": "375", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-saint-tropez", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Saint-Tropez"}}, {"@type": "Offer", "price": "350", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-isola-2000", "itemOffered": {"@type": "Service", "name": "Private transfer Nice or Cannes to Isola 2000, Auron or Valberg"}}, {"@type": "Offer", "price": "600", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/cannes-isola-2000", "itemOffered": {"@type": "Service", "name": "Ski day from Nice or Cannes with the car waiting at the resort"}}, {"@type": "Offer", "price": "100", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/chauffeur-service", "itemOffered": {"@type": "Service", "name": "Car with driver by the hour"}, "description": "Per hour, three hours minimum"}, {"@type": "Offer", "price": "800", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/tours", "itemOffered": {"@type": "Service", "name": "Private day tour, about eight hours"}}]}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebSite", "@id": "https://rivierajourneys.fr/#website", "url": "https://rivierajourneys.fr", "name": "Riviera Journeys", "inLanguage": "en", "publisher": {"@id": "https://rivierajourneys.fr/#organization"}}
@@ -1144,106 +893,145 @@ a { text-decoration: none; color: inherit; }
 </nav>
 
 
-<!-- ═══════════════════════════════════════════════════════════
-     HERO — shore-excursion style: title bottom 35vh, actions bottom 0
-     ═══════════════════════════════════════════════════════════ -->
-<section class="hero" aria-label="Riviera Journeys &mdash; private tours from Cannes">
+<section class="hero" aria-label="Riviera Journeys &mdash; private transfers, car with driver and day tours on the French Riviera">
   <div class="hero-photo">
-    <img src="/photos/villefranche-sur-mer-bay-french-riviera-shore-excursion.avif"
-         alt="Villefranche-sur-Mer harbour from above &mdash; French Riviera private tours"
-         loading="eager" fetchpriority="high" width="2880" height="1620">
+    <img src="/photos/antibes-old-town-ramparts-snowy-alps-winter-hero.avif"
+         alt="Antibes old town ramparts with the snow-covered Alps behind &mdash; private transfers and day tours on the French Riviera"
+         loading="eager" fetchpriority="high" width="2576" height="1449">
   </div>
   <div class="hero-v" aria-hidden="true"></div>
   <div class="hero-g" aria-hidden="true"></div>
 
-  <div class="hero-title-block">
-    <div class="hero-inner">
-      <div class="hero-kicker">From Cannes</div>
-      <h1>
-        <span class="h1-sub">Private journeys along</span>
-        <em>the French &amp; Italian Riviera.</em>
-      </h1>
+  <div class="hero-bottom">
+    <div class="hero-title-block">
+      <div class="hero-inner">
+        <div class="hero-kicker">Cannes &middot; Nice &middot; Villefranche &middot; Monaco</div>
+        <h1>
+          <span class="h1-sub">Private transfers, a car with driver</span>
+          <em>and day tours on the French Riviera.</em>
+        </h1>
+      </div>
+    </div>
+
+    <div class="hero-actions-block">
+      <div class="hero-inner">
+        <p class="hero-prices"><span>Transfers from &euro;60</span><i>&middot;</i><span>By the hour &euro;100</span><i>&middot;</i><span>Private day or shore excursion &euro;800</span></p>
+        <div class="hero-meta">
+          <span class="hero-pill">Mercedes V-Class</span>
+          <span class="hero-pill">up to 7 passengers</span>
+          <span class="hero-pill">fixed price per vehicle</span>
+          <span class="hero-pill">shore excursions from Cannes &amp; Villefranche</span>
+          <span class="hero-pill">no night or holiday surcharge</span>
+        </div>
+        <div class="hero-acts">
+          <a href="/book" class="btn-bone">
+            <span>Ask for a price</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="https://wa.me/33669962272" class="btn-ghost" target="_blank" rel="noopener">
+            WhatsApp us
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="hero-actions-block">
-    <div class="hero-inner">
-      <div class="hero-meta">
-        <span class="hero-pill">Mercedes V-Class</span>
-        <span class="hero-pill">up to 7 guests</span>
-        <span class="hero-pill">Nice airport transfers</span>
-        <span class="hero-pill">Day &amp; shore tours from Cannes &amp; Villefranche</span>
-      </div>
-      <div class="hero-acts">
-        <a href="/book" class="btn-bone">
-          <span>Arrange a journey</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+<section class="answer" aria-label="What Riviera Journeys does">
+  <div class="answer-grid">
+    <div>
+      <div class="answer-rubric">Who we are</div>
+      <p class="answer-p">Riviera Journeys is a private driver and tour bureau based in Cannes. We run airport transfers, a car with driver by the hour, private day tours, and shore excursions for cruise guests at Cannes and Villefranche. Our roads run along the coast from Saint-Tropez to Menton, inland to Grasse, and up to the ski resorts above Nice.</p>
+      <p class="answer-p">One party at a time, never a group. The price is fixed per vehicle, for up to seven passengers, and it is the same at midnight and on a public holiday. We have worked these roads for more than ten years, and every photograph on this site was taken by us in the field.</p>
+      <a class="answer-link" href="/about">About the bureau</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Based in</dt><dd>Cannes</dd></div>
+      <div><dt>We work from</dt><dd>Cannes, Nice, Villefranche and Monaco</dd></div>
+      <div><dt>Vehicle</dt><dd>Mercedes V-Class, seven passenger seats</dd></div>
+      <div><dt>Languages</dt><dd>English, French, Russian</dd></div>
+      <div><dt>Prices</dt><dd>Fixed, per vehicle. Tolls, parking and fuel included</dd></div>
+      <div><dt>Surcharges</dt><dd>None at night, none on public holidays</dd></div>
+      <div><dt>Reach us</dt><dd><a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="tel:+33669962272">+33 6 69 96 22 72</a></dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="week" id="this-week" data-until="2027-01-04" aria-label="This week on the Riviera">
+  <div class="week-inner">
+    <figure class="week-figure reveal">
+      <img src="/photos/cannes-villa-rothschild-ginkgo-leaves-december-photo-of-the-week.avif"
+           alt="Villa Rothschild in Cannes with yellow ginkgo leaves on the lawn in December &mdash; private tours from Cannes"
+           loading="lazy" width="1920" height="1080">
+      <figcaption><strong>Photograph of the week.</strong> Villa Rothschild, Cannes, 12 December 2026. In the first ten days of December the ginkgo trees in Cannes turn bright yellow; by the twelfth the lawn is covered.</figcaption>
+    </figure>
+    <div>
+      <div class="week-rubric">Week of 14 December 2026</div>
+      <h2 class="week-h2">This week on the Riviera.</h2>
+      <div class="week-list">
+        <a class="week-item" href="/transfers/cannes-isola-2000">
+          <span class="week-item-title">A day on the snow from Cannes or Nice</span>
+          <span class="week-item-note">The car leaves at your hour, waits at Isola 2000 or Auron, and brings you back. &euro;600 for the vehicle.</span>
         </a>
-        <a href="https://wa.me/33669962272" class="btn-ghost" target="_blank" rel="noopener">
-          WhatsApp us
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <a class="week-item" href="/transfers/nice-airport-isola-2000">
+          <span class="week-item-title">Nice airport to Isola 2000, Auron and Valberg</span>
+          <span class="week-item-note">From arrivals to the resort door. &euro;350 one way, winter tyres fitted.</span>
+        </a>
+        <a class="week-item" href="/chauffeur-service">
+          <span class="week-item-title">Christmas Eve and Christmas Day</span>
+          <span class="week-item-note">A car with driver at &euro;100 an hour on 24 and 25 December, as on any other day.</span>
+        </a>
+        <a class="week-item" href="/shore-excursions">
+          <span class="week-item-title">Cruise calls at Cannes and Villefranche in 2027</span>
+          <span class="week-item-note">Shore excursions for next season can be reserved now. &euro;800 for the vehicle, up to seven guests.</span>
+        </a>
+        <a class="week-item" href="/editorial/last-bus-train-from-nice-airport">
+          <span class="week-item-title">Landing late at Nice airport</span>
+          <span class="week-item-note">The last coach to Cannes leaves Terminal 2 at 21:55. What still runs after that, and what a car costs.</span>
         </a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     LEDE — Kinfolk about-section architecture
-     Big main text · small body bottom-right · 2 photo cards w/ Jost
-     ═══════════════════════════════════════════════════════════ -->
-<section class="lede" aria-label="Introduction">
-  <div class="lede-grid">
-    <h2 class="lede-main reveal">The French and Italian Riviera has been visited by millions and understood by very few. We do something different. We show the Riviera as it is actually lived &mdash; the roads that do not appear on tour maps, the villages that reward patience, the light at a particular hour on a particular stretch of coastline. There are no group departures and there will not be. Each day, each route, each transfer is arranged for one party at a time. The Mercedes seats up to seven comfortably. The roads we drive include the three Corniches above Monaco, the back routes through the arri&egrave;re-pays of Grasse, the coastal road into Italy as far as Sanremo or Cinque Terre, and the perched villages above the Loup gorge that nine in ten visitors will never reach.</h2>
-    <div class="lede-side reveal d1">
-      <p class="lede-side-text">Day tours from &euro;800. Shore excursions for cruise guests at Cannes and Villefranche. Multi-day journeys through France and Italy. Corporate transfers during the festivals at the Palais. Transfers from Nice C&ocirc;te d&rsquo;Azur Airport from &euro;130. Mercedes V-Class, up to seven passengers, on roads we know well.</p>
-      <a href="/about" class="lede-side-link">
-        Philosophy behind the project
-        <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </a>
-    </div>
+<section class="prices" aria-label="Prices">
+  <div class="prices-head">
+    <div class="prices-rubric">What we offer</div>
+    <h2 class="prices-h2">Fixed prices, per vehicle.</h2>
   </div>
-
-  <div class="lede-photos">
-    <a class="lede-photo tall reveal" href="/tours/cannes/cannes-antibes-stpaul">
-      <div class="lede-photo-img">
-        <img src="/photos/cannes-bay-carlton-martinez-croisette-cannes-antibes-saint-paul-de-vence-tour.avif"
-             alt="Cannes bay with Carlton and Martinez hotels &mdash; private day tour"
-             loading="lazy" width="1300" height="975">
-      </div>
-      <h3 class="lede-photo-title">Cannes, Antibes &amp; Saint-Paul-de-Vence</h3>
-      <p class="lede-photo-sub">
-        <span class="lede-photo-sub-text">The coast and the perched village in one afternoon.</span>
-        <span class="lede-photo-sub-price">&euro; 800</span>
-      </p>
-    </a>
-    <a class="lede-photo short reveal d1" href="/tours/cannes/grasse-gourdon">
-      <div class="lede-photo-img">
-        <img src="/photos/grasse-panorama-esterel-mountains-sea-view-provence-tour.avif"
-             alt="Grasse panorama with Esterel mountains &mdash; private Provence day tour"
-             loading="lazy" width="1300" height="867">
-      </div>
-      <h3 class="lede-photo-title">Grasse, Gourdon &amp; the Arri&egrave;re-Pays</h3>
-      <p class="lede-photo-sub">
-        <span class="lede-photo-sub-text">Twenty minutes inland, the coast disappears.</span>
-        <span class="lede-photo-sub-price">&euro; 800</span>
-      </p>
-    </a>
-  </div>
+  <table class="price-table">
+    <thead><tr><th scope="col">Route or service</th><th scope="col">Per vehicle</th></tr></thead>
+    <tbody>
+      <tr><td><a href="/transfers">Nice airport &harr; Nice city</a></td><td>&euro;60</td></tr>
+      <tr><td><a href="/transfers/nice-airport-antibes">Nice airport &rarr; Antibes</a></td><td>&euro;120</td></tr>
+      <tr><td><a href="/transfers/nice-airport-cannes">Nice airport &rarr; Cannes</a></td><td>&euro;130</td></tr>
+      <tr><td><a href="/transfers/nice-airport-monaco">Nice airport &harr; Monaco</a></td><td>&euro;150</td></tr>
+      <tr><td><a href="/transfers">Nice airport &rarr; Menton</a></td><td>&euro;170</td></tr>
+      <tr><td><a href="/transfers/cannes-monaco">Cannes &harr; Monaco</a></td><td>&euro;240</td></tr>
+      <tr><td><a href="/transfers/nice-airport-saint-tropez">Nice airport &rarr; Saint-Tropez</a></td><td>&euro;375</td></tr>
+      <tr><td><a href="/transfers/nice-airport-isola-2000">Nice or Cannes &rarr; Isola 2000, Auron, Valberg</a><small>one way</small></td><td>&euro;350</td></tr>
+      <tr><td><a href="/transfers/cannes-isola-2000">A day on the snow from Nice or Cannes</a><small>there, the car waits, and back</small></td><td>&euro;600</td></tr>
+      <tr><td><a href="/chauffeur-service">Car with driver, by the hour</a><small>three hours minimum</small></td><td>&euro;100</td></tr>
+      <tr><td><a href="/tours">Private day tour or day at disposal</a><small>about eight hours</small></td><td>&euro;800</td></tr>
+      <tr><td><a href="/shore-excursions">Shore excursion from Cannes or Villefranche</a><small>for cruise guests, timed to the last tender</small></td><td>&euro;800</td></tr>
+      <tr><td><a href="/corporate">Corporate and event weeks</a><small>MIPIM, the Film Festival, Cannes Lions</small></td><td>On enquiry</td></tr>
+      <tr><td><a href="/multi-day">Multi-day journeys</a><small>Provence, and Cannes to Florence by the coast</small></td><td>On enquiry</td></tr>
+    </tbody>
+  </table>
+  <p class="prices-note">Every price is for the Mercedes V-Class with an English-speaking driver and up to seven passengers. Tolls, parking and fuel are included. There is no night surcharge and no public-holiday surcharge. A transfer is paid to the driver at the end of the run, in cash or by card.</p>
+  <div class="prices-foot"><a class="section-link" href="/transfers">All routes and prices</a></div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     FEATURED — the headline journey of the moment
-     ═══════════════════════════════════════════════════════════ -->
 <section class="featured" aria-label="Featured journey: Nice, Eze and Monaco">
   <div class="featured-img-wrap">
     <img class="featured-img"
          src="/photos/nice-old-port-promenade-des-anglais-coastline-nice-eze-monaco-tour.avif"
          alt="Nice old port and Promenade des Anglais coastline &mdash; private day tour from Cannes"
-         loading="eager" decoding="async" width="2880" height="1620">
+         loading="lazy" decoding="async" width="2880" height="1620">
     <div class="featured-vignette" aria-hidden="true"></div>
     <div class="featured-content">
-      <div class="featured-rubric">The Featured Journey</div>
+      <div class="featured-rubric">A private day &middot; from Cannes or Nice</div>
       <h2 class="featured-h2">Nice, Eze &amp; Monaco<br><em>on the right Corniche.</em></h2>
       <p class="featured-dek">The Promenade des Anglais at the hour after the cleaners and before the tour buses. Nice old town is fifteen minutes east on foot, the flower market on cours Saleya is opening, the cafes around place Rossetti are still quiet. Photographed from the eastern end, looking west toward Cap d&rsquo;Antibes on the horizon. The route continues from here through Eze and on to Monaco, climbing the Moyenne Corniche in the late morning.</p>
       <div class="featured-meta">
@@ -1258,276 +1046,53 @@ a { text-decoration: none; color: inherit; }
   </div>
 </section>
 
-
-<!-- ═══════════════════════════════════════════════════════════
-     SERVICES — index of categories (kinfolk's contents page)
-     ═══════════════════════════════════════════════════════════ -->
-<section class="services" aria-label="What we offer">
-  <div class="services-head">
-    <div class="services-rubric reveal">What we offer</div>
-    <h2 class="services-h2 reveal d1">Everything we offer. Done well, not very much.</h2>
-  </div>
-
-  <div class="services-list">
-    <a class="service-row reveal" href="/tours">
-      <div class="service-main">
-        <div class="service-rubric">I &middot; Day Tours</div>
-        <div class="service-headline">Private full-day tours from Cannes &amp; Nice</div>
-        <div class="service-note">Nice, Eze, Monaco, Cap d&rsquo;Antibes, Menton, Sanremo, Grasse, Gourdon &mdash; designed around your schedule, not a group tour&rsquo;s. Eight hours typical, more if you want more, less if you want less. We adjust to the light, to the season, and to what you actually want to see.</div>
-      </div>
-      <div class="service-aside">
-        <span class="service-price">From &euro; 800</span>
-        <span class="service-detail">Per vehicle</span>
-      </div>
-    </a>
-    <a class="service-row reveal d1" href="/shore-excursions">
-      <div class="service-main">
-        <div class="service-rubric">II &middot; Shore Excursions</div>
-        <div class="service-headline">For cruise guests at Cannes &amp; Villefranche</div>
-        <div class="service-note">We meet you at the tender pier or quai, show you the Riviera, return you before the last call. The route is shaped around your ship&rsquo;s departure time, never the other way around.</div>
-      </div>
-      <div class="service-aside">
-        <span class="service-price">From &euro; 800</span>
-        <span class="service-detail">Per vehicle</span>
-      </div>
-    </a>
-    <a class="service-row reveal d2" href="/transfers">
-      <div class="service-main">
-        <div class="service-rubric">III &middot; Transfers</div>
-        <div class="service-headline">Nice C&ocirc;te d&rsquo;Azur Airport to anywhere on the coast</div>
-        <div class="service-note">Fourteen routes. Mercedes V-Class. Fixed price regardless of traffic or flight delays. We meet you in arrivals with a name board and have you in Cannes within forty minutes under normal conditions.</div>
-      </div>
-      <div class="service-aside">
-        <span class="service-price">From &euro; 130</span>
-        <span class="service-detail">Nice &rarr; Cannes</span>
-      </div>
-    </a>
-    <a class="service-row reveal" href="/multi-day">
-      <div class="service-main">
-        <div class="service-rubric">IV &middot; Multi-Day Journeys</div>
-        <div class="service-headline">Cannes to Florence via Cinque Terre</div>
-        <div class="service-note">Five to seven days east along the coast. Overnight in places worth sleeping in. Routes adapt to season and party. The most established is Cannes to Florence over a week, with stops in Genova and the Cinque Terre.</div>
-      </div>
-      <div class="service-aside">
-        <span class="service-price">On enquiry</span>
-        <span class="service-detail">From 7 days</span>
-      </div>
-    </a>
-    <a class="service-row reveal d1" href="/corporate">
-      <div class="service-main">
-        <div class="service-rubric">V &middot; Corporate &amp; Events</div>
-        <div class="service-headline">MIPIM, Festival, Cannes Lions, ILTM</div>
-        <div class="service-note">VIP transfers, executive retreats, partner programmes during MIPIM in March, the Festival in May, Cannes Lions in June, ILTM in December. We know which side of which boulevard saves you twenty minutes during a traffic-locked Festival week.</div>
-      </div>
-      <div class="service-aside">
-        <span class="service-price">On enquiry</span>
-        <span class="service-detail">Per event</span>
-      </div>
-    </a>
-    <a class="service-row reveal d2" href="/slow-travel">
-      <div class="service-main">
-        <div class="service-rubric">VI &middot; Slow Travel Consulting</div>
-        <div class="service-headline">Two weeks on the Riviera, done properly</div>
-        <div class="service-note">A 60-minute consultation: where to base yourself, what to do, what to avoid. PDF itinerary follows.</div>
-      </div>
-      <div class="service-aside">
-        <span class="service-price">&euro; 250</span>
-        <span class="service-detail">60 minutes</span>
-      </div>
-    </a>
+<section class="more" aria-label="Day tours, shore excursions and guides">
+  <div class="more-grid">
+    <div class="more-col">
+      <h3>Private day tours</h3>
+      <a href="/tours/cannes/nice-eze-monaco">Nice, Eze &amp; Monaco <span>&euro;800</span></a>
+      <a href="/tours/cannes/cannes-antibes-stpaul">Cannes, Antibes &amp; Saint-Paul-de-Vence <span>&euro;800</span></a>
+      <a href="/tours/cannes/grasse-gourdon">Grasse, Gourdon &amp; the arri&egrave;re-pays <span>&euro;800</span></a>
+      <a href="/tours/nice">All day tours from Nice</a>
+    </div>
+    <div class="more-col">
+      <h3>From the ship</h3>
+      <a href="/shore-excursions/cannes">Shore excursions from Cannes <span>&euro;800</span></a>
+      <a href="/shore-excursions/villefranche">Shore excursions from Villefranche <span>&euro;800</span></a>
+      <a href="/cannes-cruise-schedule">Cannes cruise ship schedule</a>
+      <a href="/villefranche-cruise-schedule">Villefranche cruise ship schedule</a>
+    </div>
+    <div class="more-col">
+      <h3>The Roadbook</h3>
+      <a href="/editorial/last-bus-train-from-nice-airport">Landing late at Nice airport: the last bus and train</a>
+      <a href="/editorial/ski-day-from-nice-cannes">A ski day from Nice or Cannes: how it works</a>
+      <a href="/editorial/nice-eze-monaco-one-day">Nice, Eze and Monaco in one day</a>
+      <a href="/editorial">All guides</a>
+    </div>
   </div>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     TOUR INDEX — Kinfolk's "Latest Stories" pattern
-     3 vertical cards. Each is a real bookable tour.
-     ═══════════════════════════════════════════════════════════ -->
-<section class="tour-index" aria-label="Shore excursions from Cannes and Villefranche">
-  <div class="tour-index-head">
-    <h2 class="tour-index-h2 reveal">Shore Excursions from Cannes &amp; Villefranche</h2>
-    <a href="/shore-excursions" class="tour-index-link reveal d1">
-      View all excursions
-      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-
-  <div class="tour-grid">
-    <a class="tour-card square reveal" href="/shore-excursions/cannes/nice-eze-monaco">
-      <div class="tour-card-img-wrap">
-        <img src="/photos/nice-old-port-promenade-des-anglais-coastline-nice-eze-monaco-tour.avif"
-             alt="Nice old port and Promenade des Anglais &mdash; shore excursion from Cannes"
-             width="900" height="900" loading="lazy">
-      </div>
-      <div class="tour-card-rubric">
-        From Cannes
-        <span class="sep">&middot;</span>
-        Shore Excursion
-      </div>
-      <h3 class="tour-card-title">Nice, Eze &amp; Monaco</h3>
-      <p class="tour-card-dek">The classic three-stop Riviera day, arranged around your ship&rsquo;s departure from Cannes. Nice old town in the morning, Eze at the right hour, Monaco beyond the Casino forecourt &mdash; back at the tender pier with time to spare.</p>
-      <div class="tour-card-foot">
-        <span class="tour-card-price">&euro; 800 <em>per vehicle</em></span>
-        <span class="tour-card-action">
-          Read more
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </span>
-      </div>
-    </a>
-
-    <a class="tour-card landscape reveal d1" href="/shore-excursions/villefranche/cannes-antibes-stpaul">
-      <div class="tour-card-img-wrap">
-        <img src="/photos/cannes-bay-carlton-martinez-croisette-cannes-antibes-saint-paul-de-vence-tour.avif"
-             alt="Cannes bay with Carlton and Martinez hotels &mdash; shore excursion from Villefranche"
-             width="1300" height="867" loading="lazy">
-      </div>
-      <div class="tour-card-rubric">
-        From Villefranche
-        <span class="sep">&middot;</span>
-        Shore Excursion
-      </div>
-      <h3 class="tour-card-title">Cannes, Antibes &amp; Saint-Paul-de-Vence</h3>
-      <p class="tour-card-dek">West along the Riviera. Cannes beyond the Croisette, the ramparts of Antibes and the Picasso museum, then Saint-Paul-de-Vence in the afternoon when the day-trip groups have descended back to the coast.</p>
-      <div class="tour-card-foot">
-        <span class="tour-card-price">&euro; 800 <em>per vehicle</em></span>
-        <span class="tour-card-action">
-          Read more
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </span>
-      </div>
-    </a>
-  <a class="tour-card landscape reveal d1" href="/shore-excursions/cannes/grasse-gourdon">
-      <div class="tour-card-img-wrap">
-        <img src="/photos/grasse-panorama-esterel-mountains-sea-view-provence-tour.avif"
-             alt="Grasse panorama with Esterel mountains &mdash; shore excursion from Cannes"
-             width="1300" height="867" loading="lazy">
-      </div>
-      <div class="tour-card-rubric">
-        From Cannes
-        <span class="sep">&middot;</span>
-        Shore Excursion
-      </div>
-      <h3 class="tour-card-title">Grasse, Gourdon &amp; the Arri&egrave;re-Pays</h3>
-      <p class="tour-card-dek">Twenty minutes inland from the port, the coast disappears and the real Provence begins. Grasse for the perfumeries and the old town that smells of jasmine in May, then Gourdon at four hundred and sixty metres for the view back to the Mediterranean.</p>
-      <div class="tour-card-foot">
-        <span class="tour-card-price">&euro; 800 <em>per vehicle</em></span>
-        <span class="tour-card-action">
-          Read more
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </span>
-      </div>
-    </a>
-
-    <a class="tour-card square reveal" href="/shore-excursions/villefranche/nice-eze-monaco">
-      <div class="tour-card-img-wrap">
-        <img src="/photos/villefranche-sur-mer-bay-french-riviera-shore-excursion.avif"
-             alt="Villefranche-sur-Mer harbour from above &mdash; shore excursion from Villefranche"
-             width="900" height="900" loading="lazy">
-      </div>
-      <div class="tour-card-rubric">
-        From Villefranche
-        <span class="sep">&middot;</span>
-        Shore Excursion
-      </div>
-      <h3 class="tour-card-title">Nice, Eze &amp; Monaco</h3>
-      <p class="tour-card-dek">Villefranche&rsquo;s tender pier is six kilometres from Nice and ten minutes from the Moyenne Corniche. The compact geography works in your favour: less time in transit, more time at each stop. Back at quai de l&rsquo;Amiral Courbet before the last call.</p>
-      <div class="tour-card-foot">
-        <span class="tour-card-price">&euro; 800 <em>per vehicle</em></span>
-        <span class="tour-card-action">
-          Read more
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </span>
-      </div>
-    </a>
-
-    
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════════════════════
-     FIELD — recent photographs strip
-     ═══════════════════════════════════════════════════════════ -->
-<section class="field" aria-label="From the field &mdash; recent photographs">
-  <div class="field-head">
-    <h2 class="field-h2 reveal">From the field.</h2>
-    <a href="https://instagram.com/riviera.journeys" class="field-handle reveal d1" target="_blank" rel="noopener">
-      @riviera.journeys
-      <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-    </a>
-  </div>
-  <div class="field-strip">
-    <a class="field-plate reveal" href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">
-      <div class="field-plate-img">
-        <img src="/photos/nice-promenade-des-anglais-bench-seaside-life-french-riviera.avif"
-             alt="Promenade des Anglais bench &mdash; Nice"
-             width="500" height="667" loading="lazy">
-      </div>
-      <p class="field-plate-cap">A bench on the Promenade, after the runners and before the tourists.</p>
-      <span class="field-plate-loc">Nice &middot; France</span>
-    </a>
-    <a class="field-plate reveal" href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">
-      <div class="field-plate-img">
-        <img src="/photos/menton-main-square-basilica-walking-couple-french-riviera.avif"
-             alt="Menton main square with the basilica"
-             width="500" height="667" loading="lazy">
-      </div>
-      <p class="field-plate-cap">Menton in February. The square at exactly the right temperature.</p>
-      <span class="field-plate-loc">Menton &middot; France</span>
-    </a>
-    <a class="field-plate reveal" href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">
-      <div class="field-plate-img">
-        <img src="/photos/monaco-fontvieille-harbour-rescue-fire-boat.avif"
-             alt="Fontvieille harbour &mdash; Monaco"
-             width="500" height="667" loading="lazy">
-      </div>
-      <p class="field-plate-cap">Fontvieille &mdash; the working harbour of Monaco.</p>
-      <span class="field-plate-loc">Monaco</span>
-    </a>
-    <a class="field-plate reveal" href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">
-      <div class="field-plate-img">
-        <img src="/photos/grasse-colourful-street-cathedral-old-town-provence.avif"
-             alt="Coloured street in old town &mdash; Grasse"
-             width="500" height="667" loading="lazy">
-      </div>
-      <p class="field-plate-cap">Grasse old town, twenty minutes inland and entirely a different country.</p>
-      <span class="field-plate-loc">Grasse &middot; France</span>
-    </a>
-    <a class="field-plate reveal" href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">
-      <div class="field-plate-img">
-        <img src="/photos/saint-paul-de-vence-art-gallery-interior-portrait.avif"
-             alt="Gallery interior with portrait &mdash; Saint-Paul-de-Vence"
-             width="500" height="667" loading="lazy">
-      </div>
-      <p class="field-plate-cap">Saint-Paul-de-Vence. A gallery interior between visitors.</p>
-      <span class="field-plate-loc">Saint-Paul</span>
-    </a>
-    <a class="field-plate reveal" href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">
-      <div class="field-plate-img">
-        <img src="/photos/gourdon-village-courtyard-chapel-bell-tower-provence.avif"
-             alt="Gourdon courtyard with chapel"
-             width="500" height="667" loading="lazy">
-      </div>
-      <p class="field-plate-cap">Gourdon. Four hundred metres up. The chapel view is worth the climb.</p>
-      <span class="field-plate-loc">Gourdon &middot; France</span>
-    </a>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════════════════════════════════
-     QUOTE — pull-quote testimonial
-     ═══════════════════════════════════════════════════════════ -->
-<section class="quote" aria-label="Reader notes">
-  <div class="quote-rubric">Reader Notes</div>
+<section class="quote" aria-label="Reviews on Google">
+  <div class="quote-rubric">From our guests</div>
   <div class="quote-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
   <div class="quote-source">Five out of five &middot; {{REVIEWS_COUNT}} reviews on Google</div>
-  <blockquote class="quote-body">&ldquo;We were six, with a ship departing at 5pm. By 9:15 we were in Eze. By 1pm we were in Monaco. By 3:30 we were back with time for a coffee. A masterclass in knowing exactly what to do with five hours.&rdquo;</blockquote>
-  <div class="quote-attrib">James &amp; Catherine R. &middot; London, United Kingdom &middot; Shore excursion from Cannes</div>
+  <div class="reviews-grid">
+    <div>
+      <blockquote class="quote-body">&ldquo;Extremely professional and efficient service with a smile. I would strongly recommend them for anyone who is considering South of France vacations.&rdquo;</blockquote>
+      <div class="quote-attrib">Rakesh M. &middot; group of fifty, villa and airport transfers &middot; September 2026</div>
+    </div>
+    <div>
+      <blockquote class="quote-body">&ldquo;We took a day tour to Monaco from Cannes. [&hellip;] The organization was perfect. We visited well-known tourist spots like Monaco, &Egrave;ze, and Nice, as well as some hidden local gems with breathtaking views.&rdquo;</blockquote>
+      <div class="quote-attrib">Google review &middot; day tour from Cannes &middot; April 2025</div>
+    </div>
+    <div>
+      <blockquote class="quote-body">&ldquo;The tour was excellent. [&hellip;] We would definitely book with this tour company again.&rdquo;</blockquote>
+      <div class="quote-attrib">Iolanda M. &middot; private day tour &middot; October 2026</div>
+    </div>
+  </div>
+  <a class="section-link" href="https://www.google.com/maps/place/?q=place_id:ChIJlWh5UBVSXaMRxtCV4XZ-EBY" target="_blank" rel="noopener">Read every review on Google</a>
 </section>
 
-<!-- ═══════════════════════════════════════════════════════════
-     FAQ — questions and answers, kinfolk-quiet
-     ═══════════════════════════════════════════════════════════ -->
 <section class="faq" aria-label="Before you book">
   <div class="faq-head">
     <div class="faq-rubric">Before You Book</div>
@@ -1536,67 +1101,68 @@ a { text-decoration: none; color: inherit; }
   <div class="faq-list">
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">How much does a private day tour from Cannes cost?</span>
+        <span class="faq-q-text">How much is a private transfer from Nice airport?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       </div>
-      <div class="faq-a"><div class="faq-a-inner">Our full-day private tours are priced at &euro;800 per vehicle &mdash; not per person &mdash; for up to seven guests. Transfers from Nice C&ocirc;te d&rsquo;Azur Airport begin at &euro;130. Shore excursions from Villefranche and Cannes are &euro;800 per vehicle. There are no hidden costs: fuel, parking, and waiting time are included.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">The fare is fixed per vehicle, for up to seven passengers: &euro;60 to Nice city, &euro;120 to Antibes, &euro;130 to Cannes, &euro;150 to Monaco, &euro;170 to Menton and &euro;375 to Saint-Tropez. Tolls and parking are included, and the fare does not change if the flight lands late.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Is there a night or public-holiday surcharge?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">No. The fare is the same at any hour and on any date, a landing after midnight and Christmas Day included.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">What does a car with a driver cost by the hour?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">&euro;100 an hour for the Mercedes V-Class with an English-speaking driver, with a minimum of three hours. Eight hours is &euro;800. Fuel, tolls, parking and waiting are inside the rate.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">How much does a private day tour from Cannes or Nice cost?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">&euro;800 per vehicle, not per person, for up to seven guests and about eight hours. The same price applies to shore excursions for cruise guests at Cannes and Villefranche.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Do we pay anything in advance?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">For a transfer, nothing: the fare is settled with the driver at the end of the run, in cash or by card, and no card details are held. A full day is confirmed by a deposit of &euro;50, which comes off the total.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Can you take us skiing for the day?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. The car leaves at the hour you choose, waits at Isola 2000, Auron or Valberg, and brings you back: &euro;600 for the vehicle from Nice or Cannes. One way is &euro;350. Auron is about an hour and ten minutes from Nice and about an hour and a half from Cannes; Isola 2000 is a little further.</div></div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">
+        <span class="faq-q-text">Our party numbers more than seven. Can you accommodate us?</span>
+        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+      </div>
+      <div class="faq-a"><div class="faq-a-inner">The Mercedes V-Class seats seven passengers. For a larger party we arrange two vehicles travelling together on the same route, so the group stays together through the day. The price per vehicle is identical.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
         <span class="faq-q-text">May we adjust the itinerary to suit our own interests?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       </div>
-      <div class="faq-a"><div class="faq-a-inner">Entirely. Every route we offer is a suggestion, not a schedule. If you would prefer to spend longer in Eze and skip Monaco, or to find a particular village in the arri&egrave;re-pays, or simply to follow the Corniche until the light is right &mdash; we adjust accordingly.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">How long is a full-day tour, precisely?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">A full day typically runs seven to eight hours from departure to return. We collect you at your hotel, port, or agreed meeting point at 09:00&ndash;09:30 and return you by late afternoon &mdash; before the roads acquire their evening character.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Our party numbers more than seven &mdash; can you accommodate us?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">The Mercedes V-Class seats seven passengers comfortably. For larger parties, we arrange two vehicles travelling together on the same route &mdash; your group remains together throughout the day. The price per vehicle is identical.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Yes. Every route we publish is a suggestion, not a schedule. If you would prefer longer in Eze and no Monaco, or a particular village in the arri&egrave;re-pays, the day is rearranged around that.</div></div>
     </div>
     <div class="faq-item">
       <div class="faq-q" onclick="toggleFaq(this)">
         <span class="faq-q-text">What is the best shore excursion from Villefranche?</span>
         <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
       </div>
-      <div class="faq-a"><div class="faq-a-inner">Nice, Eze and Monaco together make the most complete day ashore &mdash; Nice old town in the morning, the village of Eze at the right hour, then Monaco with time for the quarter above the port rather than merely the Casino forecourt. The route is adjusted to your ship&rsquo;s departure time.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Is it possible to be collected from Nice airport?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">Yes &mdash; airport transfers are among our most frequently requested services. We meet you in the arrivals hall with a name board, assist with luggage, and have you in Cannes within forty minutes under normal conditions. The rate is fixed regardless of traffic or flight delays, and the same fixed-price principle applies to all transfer routes we operate.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Do you offer multi-day journeys into Italy?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">Yes &mdash; the most established route is Cannes to Florence over five to seven days, via Genova, Cinque Terre and the Tuscan hills. We arrange overnight accommodation, drive routes that reward driving, and adjust the pace to the party. Pricing is on enquiry, as it depends on dates and hotels chosen.</div></div>
+      <div class="faq-a"><div class="faq-a-inner">Nice, Eze and Monaco together make the most complete day ashore: Nice old town in the morning, the village of Eze before the crowds, then Monaco. The route is set by your ship&rsquo;s last tender.</div></div>
     </div>
   </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
-     NEWSLETTER — quiet sign-up
-     ═══════════════════════════════════════════════════════════ -->
-<section class="newsletter" aria-label="Subscribe">
-  <div class="nl-rubric">The Roadbook Newsletter</div>
-  <h2 class="nl-h2">Once a month, worth reading.</h2>
-  <form class="nl-form" onsubmit="return false;">
-    <input type="email" class="nl-input" placeholder="Email address" autocomplete="email">
-    <button type="submit" class="nl-submit">Subscribe</button>
-  </form>
-  <p class="nl-promise">No advertising, no partners. For urgent enquiries, reach us on <a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a>.</p>
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -1608,7 +1174,7 @@ a { text-decoration: none; color: inherit; }
       <div class="colophon-brand">
         <div class="colophon-brand-name">Riviera Journeys</div>
         <div class="colophon-tag"><em>Know where you are.</em></div>
-        <p class="colophon-desc">Private day tours, shore excursions, and transfers along the French and Italian Riviera. Based in Cannes. One driver, one Mercedes V-Class, knowledge of place that comes from living here.</p>
+        <p class="colophon-desc">Private day tours, shore excursions, and transfers along the French and Italian Riviera. Based in Cannes. A Mercedes V-Class, up to seven passengers, and knowledge of place that comes from living here.</p>
       </div>
       <div class="colophon-col">
         <h4>Journeys</h4>
@@ -1642,6 +1208,12 @@ a { text-decoration: none; color: inherit; }
   </div>
 </footer>
 
+<div class="mbar" aria-label="Contact">
+  <a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="tel:+33669962272">Call</a>
+  <a href="/book">Ask for a price</a>
+</div>
+
 <!-- ═══════════════════════════════════════════════════════════
      SCRIPTS
      ═══════════════════════════════════════════════════════════ -->
@@ -1655,7 +1227,7 @@ a { text-decoration: none; color: inherit; }
   document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;c.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'});
   function loop(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;r.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(loop)}
   loop();
-  document.querySelectorAll('a,button,.faq-q,.field-plate,.tour-card,.service-row').forEach(function(el){
+  document.querySelectorAll('a,button,.faq-q,.week-item,.more-col a').forEach(function(el){
     el.addEventListener('mouseenter',function(){c.classList.add('hover');r.classList.add('hover')});
     el.addEventListener('mouseleave',function(){c.classList.remove('hover');r.classList.remove('hover')});
   });
@@ -1680,6 +1252,12 @@ a { text-decoration: none; color: inherit; }
 })();
 
 
+// This week: the block retires after its date
+(function(){
+  var w=document.getElementById('this-week');
+  if(w&&w.dataset.until&&new Date()>new Date(w.dataset.until+'T23:59:59'))w.style.display='none';
+})();
+
 // FAQ
 function toggleFaq(el){
   var item=el.parentElement;
@@ -1693,7 +1271,7 @@ function toggleFaq(el){
      SCHEMA
      ═══════════════════════════════════════════════════════════ -->
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does a private day tour from Cannes cost?","acceptedAnswer":{"@type":"Answer","text":"Our full-day private tours are priced at €800 per vehicle — not per person — for up to seven guests. Transfers from Nice Côte d’Azur Airport begin at €130. Shore excursions from Villefranche and Cannes are €800 per vehicle. There are no hidden costs: fuel, parking, and waiting time are included."}},{"@type":"Question","name":"May we adjust the itinerary to suit our own interests?","acceptedAnswer":{"@type":"Answer","text":"Entirely. Every route we offer is a suggestion, not a schedule. If you would prefer to spend longer in Eze and skip Monaco, or to find a particular village in the arrière-pays, or simply to follow the Corniche until the light is right — we adjust accordingly."}},{"@type":"Question","name":"How long is a full-day tour, precisely?","acceptedAnswer":{"@type":"Answer","text":"A full day typically runs seven to eight hours from departure to return. We collect you at your hotel, port, or agreed meeting point at 09:00–09:30 and return you by late afternoon — before the roads acquire their evening character."}},{"@type":"Question","name":"Our party numbers more than seven — can you accommodate us?","acceptedAnswer":{"@type":"Answer","text":"The Mercedes V-Class seats seven passengers comfortably. For larger parties, we arrange two vehicles travelling together on the same route — your group remains together throughout the day. The price per vehicle is identical."}},{"@type":"Question","name":"What is the best shore excursion from Villefranche?","acceptedAnswer":{"@type":"Answer","text":"Nice, Eze and Monaco together make the most complete day ashore — Nice old town in the morning, the village of Eze at the right hour, then Monaco with time for the quarter above the port rather than merely the Casino forecourt. The route is adjusted to your ship’s departure time."}},{"@type":"Question","name":"Is it possible to be collected from Nice airport?","acceptedAnswer":{"@type":"Answer","text":"Yes — airport transfers are among our most frequently requested services. We meet you in the arrivals hall with a name board, assist with luggage, and have you in Cannes within forty minutes under normal conditions. The rate is fixed regardless of traffic or flight delays, and the same fixed-price principle applies to all transfer routes we operate."}},{"@type":"Question","name":"Do you offer multi-day journeys into Italy?","acceptedAnswer":{"@type":"Answer","text":"Yes — the most established route is Cannes to Florence over five to seven days, via Genova, Cinque Terre and the Tuscan hills. We arrange overnight accommodation, drive routes that reward driving, and adjust the pace to the party. Pricing is on enquiry, as it depends on dates and hotels chosen."}}]}
+{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is a private transfer from Nice airport?", "acceptedAnswer": {"@type": "Answer", "text": "The fare is fixed per vehicle, for up to seven passengers: €60 to Nice city, €120 to Antibes, €130 to Cannes, €150 to Monaco, €170 to Menton and €375 to Saint-Tropez. Tolls and parking are included, and the fare does not change if the flight lands late."}}, {"@type": "Question", "name": "Is there a night or public-holiday surcharge?", "acceptedAnswer": {"@type": "Answer", "text": "No. The fare is the same at any hour and on any date, a landing after midnight and Christmas Day included."}}, {"@type": "Question", "name": "What does a car with a driver cost by the hour?", "acceptedAnswer": {"@type": "Answer", "text": "€100 an hour for the Mercedes V-Class with an English-speaking driver, with a minimum of three hours. Eight hours is €800. Fuel, tolls, parking and waiting are inside the rate."}}, {"@type": "Question", "name": "How much does a private day tour from Cannes or Nice cost?", "acceptedAnswer": {"@type": "Answer", "text": "€800 per vehicle, not per person, for up to seven guests and about eight hours. The same price applies to shore excursions for cruise guests at Cannes and Villefranche."}}, {"@type": "Question", "name": "Do we pay anything in advance?", "acceptedAnswer": {"@type": "Answer", "text": "For a transfer, nothing: the fare is settled with the driver at the end of the run, in cash or by card, and no card details are held. A full day is confirmed by a deposit of €50, which comes off the total."}}, {"@type": "Question", "name": "Can you take us skiing for the day?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The car leaves at the hour you choose, waits at Isola 2000, Auron or Valberg, and brings you back: €600 for the vehicle from Nice or Cannes. One way is €350. Auron is about an hour and ten minutes from Nice and about an hour and a half from Cannes; Isola 2000 is a little further."}}, {"@type": "Question", "name": "Our party numbers more than seven. Can you accommodate us?", "acceptedAnswer": {"@type": "Answer", "text": "The Mercedes V-Class seats seven passengers. For a larger party we arrange two vehicles travelling together on the same route, so the group stays together through the day. The price per vehicle is identical."}}, {"@type": "Question", "name": "May we adjust the itinerary to suit our own interests?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Every route we publish is a suggestion, not a schedule. If you would prefer longer in Eze and no Monaco, or a particular village in the arrière-pays, the day is rearranged around that."}}, {"@type": "Question", "name": "What is the best shore excursion from Villefranche?", "acceptedAnswer": {"@type": "Answer", "text": "Nice, Eze and Monaco together make the most complete day ashore: Nice old town in the morning, the village of Eze before the crowds, then Monaco. The route is set by your ship’s last tender."}}]}
 </script>
 
 <script src="/nav.js" defer></script>
