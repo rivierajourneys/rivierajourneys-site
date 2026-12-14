@@ -77,6 +77,8 @@
 // 410 Gone — legacy WordPress URLs that should never come back
 // ──────────────────────────────────────────────────────────────────────────
 const GONE_EXACT = new Set([
+  // Withdrawn 2026-12-14
+  "/slow-travel",
   // Old WordPress landing pages
   "/french-riviera-cruise-stop-tours",
   "/french-riviera-day-tours",
@@ -141,9 +143,7 @@ const GONE_SUFFIX = [
 // ──────────────────────────────────────────────────────────────────────────
 const NOINDEX_EXACT = new Set([
   // ── Sprint 1 — promoting in May/Jun 2026 ──
-  "/about",
   "/book",
-  "/slow-travel",
   "/shore-excursions/cannes/provence-wine",
   "/shore-excursions/villefranche/provence-wine",
   // Stub tour pages awaiting build (slug targets of live redirects)

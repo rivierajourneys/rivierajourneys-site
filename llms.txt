@@ -106,7 +106,7 @@ Chauffeur and transfers for delegations, agency teams and production companies d
 
 ## Reference pages
 
-- [About / The bureau](https://rivierajourneys.fr/about)
+- [About / The bureau](https://rivierajourneys.fr/about) — who we are, how we work, where, and what it costs; operating since 2021
 - [Legal notice and data policy](https://rivierajourneys.fr/legal)
 - [The Roadbook (editorial journal)](https://rivierajourneys.fr/editorial)
 - [Sitemap](https://rivierajourneys.fr/sitemap.xml)
