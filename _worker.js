@@ -240,6 +240,142 @@ const CRUISE_SCHEDULE_PATHS = new Set([
 const CRUISE_SCHEDULE_STALE_DAYS = 14;
 
 // ──────────────────────────────────────────────────────────────────────────
+// AI-STATS (2026-12-16) — own counter of AI-assistant activity.
+// Two event kinds, one KV key per event (no read-modify-write, no IP, no
+// personal data — only kind, source, path, date):
+//   bot — a page fetched by an assistant's robot (ChatGPT-User, etc.)
+//   ref — a person arriving from an assistant (Referer or utm_source)
+// Read at /__ai-stats (plain text) or /__ai-stats?format=json. ?days=N.
+// ──────────────────────────────────────────────────────────────────────────
+const AI_BOTS = [
+  // [user-agent token (lower case), label, live = fetched for a user's question]
+  ["chatgpt-user", "ChatGPT-User", true],
+  ["oai-searchbot", "OAI-SearchBot", false],
+  ["gptbot", "GPTBot", false],
+  ["claude-user", "Claude-User", true],
+  ["claude-searchbot", "Claude-SearchBot", false],
+  ["claudebot", "ClaudeBot", false],
+  ["perplexity-user", "Perplexity-User", true],
+  ["perplexitybot", "PerplexityBot", false],
+  ["mistralai-user", "MistralAI-User", true],
+  ["duckassistbot", "DuckAssistBot", true],
+  ["meta-externalfetcher", "Meta-ExternalFetcher", true],
+  ["meta-externalagent", "Meta-ExternalAgent", false],
+  ["amazonbot", "Amazonbot", false],
+];
+const AI_REFERRERS = [
+  // [needle in Referer host or utm_source (lower case), label]
+  ["chatgpt", "ChatGPT"],
+  ["openai", "ChatGPT"],
+  ["perplexity", "Perplexity"],
+  ["gemini", "Gemini"],
+  ["copilot", "Copilot"],
+  ["claude", "Claude"],
+  ["mistral", "Mistral"],
+  ["meta.ai", "Meta AI"],
+  ["grok", "Grok"],
+  ["deepseek", "DeepSeek"],
+  ["you.com", "You.com"],
+  ["duck.ai", "Duck.ai"],
+];
+const AI_STATS_TTL = 60 * 60 * 24 * 400; // keep events 400 days
+const AI_STATS_MAX_PATH = 120;
+
+function aiClassify(request, url) {
+  const ua = (request.headers.get("user-agent") || "").toLowerCase();
+  for (const [needle, label, live] of AI_BOTS) {
+    if (ua.includes(needle)) return { k: "bot", s: label, l: live ? 1 : 0 };
+  }
+  let refHost = "";
+  try { refHost = new URL(request.headers.get("referer") || "").hostname.toLowerCase(); } catch (e) {}
+  const utm = (url.searchParams.get("utm_source") || "").toLowerCase();
+  if (refHost === "rivierajourneys.fr" || refHost === "www.rivierajourneys.fr") refHost = "";
+  for (const [needle, label] of AI_REFERRERS) {
+    if ((refHost && refHost.includes(needle)) || (utm && utm.includes(needle))) {
+      return { k: "ref", s: label };
+    }
+  }
+  return null;
+}
+
+function aiIsPagePath(pathname) {
+  if (pathname.startsWith("/__")) return false;
+  if (pathname === "/llms.txt") return true;
+  const last = pathname.slice(pathname.lastIndexOf("/") + 1);
+  return !last.includes(".");
+}
+
+async function aiRecord(env, hit, pathname) {
+  try {
+    const now = new Date();
+    const day = now.toISOString().slice(0, 10);
+    const key = "ai:" + day + ":" + now.getTime().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 8);
+    const meta = { k: hit.k, s: hit.s, p: pathname.slice(0, AI_STATS_MAX_PATH) };
+    if (hit.l) meta.l = 1;
+    await env.SCHEDULES.put(key, "", { metadata: meta, expirationTtl: AI_STATS_TTL });
+  } catch (e) { /* counting must never break a page */ }
+}
+
+async function aiStatsReport(env, url) {
+  let days = parseInt(url.searchParams.get("days") || "30", 10);
+  if (!(days >= 1)) days = 30;
+  if (days > 400) days = 400;
+  const since = new Date(Date.now() - (days - 1) * 86400000).toISOString().slice(0, 10);
+  const events = [];
+  let cursor, truncated = false, pages = 0;
+  do {
+    const res = await env.SCHEDULES.list({ prefix: "ai:", cursor, limit: 1000 });
+    for (const key of res.keys) {
+      const day = key.name.slice(3, 13);
+      if (day >= since && key.metadata) events.push({ d: day, ...key.metadata });
+    }
+    cursor = res.list_complete ? undefined : res.cursor;
+    pages++;
+    if (pages >= 40 && cursor) { truncated = true; break; }
+  } while (cursor);
+
+  const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
+  const botBySource = {}, liveBySource = {}, refBySource = {};
+  const botPaths = {}, livePaths = {}, refPaths = {}, byDay = {};
+  for (const e of events) {
+    const d = byDay[e.d] || (byDay[e.d] = { bot: 0, live: 0, ref: 0 });
+    if (e.k === "ref") { inc(refBySource, e.s); inc(refPaths, e.p); d.ref++; }
+    else {
+      inc(botBySource, e.s); inc(botPaths, e.p); d.bot++;
+      if (e.l) { inc(liveBySource, e.s); inc(livePaths, e.p); d.live++; }
+    }
+  }
+  const data = { days, since, events: events.length, truncated,
+    visitors_from_assistants: refBySource, visitor_landing_pages: refPaths,
+    live_fetches: liveBySource, live_fetch_pages: livePaths,
+    all_robot_requests: botBySource, robot_pages: botPaths, by_day: byDay };
+  if (url.searchParams.get("format") === "json") return JSON.stringify(data, null, 2);
+
+  const top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
+  const block = (title, o, n) => title + "\n" +
+    (top(o, n).map(([k, v]) => "  " + String(v).padStart(5) + "  " + k).join("\n") || "  (none yet)") + "\n";
+  const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+  let out = "AI STATS - rivierajourneys.fr - last " + days + " day(s), since " + since + "\n\n";
+  out += "1. People who arrived from an assistant: " + sum(refBySource) + "\n";
+  out += block("   by assistant", refBySource, 20);
+  out += block("   landing pages", refPaths, 20) + "\n";
+  out += "2. Pages an assistant opened while answering someone: " + sum(liveBySource) + "\n";
+  out += block("   by robot", liveBySource, 20);
+  out += block("   pages", livePaths, 20) + "\n";
+  out += "3. All AI robot requests (indexing and training included): " + sum(botBySource) + "\n";
+  out += block("   by robot", botBySource, 20);
+  out += block("   pages", botPaths, 20) + "\n";
+  out += "By day (people / live fetches / all robots)\n";
+  for (const d of Object.keys(byDay).sort().reverse().slice(0, 62)) {
+    out += "  " + d + "  " + String(byDay[d].ref).padStart(4) + " / " +
+      String(byDay[d].live).padStart(4) + " / " + String(byDay[d].bot).padStart(5) + "\n";
+  }
+  if (truncated) out += "\nNote: list truncated; narrow the range with ?days=N.\n";
+  return out;
+}
+
+// ──────────────────────────────────────────────────────────────────────────
 // Worker entry point
 // ──────────────────────────────────────────────────────────────────────────
 export default {
@@ -256,6 +392,24 @@ export default {
     // in the tools we tried; the Worker has no such limits). The key is
     // public by design — the key file sits in the site root.
     // ──────────────────────────────────────────────────────────────────
+    // AI-STATS: read-out, then count this request (never blocks the page).
+    if (pathname === "/__ai-stats") {
+      const body = env.SCHEDULES ? await aiStatsReport(env, url) : "KV binding missing.";
+      return new Response(body, {
+        status: 200,
+        headers: {
+          "content-type": (url.searchParams.get("format") === "json"
+            ? "application/json" : "text/plain") + "; charset=utf-8",
+          "x-robots-tag": "noindex, nofollow",
+          "cache-control": "no-store",
+        },
+      });
+    }
+    if (env.SCHEDULES && request.method === "GET" && aiIsPagePath(pathname)) {
+      const aiHit = aiClassify(request, url);
+      if (aiHit) ctx.waitUntil(aiRecord(env, aiHit, pathname));
+    }
+
     if (pathname === "/__ping") {
       const PING_KEY = "36e0fbdc4824505bb2aae30a90d5da31";
       const rawPaths = url.searchParams.get("paths") || "";
