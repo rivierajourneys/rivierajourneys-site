@@ -99,3 +99,20 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mark); else mark();
 })();
+
+/* Contact bar on phones: WhatsApp, call, enquiry. Skipped where a page has its own bar, and on the form and legal pages. */
+(function(){
+  function add(){
+    var p=location.pathname.replace(/\/+$/,'')||'/';
+    if(document.querySelector('.mbar,.rj-mbar')) return;
+    if(/^\/(book|legal)(\/|$)/.test(p)) return;
+    var d=document.createElement('div');
+    d.className='rj-mbar'; d.setAttribute('aria-label','Contact');
+    d.innerHTML='<a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a><a href="tel:+33669962272">Call</a><a href="/book">Ask for a price</a>';
+    document.body.appendChild(d);
+    document.documentElement.classList.add('has-rj-mbar');
+    function show(){ if(window.scrollY>240){ d.classList.add('is-on'); window.removeEventListener('scroll',show); } }
+    window.addEventListener('scroll',show,{passive:true}); show();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',add); else add();
+})();
