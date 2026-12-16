@@ -277,22 +277,41 @@ export default {
         const clean = p.replace(/\/+$/, "");
         return "https://" + CANONICAL_HOST + (clean === "" ? "/" : clean);
       });
-      let inStatus = 0, inBody = "";
-      try {
-        const inRes = await fetch("https://api.indexnow.org/indexnow", {
-          method: "POST",
-          headers: { "content-type": "application/json; charset=utf-8" },
-          body: JSON.stringify({ host: CANONICAL_HOST, key: PING_KEY, urlList: urlList }),
-        });
-        inStatus = inRes.status;
-        inBody = await inRes.text();
-      } catch (e) {
-        return new Response("IndexNow unreachable: " + e, { status: 502, headers: noIndexHdr });
+      // 2026-12-16: api.indexnow.org has answered 429 (TooManyRequests) to this
+      // Worker since 13 December. Any IndexNow endpoint shares a submission with
+      // the others, so try Bing's own endpoint first and fall back in turn.
+      const PING_ENDPOINTS = [
+        "https://www.bing.com/indexnow",
+        "https://api.indexnow.org/indexnow",
+        "https://yandex.com/indexnow",
+      ];
+      const pingBody = JSON.stringify({
+        host: CANONICAL_HOST, key: PING_KEY,
+        keyLocation: "https://" + CANONICAL_HOST + "/" + PING_KEY + ".txt",
+        urlList: urlList,
+      });
+      let inStatus = 0, inBody = "", usedEndpoint = "", trail = [];
+      for (const ep of PING_ENDPOINTS) {
+        try {
+          const inRes = await fetch(ep, {
+            method: "POST",
+            headers: { "content-type": "application/json; charset=utf-8" },
+            body: pingBody,
+          });
+          inStatus = inRes.status;
+          inBody = await inRes.text();
+        } catch (e) {
+          inStatus = 0; inBody = String(e);
+        }
+        usedEndpoint = ep;
+        trail.push(ep + " -> HTTP " + inStatus);
+        if (inStatus === 200 || inStatus === 202) break;
       }
       const accepted = inStatus === 200 || inStatus === 202;
       const report = (accepted
-        ? "OK - IndexNow accepted the batch (HTTP " + inStatus + ")."
-        : "IndexNow answered HTTP " + inStatus + ".")
+        ? "OK - IndexNow accepted the batch at " + usedEndpoint + " (HTTP " + inStatus + ")."
+        : "No IndexNow endpoint accepted the batch.")
+        + "\n" + trail.join("\n")
         + "\nSubmitted " + urlList.length + " URL(s):\n" + urlList.join("\n")
         + (inBody ? "\n\n" + inBody : "");
       return new Response(report, { status: accepted ? 200 : 502, headers: noIndexHdr });
