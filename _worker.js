@@ -218,6 +218,10 @@ const REDIRECTS_EXACT = {
   "/shore-excursions/cannes/grasse-gourdon-tourrettes": "/shore-excursions/cannes/grasse-gourdon",
   "/tours/cannes/provence-wine": "/tours/cannes/provence-rose-wine",
   "/tours/cannes": "/tours",
+  // 2026-12-17 — GSC "Not found (404)" audit: two guessed or externally
+  // linked slugs with an obvious live target.
+  "/privacy-policy": "/legal",
+  "/editorial/eze": "/editorial/nice-eze-monaco-one-day",
 };
 
 // ──────────────────────────────────────────────────────────────────────────
