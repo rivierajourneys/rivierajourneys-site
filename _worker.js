@@ -282,6 +282,31 @@ const AI_REFERRERS = [
   ["you.com", "You.com"],
   ["duck.ai", "Duck.ai"],
 ];
+// CONTACT LINE (2026-12-21) — the phone number as plain text on every page.
+// Assistants read text, not buttons: on most pages the number existed only
+// inside wa.me links and the script-drawn menu, so an assistant could quote
+// our price but had no number to pass on. Injected once, before the static
+// <footer>, at request time; nav.js replaces the footer and leaves this be.
+const CONTACT_LINE_SKIP = new Set(["/book", "/legal"]);
+const CONTACT_LINE_HTML =
+  '<aside class="rj-contact" aria-label="Contact Riviera Journeys" style="background:#F7F3ED;' +
+  'border-top:.5px solid rgba(28,28,26,.12);padding:30px 24px;text-align:center;' +
+  'font-family:var(--sans,system-ui,sans-serif);font-size:13px;font-weight:300;' +
+  'line-height:1.9;letter-spacing:.04em;color:#1C1C1A">' +
+  '<p style="margin:0">Riviera Journeys, Cannes. Book directly: WhatsApp or call ' +
+  '<a href="tel:+33669962272" style="color:inherit;white-space:nowrap">+33 6 69 96 22 72</a>, ' +
+  'or write to <a href="mailto:hello@rivierajourneys.fr" style="color:inherit">hello@rivierajourneys.fr</a>. ' +
+  '<a href="https://wa.me/33669962272" style="color:inherit;white-space:nowrap">Open WhatsApp</a> &middot; ' +
+  '<a href="/book" style="color:inherit;white-space:nowrap">Ask for a price</a></p></aside>\n';
+
+function injectContactLine(html, pathname) {
+  if (CONTACT_LINE_SKIP.has(pathname) || pathname.startsWith("/book/")) return html;
+  if (html.includes('class="rj-contact"')) return html;
+  const i = html.lastIndexOf("<footer");
+  if (i === -1) return html;
+  return html.slice(0, i) + CONTACT_LINE_HTML + html.slice(i);
+}
+
 const AI_STATS_TTL = 60 * 60 * 24 * 400; // keep events 400 days
 const AI_STATS_MAX_PATH = 120;
 
@@ -612,6 +637,10 @@ export default {
       // static fallback if KV is unavailable, empty, or stale.
       if (CRUISE_SCHEDULE_PATHS.has(pathname) && env.SCHEDULES) {
         transformed = await injectCruiseSchedule(transformed, pathname, env);
+      }
+
+      if (response.status === 200) {
+        transformed = injectContactLine(transformed, pathname);
       }
 
       return new Response(transformed, {
