@@ -346,6 +346,30 @@ async function aiRecord(env, hit, pathname) {
   } catch (e) { /* counting must never break a page */ }
 }
 
+// CONTACT ACTIONS (2026-12-24) — cookie-consent.js posts "kind|path|via" to
+// /__hit when a visitor taps WhatsApp, phone or e-mail, opens the enquiry form
+// or has a form accepted. Same store, same rule: no IP, no id, no cookie.
+const ACT_KINDS = { whatsapp: "WhatsApp tapped", phone: "Call tapped",
+  email: "E-mail tapped", book: "Enquiry form opened", sent: "Enquiry form sent" };
+const ACT_VIA = new Set(["ChatGPT", "Perplexity", "Gemini", "Copilot", "Claude",
+  "Mistral", "Meta AI", "Grok", "DeepSeek", "Google", "Bing", "DuckDuckGo", "Brave", "Other site"]);
+
+async function actRecord(env, request) {
+  try {
+    const origin = request.headers.get("origin") || "";
+    if (origin && !/^https:\/\/(www\.)?rivierajourneys\.fr$/.test(origin)) return;
+    if (/bot|crawl|spider|headless/i.test(request.headers.get("user-agent") || "")) return;
+    const [kind, path, via] = (await request.text()).slice(0, 300).split("|");
+    if (!Object.hasOwn(ACT_KINDS, kind) || !/^\/[a-z0-9\-\/]*$/.test(path || "")) return;
+    const now = new Date();
+    const key = "ai:" + now.toISOString().slice(0, 10) + ":" + now.getTime().toString(36) +
+      "-" + Math.random().toString(36).slice(2, 8);
+    await env.SCHEDULES.put(key, "", { expirationTtl: AI_STATS_TTL,
+      metadata: { k: "act", s: kind, p: path.slice(0, AI_STATS_MAX_PATH),
+        v: ACT_VIA.has(via) ? via : "not known" } });
+  } catch (e) { /* counting must never break a page */ }
+}
+
 async function aiStatsReport(env, url) {
   let days = parseInt(url.searchParams.get("days") || "30", 10);
   if (!(days >= 1)) days = 30;
@@ -367,9 +391,14 @@ async function aiStatsReport(env, url) {
   const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
   const botBySource = {}, liveBySource = {}, refBySource = {};
   const botPaths = {}, livePaths = {}, refPaths = {}, byDay = {};
+  const actByKind = {}, actPaths = {}, actVia = {};
   for (const e of events) {
-    const d = byDay[e.d] || (byDay[e.d] = { bot: 0, live: 0, ref: 0 });
+    const d = byDay[e.d] || (byDay[e.d] = { bot: 0, live: 0, ref: 0, act: 0 });
     if (e.k === "ref") { inc(refBySource, e.s); inc(refPaths, e.p); d.ref++; }
+    else if (e.k === "act") {
+      const label = ACT_KINDS[e.s] || e.s;
+      inc(actByKind, label); inc(actPaths, e.p + "  (" + label + ")"); inc(actVia, e.v); d.act++;
+    }
     else {
       inc(botBySource, e.s); inc(botPaths, e.p); d.bot++;
       if (e.l) { inc(liveBySource, e.s); inc(livePaths, e.p); d.live++; }
@@ -378,7 +407,8 @@ async function aiStatsReport(env, url) {
   const data = { days, since, events: events.length, truncated,
     visitors_from_assistants: refBySource, visitor_landing_pages: refPaths,
     live_fetches: liveBySource, live_fetch_pages: livePaths,
-    all_robot_requests: botBySource, robot_pages: botPaths, by_day: byDay };
+    all_robot_requests: botBySource, robot_pages: botPaths,
+    contact_actions: actByKind, contact_action_pages: actPaths, contact_action_origins: actVia, by_day: byDay };
   if (url.searchParams.get("format") === "json") return JSON.stringify(data, null, 2);
 
   const top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
@@ -395,10 +425,15 @@ async function aiStatsReport(env, url) {
   out += "3. All AI robot requests (indexing and training included): " + sum(botBySource) + "\n";
   out += block("   by robot", botBySource, 20);
   out += block("   pages", botPaths, 20) + "\n";
-  out += "By day (people / live fetches / all robots)\n";
+  out += "4. Contact actions by visitors (counted since 2026-12-24): " + sum(actByKind) + "\n";
+  out += block("   by action", actByKind, 10);
+  out += block("   pages", actPaths, 25);
+  out += block("   where the visitor had come from", actVia, 20) + "\n";
+  out += "By day (people / live fetches / all robots / contact actions)\n";
   for (const d of Object.keys(byDay).sort().reverse().slice(0, 62)) {
     out += "  " + d + "  " + String(byDay[d].ref).padStart(4) + " / " +
-      String(byDay[d].live).padStart(4) + " / " + String(byDay[d].bot).padStart(5) + "\n";
+      String(byDay[d].live).padStart(4) + " / " + String(byDay[d].bot).padStart(5) +
+      " / " + String(byDay[d].act).padStart(4) + "\n";
   }
   if (truncated) out += "\nNote: list truncated; narrow the range with ?days=N.\n";
   return out;
@@ -421,6 +456,11 @@ export default {
     // in the tools we tried; the Worker has no such limits). The key is
     // public by design — the key file sits in the site root.
     // ──────────────────────────────────────────────────────────────────
+    // CONTACT ACTIONS: one-way counter, always answers 204.
+    if (pathname === "/__hit") {
+      if (env.SCHEDULES && request.method === "POST") await actRecord(env, request);
+      return new Response(null, { status: 204, headers: { "x-robots-tag": "noindex", "cache-control": "no-store" } });
+    }
     // AI-STATS: read-out, then count this request (never blocks the page).
     if (pathname === "/__ai-stats") {
       const body = env.SCHEDULES ? await aiStatsReport(env, url) : "KV binding missing.";

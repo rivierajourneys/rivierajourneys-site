@@ -134,7 +134,42 @@
     document.head.appendChild(s);
   }
 
+  // Anonymous contact counter (2026-12-24): tells /__ai-stats that a button was
+  // tapped, on which page, and which site the visit came from. No cookie, no
+  // storage, no identifier, so it runs whatever the consent choice.
+  var VIA = (function () {
+    var q = new URLSearchParams(location.search);
+    if (q.get('via')) return q.get('via');
+    var host = '';
+    try { host = new URL(document.referrer).hostname; } catch (e) {}
+    if (/(^|\.)rivierajourneys\.fr$/.test(host)) host = '';
+    var hay = (host + ' ' + (q.get('utm_source') || '')).toLowerCase();
+    var known = [['chatgpt', 'ChatGPT'], ['openai', 'ChatGPT'], ['perplexity', 'Perplexity'], ['gemini', 'Gemini'],
+      ['copilot', 'Copilot'], ['claude', 'Claude'], ['mistral', 'Mistral'], ['meta.ai', 'Meta AI'], ['grok', 'Grok'],
+      ['deepseek', 'DeepSeek'], ['google', 'Google'], ['bing', 'Bing'], ['duckduckgo', 'DuckDuckGo'], ['brave', 'Brave']];
+    for (var i = 0; i < known.length; i++) if (hay.indexOf(known[i][0]) !== -1) return known[i][1];
+    return host ? 'Other site' : '';
+  })();
+  function hit(kind) {
+    try {
+      var path = location.pathname.replace(/\/index\.html$/, '').replace(/\/$/, '') || '/';
+      var body = kind + '|' + path + '|' + VIA;
+      if (!(navigator.sendBeacon && navigator.sendBeacon('/__hit', body))) {
+        fetch('/__hit', { method: 'POST', body: body, keepalive: true });
+      }
+    } catch (e) { /* counting must never break a page */ }
+  }
+
   function setupContactTracking() {
+    // The origin of the visit travels to the enquiry form in the link itself.
+    if (VIA) document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest && e.target.closest('a[href^="/book"]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      if (h.indexOf('via=') === -1) a.setAttribute('href', h + (h.indexOf('?') === -1 ? '?' : '&') + 'via=' + encodeURIComponent(VIA));
+    }, true);
+    if (/^\/book(\/|$)/.test(location.pathname)) hit('book');
+
     var pageId = window.location.pathname.replace(/\//g, '-').replace(/^-|-$/g, '') || 'home';
 
     // UTM-tag WhatsApp links so attribution survives the redirect.
@@ -163,6 +198,7 @@
       var linkType = href.indexOf('https://wa.me/') === 0 ? 'whatsapp'
                    : href.indexOf('mailto:') === 0 ? 'email'
                    : 'phone';
+      hit(linkType);
       gtag('event', 'contact_click', {
         'contact_method': linkType,
         'page_path': window.location.pathname
@@ -193,6 +229,15 @@
         refField.name = 'Came from';
         refField.value = document.referrer || 'direct / none';
         bookForm.appendChild(refField);
+      }
+
+      // Counted only when the form service has accepted the enquiry
+      var okBox = document.getElementById('success');
+      if (okBox && window.MutationObserver) {
+        var mo = new MutationObserver(function () {
+          if (okBox.style.display === 'flex' || okBox.style.display === 'block') { mo.disconnect(); hit('sent'); }
+        });
+        mo.observe(okBox, { attributes: true, attributeFilter: ['style'] });
       }
 
       bookForm.addEventListener('submit', function () {
