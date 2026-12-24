@@ -100,6 +100,17 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',mark); else mark();
 })();
 
+/* iPhone, upright: let the page use the whole screen, so the contact bar reaches the bottom edge
+   when the browser hides its toolbar. On its side the default stays, clear of the camera. */
+(function(){
+  var m=document.querySelector('meta[name="viewport"]');
+  if(!m||!window.matchMedia) return;
+  var base=m.getAttribute('content'), q=window.matchMedia('(orientation:portrait) and (max-width:768px)');
+  function fit(){ m.setAttribute('content', q.matches ? base+', viewport-fit=cover' : base); }
+  fit();
+  if(q.addEventListener) q.addEventListener('change',fit); else if(q.addListener) q.addListener(fit);
+})();
+
 /* Contact bar on phones: WhatsApp, call, enquiry. Skipped where a page has its own bar, and on the form and legal pages. */
 (function(){
   function add(){

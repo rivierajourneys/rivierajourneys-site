@@ -901,18 +901,14 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
     display: grid; grid-template-columns: 1fr 1fr 1fr;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
     background: var(--warm);
-    padding-bottom: env(safe-area-inset-bottom);
   }
   .mbar a {
     font-family: var(--sans); font-size: 10.5px; font-weight: 500;
     letter-spacing: .2em; text-transform: uppercase;
-    color: var(--bone); text-align: center; padding: 18px 4px;
+    color: var(--bone); text-align: center; padding: 18px 4px calc(18px + env(safe-area-inset-bottom));
     border-right: .5px solid rgba(247,243,237,.18);
   }
   .mbar a:last-child { border-right: 0; background: var(--terra); color: #FFFFFF; }
-  /* iPhone: carry the bar down to the screen edge when the browser hides its toolbar */
-  .mbar::after, .mbar a:last-child::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 90px; background: var(--warm); pointer-events: none; }
-  .mbar a:last-child::after { left: 66.6667%; background: var(--terra); z-index: 1; }
 }
 </style>
 <meta property="article:modified_time" content="2026-09-01T09:00:00+02:00">
