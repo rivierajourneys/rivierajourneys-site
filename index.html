@@ -909,7 +909,10 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
     color: var(--bone); text-align: center; padding: 18px 4px;
     border-right: .5px solid rgba(247,243,237,.18);
   }
-  .mbar a:last-child { border-right: 0; background: var(--sand); color: var(--warm); }
+  .mbar a:last-child { border-right: 0; background: var(--terra); color: #FFFFFF; }
+  /* iPhone: carry the bar down to the screen edge when the browser hides its toolbar */
+  .mbar::after, .mbar a:last-child::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 90px; background: var(--warm); pointer-events: none; }
+  .mbar a:last-child::after { left: 66.6667%; background: var(--terra); z-index: 1; }
 }
 </style>
 <meta property="article:modified_time" content="2026-09-01T09:00:00+02:00">
