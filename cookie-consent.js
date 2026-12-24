@@ -1,7 +1,7 @@
 /* ============================================================
  * RIVIERA JOURNEYS — cookie-consent.js
  *
- * Last updated: 2026-08-18
+ * Last updated: 2026-12-24
  *
  * 2026-08-18 changes (Week-0, site workplan):
  *   8. "Came from" hidden field — document.referrer rides along with
@@ -249,13 +249,13 @@
       + '#rj-consent .rj-c-btn--decline:hover{color:#1C1C1A;border-bottom-color:#1C1C1A}'
       + '@media (max-width:768px){'
       // On phones the strip sits under the nav, clear of the hero buttons and of the contact bar
-      +   '#rj-consent{left:12px;right:12px;top:78px;bottom:auto;width:auto;max-width:none;padding:16px 18px;transform:translateY(-180%)}'
+      +   '#rj-consent{left:12px;right:12px;top:74px;bottom:auto;width:auto;max-width:none;padding:12px 14px;transform:translateY(-180%)}'
       +   '#rj-consent.is-visible{transform:translateY(0)}'
       +   '#rj-consent .rj-c-rubric{display:none}'
-      +   '#rj-consent .rj-c-headline{font-size:17px;margin-bottom:6px}'
-      +   '#rj-consent .rj-c-body{font-size:12.5px;line-height:1.5;margin-bottom:12px}'
+      +   '#rj-consent .rj-c-headline{display:none}'
+      +   '#rj-consent .rj-c-body{font-size:13px;line-height:1.45;margin-bottom:8px}'
       +   '#rj-consent .rj-c-actions{gap:18px}'
-      +   '#rj-consent .rj-c-btn--accept{padding:12px 22px;font-size:10px}'
+      +   '#rj-consent .rj-c-btn--accept{padding:9px 16px;font-size:10px}'
       + '}';
     document.head.appendChild(style);
 
@@ -266,8 +266,8 @@
     el.setAttribute('aria-live', 'polite');
     el.innerHTML = ''
       + '<div class="rj-c-rubric">A note on measurement</div>'
-      + '<div class="rj-c-headline">We measure which essays are read. Nothing more.</div>'
-      + '<div class="rj-c-body">Google Analytics tells us which pages travellers actually finish — so we know what to write next. No advertising, no profiling, no resale. Read the <a href="/legal#cookies">full notice</a>.</div>'
+      + '<div class="rj-c-headline">We count page visits. Nothing more.</div>'
+      + '<div class="rj-c-body">We count page visits with Google Analytics, only if you agree. No advertising, no resale. <a href="/legal#cookies">Full notice</a>.</div>'
       + '<div class="rj-c-actions">'
       +   '<button type="button" class="rj-c-btn rj-c-btn--accept" data-rj-consent="accept">'
       +     '<span>Allow measurement</span>'
@@ -277,10 +277,21 @@
       + '</div>';
     document.body.appendChild(el);
 
-    // Animate in after DOM paints
-    requestAnimationFrame(function () {
-      requestAnimationFrame(function () { el.classList.add('is-visible'); });
-    });
+    // Desktop: animate in after DOM paints. Phones (2026-12-24): wait until the
+    // visitor has scrolled past the first screen, so the strip never covers the
+    // title and the price. Nothing is measured before a choice, so waiting is safe.
+    function show() { el.classList.add('is-visible'); }
+    if (window.matchMedia('(max-width:768px)').matches) {
+      var onScroll = function () {
+        if (window.pageYOffset < window.innerHeight * 1.2) return;
+        window.removeEventListener('scroll', onScroll);
+        show();
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    } else {
+      requestAnimationFrame(function () { requestAnimationFrame(show); });
+    }
 
     el.querySelector('[data-rj-consent="accept"]').addEventListener('click', function () {
       writeState('accepted');

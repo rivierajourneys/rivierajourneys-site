@@ -115,3 +115,12 @@
   html.has-rj-mbar body{padding-bottom:calc(54px + env(safe-area-inset-bottom))}
 }
 @media print{.rj-mbar{display:none!important}}
+
+/* 2026-12-24 — phones: the 130vh hero pushed the price and both buttons below
+   the first screen. Title, price and buttons now sit together inside one screen. */
+@media(max-width:768px){
+  section.hero:has(> .hero-title-block){height:auto!important;min-height:calc(100svh - 54px)!important;display:flex;flex-direction:column;justify-content:flex-end;padding-top:96px;box-sizing:border-box}
+  section.hero > .hero-title-block,section.hero > .hero-actions-block{position:relative!important;bottom:auto!important;left:auto;right:auto}
+  section.hero > .hero-title-block{padding-bottom:22px!important}
+  section.hero > .hero-actions-block{padding-bottom:28px!important}
+}
