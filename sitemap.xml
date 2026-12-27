@@ -90,6 +90,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://rivierajourneys.fr/tours/nice/mimosa-tanneron</loc>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://rivierajourneys.fr/tours/nice/eze-monaco-menton</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
