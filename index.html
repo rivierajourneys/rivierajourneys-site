@@ -791,6 +791,14 @@ a { text-decoration: none; color: inherit; }
 .prices-foot { text-align: center; }
 
 .featured { padding: 0 0 0; }
+/* 2026-12-28: one column on the left, over the open sea; the harbour stays clear */
+.featured .featured-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; text-align: left; padding: 96px 64px 72px; }
+.featured .featured-content > * { position: static; transform: none; width: auto; margin: 0; align-self: flex-start; text-align: left; }
+.featured .featured-content > .featured-rubric { color: var(--sand); }
+.featured .featured-content > .featured-h2 { max-width: none; margin: 20px 0 26px; text-align: left; }
+.featured .featured-content > .featured-dek { max-width: 520px; }
+.featured .featured-content > .featured-meta { margin: 28px 0 0; }
+.featured .featured-vignette { background: linear-gradient(to right, rgba(28,28,26,.62) 0%, rgba(28,28,26,.42) 38%, rgba(28,28,26,0) 72%), linear-gradient(to bottom, rgba(28,28,26,.12) 0%, rgba(28,28,26,.3) 100%); }
 .more { max-width: 1180px; margin: 0 auto; padding: 72px 64px 96px; }
 .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
 .more-col h3 { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--stone); padding-bottom: 14px; border-bottom: .5px solid var(--rule); margin-bottom: 6px; }
@@ -889,6 +897,10 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
   .featured-content > .featured-h2 { position: static; transform: none; width: auto; max-width: none; text-align: left; grid-row: 3; align-self: end; margin: 0 0 14px; }
   .featured-content > .featured-dek { grid-row: 4; font-size: 14.5px; line-height: 1.6; }
   .featured-content > .featured-meta { grid-row: 5; margin-top: 16px; }
+  .featured .featured-content { padding: 26px 24px 34px; }
+  .featured .featured-content > .featured-h2 { margin: 14px 0 14px; align-self: flex-start; }
+  .featured .featured-content > .featured-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; }
+  .featured .featured-vignette { background: linear-gradient(to bottom, rgba(28,28,26,.1) 0%, rgba(28,28,26,.5) 38%, rgba(28,28,26,.66) 100%); }
   .prices { padding: 56px 24px 72px; }
   .price-table td { font-size: 14.5px; padding: 14px 0; }
   .price-table td:last-child { font-size: 18px; padding-left: 12px; }
@@ -1083,7 +1095,7 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
     <div class="featured-content">
       <div class="featured-rubric">A private day &middot; from Cannes or Nice</div>
       <h2 class="featured-h2">Nice, Eze &amp; Monaco<br><em>on the right Corniche.</em></h2>
-      <p class="featured-dek">The Promenade des Anglais at the hour after the cleaners and before the tour buses. Nice old town is fifteen minutes east on foot, the flower market on cours Saleya is opening, the cafes around place Rossetti are still quiet. Photographed from the eastern end, looking west toward Cap d&rsquo;Antibes on the horizon. The route continues from here through Eze and on to Monaco, climbing the Moyenne Corniche in the late morning.</p>
+      <p class="featured-dek">The Promenade des Anglais after the cleaners and before the tour buses. The flower market on cours Saleya is opening, the cafes around place Rossetti are still quiet. Then the Moyenne Corniche to Eze, and on to Monaco.</p>
       <div class="featured-meta">
         <span class="featured-price">&euro; 800</span>
         <span class="featured-pv">per vehicle</span>
