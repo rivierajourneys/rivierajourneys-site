@@ -8,7 +8,7 @@
     var link = document.createElement('link');
     link.id = 'rj-nav-css';
     link.rel = 'stylesheet';
-    link.href = '/nav.css?v=20261228';
+    link.href = '/nav.css?v=20261228b';
     document.head.appendChild(link);
   }
   // 1b. Inject cookie-consent.js (Consent Mode v2 + GA4 after consent)

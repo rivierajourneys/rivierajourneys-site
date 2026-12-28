@@ -350,7 +350,7 @@ async function aiRecord(env, hit, pathname) {
 // /__hit when a visitor taps WhatsApp, phone or e-mail, opens the enquiry form
 // or has a form accepted. Same store, same rule: no IP, no id, no cookie.
 const ACT_KINDS = { whatsapp: "WhatsApp tapped", phone: "Call tapped",
-  email: "E-mail tapped", book: "Enquiry form opened", sent: "Enquiry form sent" };
+  email: "E-mail tapped", book: "Enquiry form opened", sent: "Enquiry form sent", ship: "Ship opened in a schedule" };
 const ACT_VIA = new Set(["ChatGPT", "Perplexity", "Gemini", "Copilot", "Claude",
   "Mistral", "Meta AI", "Grok", "DeepSeek", "Google", "Bing", "DuckDuckGo", "Brave", "Other site"]);
 
@@ -391,10 +391,11 @@ async function aiStatsReport(env, url) {
   const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
   const botBySource = {}, liveBySource = {}, refBySource = {};
   const botPaths = {}, livePaths = {}, refPaths = {}, byDay = {};
-  const actByKind = {}, actPaths = {}, actVia = {};
+  const actByKind = {}, actPaths = {}, actVia = {}, shipPaths = {};
   for (const e of events) {
     const d = byDay[e.d] || (byDay[e.d] = { bot: 0, live: 0, ref: 0, act: 0 });
     if (e.k === "ref") { inc(refBySource, e.s); inc(refPaths, e.p); d.ref++; }
+    else if (e.k === "act" && e.s === "ship") { inc(shipPaths, e.p); }
     else if (e.k === "act") {
       const label = ACT_KINDS[e.s] || e.s;
       inc(actByKind, label); inc(actPaths, e.p + "  (" + label + ")"); inc(actVia, e.v); d.act++;
@@ -408,7 +409,7 @@ async function aiStatsReport(env, url) {
     visitors_from_assistants: refBySource, visitor_landing_pages: refPaths,
     live_fetches: liveBySource, live_fetch_pages: livePaths,
     all_robot_requests: botBySource, robot_pages: botPaths,
-    contact_actions: actByKind, contact_action_pages: actPaths, contact_action_origins: actVia, by_day: byDay };
+    contact_actions: actByKind, contact_action_pages: actPaths, contact_action_origins: actVia, ships_opened: shipPaths, by_day: byDay };
   if (url.searchParams.get("format") === "json") return JSON.stringify(data, null, 2);
 
   const top = (o, n) => Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n);
@@ -429,6 +430,8 @@ async function aiStatsReport(env, url) {
   out += block("   by action", actByKind, 10);
   out += block("   pages", actPaths, 25);
   out += block("   where the visitor had come from", actVia, 20) + "\n";
+  out += "5. Ships opened in the cruise schedules (since 2026-12-28): " + sum(shipPaths) + "\n";
+  out += block("   pages", shipPaths, 5) + "\n";
   out += "By day (people / live fetches / all robots / contact actions)\n";
   for (const d of Object.keys(byDay).sort().reverse().slice(0, 62)) {
     out += "  " + d + "  " + String(byDay[d].ref).padStart(4) + " / " +

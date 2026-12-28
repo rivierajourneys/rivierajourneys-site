@@ -125,17 +125,19 @@
   section.hero > .hero-actions-block{padding-bottom:28px!important}
 }
 
-/* 2026-12-28 - RJ monogram (rj-mark.svg, the favicon drawing). Phones: always the
-   monogram. Desktop: the full name on the first screen, the monogram once scrolled.
+/* 2026-12-28 - RJ monogram (rj-mark.svg, the favicon drawing) instead of the name, on
+   every screen: light over the hero photo, dark once scrolled or with a menu open.
    The words stay in the link for search engines and screen readers. */
-.nav-logo{position:relative;display:inline-flex!important;align-items:center;min-height:44px;white-space:nowrap}
-.nav-logo::before{content:'';position:absolute;left:0;top:50%;width:30px;height:38px;transform:translateY(-50%);background:var(--warm,#1C1C1A);-webkit-mask:url(/rj-mark.svg) left center/contain no-repeat;mask:url(/rj-mark.svg) left center/contain no-repeat;opacity:0;transition:opacity .4s,background .4s}
-.nav.scrolled .nav-logo{color:transparent!important}
-.nav.scrolled .nav-logo::before{opacity:1}
-@media(max-width:768px){
-  .nav .nav-logo{color:transparent!important}
-  .nav .nav-logo::before{opacity:1;background:var(--bone,#F7F3ED)}
-  .nav.scrolled .nav-logo::before{background:var(--warm,#1C1C1A)}
-}
+.nav .nav-logo{position:relative;display:inline-flex!important;align-items:center;min-height:44px;white-space:nowrap;color:transparent!important}
+.nav.scrolled .nav-logo,.nav.mega-active .nav-logo{color:transparent!important}
+.nav .nav-logo::before{content:'';position:absolute;left:0;top:50%;width:25px;height:32px;transform:translateY(-50%);background:var(--bone,#F7F3ED);-webkit-mask:url(/rj-mark.svg) left center/contain no-repeat;mask:url(/rj-mark.svg) left center/contain no-repeat;transition:background .4s}
+.nav.scrolled .nav-logo::before,.nav.mega-active .nav-logo::before{background:var(--warm,#1C1C1A)}
 /* The two cruise schedules carry an older .burger-line margin that squeezed the lines to nothing */
 .nav-burger .burger-line{margin:0!important;flex:none}
+/* Pages that open on a light background, without a hero photo: the menu starts dark */
+.nav:has(+ .page-wrap) .nav-logo::before,.nav:has(+ .page-header) .nav-logo::before{background:var(--warm,#1C1C1A)}
+.nav:has(+ .page-wrap) .nav-links>li>a,.nav:has(+ .page-header) .nav-links>li>a,.nav:has(+ .page-wrap) .nav-cta span,.nav:has(+ .page-header) .nav-cta span{color:var(--stone,#6B6860)!important}
+.nav:has(+ .page-wrap) .burger-line,.nav:has(+ .page-header) .burger-line{background:var(--warm,#1C1C1A)}
+/* Grasse pages: the hero sky is almost as light as the menu, so a soft shade sits behind it */
+.nav:has(+ .hero img[src*="gourdon-village-cliff-edge-dusk-gorges-du-loup-shore-excursion-cannes.avif"])::before{content:'';position:absolute;left:0;right:0;top:0;height:150px;z-index:-1;pointer-events:none;background:linear-gradient(to bottom,rgba(28,28,26,.5),rgba(28,28,26,0));transition:opacity .4s}
+.nav.scrolled:has(+ .hero img[src*="gourdon-village-cliff-edge-dusk-gorges-du-loup-shore-excursion-cannes.avif"])::before,.nav.mega-active:has(+ .hero img[src*="gourdon-village-cliff-edge-dusk-gorges-du-loup-shore-excursion-cannes.avif"])::before{opacity:0}
