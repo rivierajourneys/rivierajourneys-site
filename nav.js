@@ -8,7 +8,7 @@
     var link = document.createElement('link');
     link.id = 'rj-nav-css';
     link.rel = 'stylesheet';
-    link.href = '/nav.css';
+    link.href = '/nav.css?v=20261228';
     document.head.appendChild(link);
   }
   // 1b. Inject cookie-consent.js (Consent Mode v2 + GA4 after consent)
@@ -17,9 +17,17 @@
   if (!document.getElementById('rj-consent')) {
     var s = document.createElement('script');
     s.id = 'rj-consent';
-    s.src = '/cookie-consent.js';
+    s.src = '/cookie-consent.js?v=20261228';
     s.defer = true;
     document.head.appendChild(s);
+  }
+
+  // 1c. Contact counter, apart from the consent file that ad blockers refuse
+  if (!document.getElementById('rj-contact-js')) {
+    var c = document.createElement('script');
+    c.id = 'rj-contact-js';
+    c.src = '/contact.js?v=20261228';
+    document.head.appendChild(c);
   }
 
   // 2. Skip pages that already have the full mega menu
