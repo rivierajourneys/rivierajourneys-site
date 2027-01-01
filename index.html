@@ -7,6 +7,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F6F5F2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Analytics + Cookie Consent (Consent Mode v2) -->
 <script src="/cookie-consent.js?v=20261228" defer></script>
@@ -29,901 +30,197 @@
 <meta name="twitter:image" content="https://rivierajourneys.fr/photos/og-home.jpg">
 
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Cormorant+SC:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="/nav.css?v=20261228b">
+<link rel="stylesheet" href="/nav.css?v=20270101">
 
 <style>
-/* ═══════════════════════════════════════════════════════════
-   RIVIERA JOURNEYS — homepage in Kinfolk register
-   Tokens preserved (--paper, --terra, --warm, --serif, --body)
-   Editorial cadence + commercial entry points
-   ═══════════════════════════════════════════════════════════ */
-:root {
-  --paper:    #F5F1E8;
-  --paper-2:  #EDE7D9;
-  --bone:     #FDFAF6;
-  --bone2:    #F7F3ED;
-  --parch:    #EAE3D7;
-  --rule:     #D4CDBA;
-  --sand:     #C4AA82;
-  --stone:    #8C8880;
-  --slate:    #3D3D38;
-  --warm:     #1C1C1A;
-  --terra:    #A86543;
-  --deep:     #2B2B27;
-
-  --serif:    'Cormorant Garamond', Georgia, serif;
-  --sc:       'Cormorant SC', Georgia, serif;
-  --body:     'Newsreader', Georgia, serif;
-  --sans:     'Jost', -apple-system, BlinkMacSystemFont, sans-serif;
-
-  --ease:     cubic-bezier(.25,.46,.45,.94);
-  --slow:     cubic-bezier(.16,1,.3,1);
-}
-*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; font-size: 16px; }
-body {
-  background: var(--paper);
-  color: var(--warm);
-  font-family: var(--body);
-  font-weight: 400;
-  font-size: 17px;
-  line-height: 1.7;
-  cursor: none;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow-x: hidden;
-}
-img { display: block; max-width: 100%; height: auto; }
-a { text-decoration: none; color: inherit; }
-::selection { background: var(--terra); color: var(--paper); }
-
+/* RIVIERA JOURNEYS - homepage v4 (2027-01-01), phone first. Shared system: /nav.css */
+:root{--paper:#F6F5F2;--paper-2:#ECEAE5;--bone:#FFFFFF;--bone2:#F6F5F2;--parch:#E6E4DF;--rule:#DBD8D2;--sand:#4D6570;--stone:#66645F;--slate:#3B3A37;--warm:#17181A;--terra:#13465B;--deep:#232528;--serif:ui-serif,'New York','RJ Serif',Georgia,serif;--sc:-apple-system,BlinkMacSystemFont,'RJ Inter',system-ui,sans-serif;--body:var(--sc);--sans:var(--sc);--ease:cubic-bezier(.25,.46,.45,.94);--slow:cubic-bezier(.16,1,.3,1)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{color:var(--warm);font-size:17px;line-height:1.5;cursor:none;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--terra);color:var(--bone)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* ── CURSOR (locked) ── */
-.cursor {
-  position: fixed; width: 10px; height: 10px;
-  background: var(--warm); border-radius: 50%;
-  pointer-events: none; z-index: 9999;
-  transform: translate(-50%,-50%);
-  mix-blend-mode: multiply;
-  transition: width .3s var(--slow), height .3s var(--slow);
-}
-.cursor-ring {
-  position: fixed; width: 36px; height: 36px;
-  border: .5px solid var(--warm); border-radius: 50%;
-  pointer-events: none; z-index: 9998;
-  transform: translate(-50%,-50%);
-  opacity: .5;
-  transition: width .5s var(--slow), height .5s var(--slow);
-}
-.cursor.hover { width: 6px; height: 6px; }
-.cursor-ring.hover { width: 56px; height: 56px; opacity: .2; }
+.cursor{position:fixed;width:10px;height:10px;background:var(--warm);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply;transition:width .3s var(--slow),height .3s var(--slow)}
+.cursor-ring{position:fixed;width:36px;height:36px;border:.5px solid var(--warm);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5;transition:width .5s var(--slow),height .5s var(--slow)}
+.cursor.hover{width:6px;height:6px}
+.cursor-ring.hover{width:56px;height:56px;opacity:.2}
 
-/* ── REVEAL ── */
-.reveal { opacity: 0; transform: translateY(16px); transition: opacity 1s var(--slow), transform 1s var(--slow); }
-.reveal.visible { opacity: 1; transform: translateY(0); }
-.d1 { transition-delay: .1s } .d2 { transition-delay: .2s } .d3 { transition-delay: .3s }
+.wrap{max-width:1272px;margin:0 auto;padding:0 44px}
+.sec{padding:148px 0 0}
+.sec h2{font-size:clamp(33px,4.3vw,62px);max-width:16em}
+.ans{font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--slate);max-width:36em;margin-top:14px}
+.more{display:inline-flex;align-items:center;min-height:44px;font-weight:500;color:var(--terra)}
+.more::after{content:'';width:8px;height:8px;margin-left:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+.links{display:flex;flex-wrap:wrap;gap:0 28px;margin-top:20px}
 
-/* ── PROGRESS ── */
-.progress-bar { position: fixed; top: 0; left: 0; height: 1px; background: var(--terra); z-index: 200; transition: width .1s linear; }
+/* ── First screen ── */
+.home-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(440px,480px);gap:56px;align-items:center;padding-top:32px}
+.home-top h1{opacity:1}
+.proof{margin-top:16px;color:var(--slate)}
+.proof b{font-weight:500;color:var(--warm)}
+.proof .stars{color:var(--terra);letter-spacing:.06em}
+.finder{background:var(--bone);border-radius:30px;padding:10px;box-shadow:0 18px 60px rgba(23,24,26,.09)}
+.finder[hidden]{display:none}
+.seg{position:relative;border:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(23,24,26,.07);border-radius:22px;padding:3px}
+.seg i{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);border-radius:19px;background:#fff;box-shadow:0 2px 8px rgba(23,24,26,.14);transition:transform .45s var(--slow)}
+.seg label{position:relative;z-index:1}
+.seg input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:inherit}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:40px;font-size:15px;font-weight:500;letter-spacing:-.015em;white-space:nowrap}
+.seg input:focus-visible+span{outline:3px solid var(--terra);outline-offset:-2px;border-radius:19px}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:54px;padding:0 14px;border-bottom:1px solid rgba(23,24,26,.09)}
+.row label{flex:none;color:var(--stone)}
+.row select,.row input{flex:1;min-width:0;height:54px;border:0;background:transparent;font:inherit;font-weight:500;letter-spacing:-.015em;color:var(--warm);text-align:right;text-align-last:right;cursor:inherit;-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
+.row input{display:flex;justify-content:flex-end}
+.row input::-webkit-date-and-time-value{text-align:right}
+.row select{padding-right:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16' fill='none' stroke='%2313465B' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 5.5l3-3 3 3M2 10.5l3 3 3-3'/%3E%3C/svg%3E") right center/10px 16px no-repeat}
+.row:focus-within{box-shadow:inset 0 -2px 0 var(--terra)}
+.row select:focus-visible,.row input:focus-visible{outline:none}
+.sum{display:flex;align-items:center;gap:14px;padding:16px 8px 6px 14px}
+.sum-p{flex:1;min-width:0}
+.sum output{display:block;font-family:var(--serif);font-size:46px;font-weight:400;line-height:1;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums}
+.sum-p span{display:block;font-size:14px;line-height:1.3;color:var(--stone);margin-top:4px}
+.sum output.tick{animation:tick .45s var(--slow)}
+@keyframes tick{from{transform:translateY(30%);filter:blur(4px)}}
+.f-form{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--terra);font-weight:500;font-size:16px}
 
-/* ═══════════════════════════════════════════════════════════
-   HERO — shore-excursion style
-   130vh tall · title block at bottom 35vh · actions at bottom 0
-   ═══════════════════════════════════════════════════════════ */
-.hero {
-  position: relative;
-  height: 130vh;
-  min-height: 640px;
-  overflow: hidden;
-  background: var(--warm);
-}
-.hero-photo { position: absolute; inset: 0; background: var(--deep); }
-.hero-photo img {
-  width: 100%; height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-  animation: heroZoomOut 8s var(--ease) forwards;
-}
-@keyframes heroZoomOut { from { transform: scale(1.12); } to { transform: scale(1); } }
-.hero-v {
-  position: absolute; inset: 0; z-index: 2;
-  background: linear-gradient(to top, rgba(28,28,26,.88) 0%, rgba(28,28,26,.32) 55%, transparent 100%);
-}
-.hero-g {
-  position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: .5;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");
-  background-size: 200px;
-}
-.hero-title-block, .hero-actions-block {
-  position: absolute; left: 0; right: 0;
-  z-index: 4;
-  padding: 0 96px;
-}
-.hero-title-block { bottom: 35vh; }
-.hero-actions-block { bottom: 0; padding-bottom: 64px; }
-.hero-inner { width: 100%; }
-.hero-kicker {
-  font-family: var(--sans);
-  font-size: 10px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-  display: flex; align-items: center; gap: 14px;
-  margin-bottom: 28px;
-  opacity: 0; animation: fadeUp .7s var(--slow) .2s forwards;
-}
-.hero-kicker::before {
-  content: ''; display: block; width: 28px; height: .5px;
-  background: var(--terra);
-}
-.hero h1 {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(48px, 5.5vw, 96px);
-  letter-spacing: -.022em;
-  color: rgba(247,243,237,.55);
-  line-height: 1.02;
-  margin-bottom: 0;
-  max-width: 1280px;
-  opacity: 0; animation: fadeUp .8s var(--slow) .4s forwards;
-}
-.hero h1 .h1-sub { display: block; margin-bottom: 4px; }
-.hero h1 em { font-style: italic; color: #fff; }
-.hero-meta {
-  display: flex; align-items: center; gap: 6px 20px;
-  flex-wrap: wrap;
-  margin-bottom: 32px;
-  opacity: 0; animation: fadeUp .7s var(--slow) .6s forwards;
-}
-.hero-price {
-  font-family: var(--serif); font-size: 24px; font-weight: 400;
-  color: var(--bone);
-}
-.hero-pill {
-  font-family: var(--sans); font-size: 12.5px; font-weight: 500;
-  color: rgba(247,243,237,.65);
-  display: flex; align-items: center; gap: 8px;
-}
-.hero-pill::before {
-  content: ''; display: block;
-  width: 3px; height: 3px; border-radius: 50%;
-  background: rgba(196,170,130,.5);
-}
-.hero-acts {
-  display: flex; align-items: center; gap: 20px;
-  flex-wrap: wrap;
-  opacity: 0; animation: fadeUp .7s var(--slow) .8s forwards;
-}
-.btn-sand {
-  font-family: var(--sans); font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--warm); background: var(--sand);
-  padding: 16px 32px;
-  display: inline-flex; align-items: center; gap: 12px;
-  position: relative; overflow: hidden;
-  transition: color .4s;
-}
-.btn-sand::before {
-  content: ''; position: absolute; inset: 0;
-  background: var(--terra);
-  transform: translateX(-101%);
-  transition: transform .5s var(--slow);
-}
-.btn-sand:hover::before { transform: translateX(0); }
-.btn-sand:hover { color: var(--bone); }
-.btn-sand span, .btn-sand svg { position: relative; z-index: 1; }
-.btn-sand svg { width: 14px; height: 14px; stroke: currentColor; fill: none; transition: transform .35s; }
-.btn-sand:hover svg { transform: translateX(4px); }
-.btn-bone {
-  font-family: var(--sans); font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--warm); background: var(--bone);
-  padding: 16px 32px;
-  display: inline-flex; align-items: center; gap: 12px;
-  position: relative; overflow: hidden;
-  white-space: nowrap;
-  transition: color .4s;
-}
-.btn-bone::before {
-  content: ''; position: absolute; inset: 0;
-  background: var(--terra);
-  transform: translateX(-101%);
-  transition: transform .6s var(--slow);
-}
-.btn-bone:hover::before { transform: translateX(0); }
-.btn-bone:hover { color: var(--bone); }
-.btn-bone span, .btn-bone svg { position: relative; z-index: 1; }
-.btn-bone svg { width: 14px; height: 14px; stroke: currentColor; fill: none; transition: transform .35s; }
-.btn-bone:hover svg { transform: translateX(4px); }
-.btn-ghost {
-  font-family: var(--sans); font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: rgba(247,243,237,.7);
-  display: inline-flex; align-items: center; gap: 10px;
-  padding: 16px 0;
-  position: relative;
-  transition: color .35s, gap .35s;
-}
-.btn-ghost:hover { color: var(--terra); gap: 16px; }
-.btn-ghost svg { width: 14px; height: 14px; stroke: currentColor; fill: none; transition: transform .35s; }
-.btn-ghost:hover svg { transform: translateX(4px); }
-@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+/* ── Swipe rail of cards ── */
+.rail{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:36px}
+.card{display:flex;flex-direction:column;background:var(--bone);border-radius:28px;overflow:hidden;transition:transform .45s var(--slow)}
+.card .ph{overflow:hidden;background:var(--parch)}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .tx{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.card h3{font-family:var(--serif);font-size:clamp(24px,2.2vw,31px);font-weight:400;line-height:1.12;letter-spacing:-.018em}
+.card p{font-size:16px;line-height:1.45;color:var(--slate);margin-top:8px}
+.card .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:auto;padding-top:20px;font-family:var(--serif);font-size:25px;font-variant-numeric:lining-nums;letter-spacing:-.02em}
+.card .pr small{font-family:var(--sans);font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--terra)}
+.c8{grid-column:span 8}.c7{grid-column:span 7}.c5{grid-column:span 5}.c4{grid-column:span 4}.c6{grid-column:span 6}
+.c8 .ph,.c7 .ph{aspect-ratio:16/9}.c4 .ph{flex:1;min-height:220px}.c4 .ph+.tx{flex:none}.c6 .ph{aspect-ratio:3/2}
+.card.tone{background:var(--terra);color:#fff}
+.card.tone p,.card.tone .pr small{color:#fff}
+.card.tone h3{font-size:clamp(30px,3.2vw,44px);line-height:1.04}
+.card.tone .tx{padding:30px 28px 28px}
+.card.tone .pr{flex-direction:column;gap:10px}
+.card.tone .pr b{font-size:clamp(68px,7.6vw,112px);font-weight:400;letter-spacing:-.045em;line-height:.9}
 
-/* ═══════════════════════════════════════════════════════════
-   FEATURED — large image + headline + 1 paragraph + book link
-   The single big "story" of the page. Drives commerce subtly.
-   ═══════════════════════════════════════════════════════════ */
-.featured {
-  padding: 96px 0 128px;
-}
-.featured-img-wrap {
-  width: 100%;
-  position: relative;
-  background: var(--deep);
-  overflow: hidden;
-}
-.featured-vignette {
-  position: absolute; inset: 0;
-  background: linear-gradient(to bottom, rgba(28,28,26,.35) 0%, rgba(28,28,26,.15) 40%, rgba(28,28,26,.55) 100%);
-  pointer-events: none;
-  z-index: 1;
-}
-.featured-img {
-  width: 100%;
-  aspect-ratio: 16/9;
-  object-fit: cover;
-  display: block;
-  filter: brightness(.7);
-}
+/* ── Car ── */
+.car{display:grid;grid-template-columns:7fr 5fr;gap:16px;margin-top:36px}
+.car .ph{border-radius:28px;overflow:hidden;min-height:420px}
+.car .ph img{width:100%;height:100%;object-fit:cover;object-position:35% 50%}
+.list{list-style:none;background:var(--bone);border-radius:28px;padding:6px 24px}
+.list li{padding:18px 0;border-bottom:1px solid rgba(23,24,26,.09);color:var(--slate);font-size:16px;line-height:1.45}
+.list li:last-child{border:0}
+.list b{display:block;font-size:17px;font-weight:500;color:var(--warm)}
 
-.featured-content {
-  position: absolute; inset: 0;
-  z-index: 2;
-  display: grid;
-  grid-template-rows: auto 1fr auto auto;
-  padding: 56px 64px;
-}
-.featured-content > .featured-rubric { justify-self: end; align-self: start; margin: 0; }
-.featured-content > .featured-h2     {
-  position: absolute;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%);
-  max-width: 720px;
-  width: calc(100% - 128px);
-  text-align: center;
-  margin: 0;
-}
-.featured-content > .featured-dek    { grid-row: 3; justify-self: start; align-self: end; max-width: 520px; text-align: left; margin: 0; }
-.featured-content > .featured-meta   { grid-row: 4; justify-self: start; align-self: end; margin: 18px 0 0 0; }
-.featured-bl { display: flex; flex-direction: column; gap: 16px; justify-self: start; align-self: end; max-width: 540px; }
-.featured-rubric {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-  text-align: right;
-}
-.featured-rubric .sep { margin: 0 12px; color: rgba(168,101,67,.5); }
-.featured-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(34px, 3.6vw, 52px);
-  line-height: 1.05;
-  letter-spacing: -.018em;
-  color: var(--paper);
-  margin-bottom: 22px;
-}
-.featured-h2 em { font-style: italic; color: rgba(245,241,232,.65); }
-.featured-dek {
-  font-family: var(--sans);
-  font-weight: 400;
-  font-style: normal;
-  font-size: 14px;
-  line-height: 1.65;
-  color: rgba(245,241,232,.85);
-  text-align: left;
-}
-.featured-meta {
-  display: inline-flex;
-  align-items: center;
-  gap: 24px;
-  padding: 22px 0 0;
-  border-top: .5px solid rgba(245,241,232,.25);
-  margin: 0 auto;
-}
-.featured-price {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1;
-  color: var(--paper);
-}
-.featured-pv {
-  font-family: var(--sans);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: .14em;
-  color: var(--paper);
-  line-height: 1;
-}
-.featured-cta {
-  font-family: var(--sans);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--paper);
-  display: inline-flex; align-items: center; gap: 12px;
-  line-height: 1;
-  transition: gap .35s, color .35s;
-}
-.featured-cta:hover { gap: 18px; color: var(--terra); }
-.featured-cta svg { width: 14px; height: 14px; stroke: currentColor; fill: none; transition: transform .35s var(--ease); }
-.featured-cta:hover svg { transform: translateX(4px); }
+/* ── Film of the week, in the frame it was shot with ── */
+.week-inner{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center}
+.week-figure{justify-self:center;width:min(100%,330px)}
+.week-media{position:relative;aspect-ratio:9/19;border-radius:52px;overflow:hidden;background:var(--deep);border:9px solid var(--warm);box-shadow:0 30px 80px rgba(23,24,26,.22)}
+.week-media video{display:block;width:100%;height:100%;object-fit:cover}
+.week-sound{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:2;min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.8);backdrop-filter:blur(20px) saturate(1.8);font:inherit;font-size:16px;font-weight:500;color:var(--warm);white-space:nowrap;cursor:inherit}
+.week-figure figcaption{font-size:15px;line-height:1.45;color:var(--stone);margin-top:18px;text-align:center}
+.week-figure figcaption strong{display:block;font-weight:500;color:var(--warm)}
+.week-list{background:var(--bone);border-radius:28px;padding:4px 24px;margin-top:28px}
+.week-item{display:block;padding:16px 28px 16px 0;border-bottom:1px solid rgba(23,24,26,.09);position:relative}
+.week-item:last-child{border:0}
+.week-item::after{content:'';position:absolute;right:4px;top:50%;width:8px;height:8px;border:solid var(--sand);border-width:2px 2px 0 0;transform:translateY(-50%) rotate(45deg)}
+.week-item-title{display:block;font-weight:500}
+.week-item-note{display:block;font-size:15px;line-height:1.4;color:var(--stone);margin-top:3px}
 
-/* ═══════════════════════════════════════════════════════════
-   SERVICES — index of categories, kinfolk Issue contents
-   Horizontal list with rubric/headline/note/aside
-   ═══════════════════════════════════════════════════════════ */
-.services {
-  padding: 96px 64px 128px;
-  max-width: 1080px;
-  margin: 0 auto;
-  border-top: .5px solid var(--rule);
-}
-.services-head {
-  text-align: center;
-  margin-bottom: 80px;
-  padding-top: 56px;
-}
-.services-rubric {
-  font-family: var(--sans);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 28px;
-}
-.services-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(28px, 2.8vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -.012em;
-  color: var(--warm);
-  max-width: 640px;
-  margin: 0 auto;
-}
-.services-h2 em { font-style: italic; }
-.services-list { border-top: .5px solid var(--rule); }
-.service-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 56px;
-  padding: 36px 0;
-  border-bottom: .5px solid var(--rule);
-  align-items: baseline;
-  text-decoration: none; color: inherit;
-  transition: padding .35s;
-}
-.service-row:hover { padding-left: 16px; padding-right: 16px; }
-.service-main { display: flex; flex-direction: column; gap: 8px; }
-.service-rubric {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--stone);
-}
-.service-headline {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 22px;
-  line-height: 1.2;
-  letter-spacing: -.008em;
-  color: var(--warm);
-  transition: color .3s;
-}
-/* .service-headline em — removed: no em in headlines anymore */
-.service-row:hover .service-headline { color: var(--terra); }
-.service-note {
-  font-family: var(--sans);
-  font-style: normal;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--slate);
-  margin-top: 4px;
-  max-width: 580px;
-}
-.service-aside {
-  text-align: right;
-  white-space: nowrap;
-}
-.service-price {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 18px;
-  color: var(--warm);
-  display: block;
-  margin-bottom: 6px;
-}
-.service-price em { font-style: italic; font-size: 17px; color: var(--stone); }
-.service-detail {
-  font-family: var(--sans);
-  font-size: 10px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-}
+/* ── Reviews ── */
+.q{grid-column:span 4;background:var(--bone);border-radius:28px;padding:26px 26px 24px;display:flex;flex-direction:column}
+.q .stars{color:var(--terra);letter-spacing:.06em;font-size:16px}
+.q p{font-family:var(--serif);font-size:20px;line-height:1.42;letter-spacing:-.008em;margin:12px 0 24px}
+.q-lead{grid-column:span 12;padding:52px 56px 44px}
+.q-lead p{font-size:clamp(26px,3vw,44px);line-height:1.2;letter-spacing:-.02em;margin:16px 0 30px;max-width:25em;text-wrap:pretty}
+.q-lead~.q{grid-column:span 6}
+.q cite{font-style:normal;font-size:15px;line-height:1.4;color:var(--stone);margin-top:auto}
 
-/* ═══════════════════════════════════════════════════════════
-   QUOTE — single review, large italic, Kinfolk pull-quote
-   ═══════════════════════════════════════════════════════════ */
-.quote {
-  padding: 128px 64px;
-  max-width: 880px;
-  margin: 0 auto;
-  border-top: .5px solid var(--rule);
-  text-align: center;
-}
-.quote-rubric {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .26em; text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 32px;
-}
-.quote-stars {
-  font-family: var(--serif);
-  font-size: 15px;
-  color: var(--terra);
-  letter-spacing: .24em;
-  margin-bottom: 10px;
-}
-.quote-source {
-  font-family: var(--sans);
-  font-size: 10.5px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--stone);
-  margin-bottom: 48px;
-}
-.quote-body {
-  font-family: var(--body);
-  font-style: italic;
-  font-weight: 400;
-  font-size: 19px;
-  line-height: 1.65;
-  letter-spacing: -.003em;
-  color: var(--warm);
-  margin-bottom: 32px;
-  max-width: 640px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.quote-attrib {
-  font-family: var(--body); font-style: italic;
-  font-weight: 400; font-size: 13px;
-  color: var(--stone);
-}
+/* ── Prices ── */
+.prices-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;align-items:start}
+.price-table{width:100%;border-collapse:separate;border-spacing:0;background:var(--bone);border-radius:28px;padding:8px 24px}
+.price-table caption{text-align:left;font-size:15px;color:var(--stone);padding:0 24px 10px}
+.price-table td{padding:14px 0;border-bottom:1px solid rgba(23,24,26,.09);line-height:1.35;vertical-align:baseline}
+.price-table tr:last-child td{border:0}
+.price-table td:last-child{text-align:right;white-space:nowrap;padding-left:14px;font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.price-table td small{display:block;font-size:15px;color:var(--stone)}
+.prices-note{font-size:16px;line-height:1.5;color:var(--slate);margin-top:22px;max-width:68ch}
 
-/* ═══════════════════════════════════════════════════════════
-   FAQ — quiet inline list
-   ═══════════════════════════════════════════════════════════ */
-.faq {
-  padding: 96px 64px 128px;
-  max-width: 920px;
-  margin: 0 auto;
-  border-top: .5px solid var(--rule);
-}
-.faq-head { padding-top: 56px; margin-bottom: 56px; max-width: 680px; text-align: center; margin-left: auto; margin-right: auto; }
-.faq-rubric {
-  font-family: var(--sans);
-  font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase;
-  color: var(--terra);
-  margin-bottom: 28px;
-}
-.faq-h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: clamp(28px, 2.6vw, 38px);
-  line-height: 1.1;
-  letter-spacing: -.012em;
-  color: var(--warm);
-}
-.faq-h2 em { font-style: italic; }
-.faq-list { border-top: .5px solid var(--rule); }
-.faq-item { border-bottom: .5px solid var(--rule); }
-.faq-q {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  padding: 30px 0;
-  cursor: pointer;
-  gap: 28px; user-select: none;
-}
-.faq-q-text {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 18px;
-  line-height: 1.35;
-  color: var(--warm);
-  letter-spacing: -.005em;
-  flex: 1;
-}
-.faq-q-text em { font-style: italic; }
-.faq-icon {
-  width: 22px; height: 22px;
-  flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-  margin-top: 6px;
-  transition: transform .45s var(--slow);
-}
-.faq-icon svg {
-  width: 14px; height: 14px;
-  stroke: var(--stone); fill: none;
-  transition: stroke .3s;
-}
-.faq-item.open .faq-icon { transform: rotate(45deg); }
-.faq-item.open .faq-icon svg { stroke: var(--terra); }
-.faq-a { max-height: 0; overflow: hidden; transition: max-height .55s var(--slow); }
-.faq-item.open .faq-a { max-height: 500px; }
-.faq-a-inner {
-  padding: 0 0 30px;
-  font-family: var(--body); font-weight: 400;
-  font-size: 17px;
-  line-height: 1.7;
-  color: var(--slate);
-  max-width: 720px;
-}
+/* ── About, questions, close ── */
+.about{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}
+.facts{background:var(--bone);border-radius:28px;padding:6px 24px}
+.facts div{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid rgba(23,24,26,.09);font-size:16px;line-height:1.4}
+.facts div:last-child{border:0}
+.facts dt{color:var(--stone);flex:none}
+.facts dd{text-align:right;font-weight:500}
+.facts dd a{white-space:nowrap}
+.faq-wrap{display:grid;grid-template-columns:4fr 7fr;gap:56px;align-items:start}
+.faq-wrap .more{display:flex;line-height:1.3;padding:8px 0}
+.faq-item summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:60px;padding:14px 0;list-style:none;cursor:inherit;font-weight:500;line-height:1.3}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary svg{width:18px;height:18px;flex:none;stroke:var(--terra);stroke-width:2;fill:none;transition:transform .4s var(--slow)}
+.faq-item[open] summary svg{transform:rotate(45deg)}
+.fq{font-size:17px;font-weight:500;letter-spacing:-.015em;line-height:1.3}
+.faq-item p{padding:0 32px 20px 0;color:var(--slate)}
+.close{margin:148px 12px 0}
+.close img{width:100%;height:clamp(300px,60vh,640px);object-fit:cover;border-radius:32px}
+.close .wrap{padding-top:36px}
+.close h2{font-size:clamp(36px,5vw,74px)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.updated{margin-top:28px;font-size:15px;color:var(--stone)}
 
-/* ═══════════════════════════════════════════════════════════
-   COLOPHON — minimal black footer, kinfolk-grade restraint
-   ═══════════════════════════════════════════════════════════ */
-.colophon {
-  background: var(--warm);
-  color: var(--paper);
-  padding: 96px 64px 40px;
-  border-top: .5px solid var(--rule);
-}
-.colophon-inner { max-width: 1380px; margin: 0 auto; }
-.colophon-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
-  gap: 56px;
-  padding-bottom: 64px;
-  border-bottom: .5px solid rgba(245,241,232,.15);
-}
-.colophon-brand-name {
-  font-family: var(--sc); font-weight: 400;
-  font-size: 18px;
-  letter-spacing: .14em;
-  color: var(--paper);
-  margin-bottom: 18px;
-}
-.colophon-tag {
-  font-family: var(--serif); font-style: italic;
-  font-size: 18px;
-  color: rgba(245,241,232,.6);
-  margin-bottom: 22px;
-}
-.colophon-desc {
-  font-family: var(--body); font-weight: 400;
-  font-size: 15px;
-  line-height: 1.75;
-  color: rgba(245,241,232,.5);
-  max-width: 360px;
-}
-.colophon-col h4 {
-  font-family: var(--sans);
-  font-size: 10px; font-weight: 500;
-  letter-spacing: .3em; text-transform: uppercase;
-  color: rgba(245,241,232,.5);
-  margin-bottom: 22px;
-}
-.colophon-col a, .colophon-col p {
-  display: block;
-  font-family: var(--body); font-weight: 400;
-  font-size: 15px;
-  line-height: 1.85;
-  color: rgba(245,241,232,.78);
-  transition: color .3s;
-}
-.colophon-col a:hover { color: var(--sand); }
-.colophon-bottom {
-  display: flex; justify-content: space-between; align-items: center;
-  padding-top: 32px;
-  font-family: var(--sans); font-size: 10.5px; font-weight: 400;
-  letter-spacing: .12em;
-  color: rgba(245,241,232,.4);
-  flex-wrap: wrap; gap: 14px;
-}
-.colophon-bottom a { color: var(--sand); }
+/* ── Motion: one gesture, cards settle as they arrive ── */
+html.js .rv{opacity:.001;transform:translateY(26px) scale(.985);transition:opacity .6s var(--slow),transform .9s var(--slow)}
+html.js .rv.visible{opacity:1;transform:none}
+@media(hover:hover){.card.visible:hover{transform:scale(1.012)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .rv{opacity:1;transform:none;transition:none}.sum output.tick{animation:none}}
 
-/* ═══════════════════════════════════════════════════════════
-   RESPONSIVE
-   ═══════════════════════════════════════════════════════════ */
-@media (max-width: 1100px) {
-  .hero-title-block, .hero-actions-block { padding: 0 40px; }
-  .hero-actions-block { padding-bottom: 48px; }
-  .featured-content { padding-left: 40px; padding-right: 40px; }
-  .services { padding: 80px 40px 96px; }
-  .quote { padding: 96px 40px; }
-  .faq { padding: 80px 40px 96px; }
-  .colophon { padding: 80px 40px 36px; }
-  .colophon-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+@media(max-width:1000px){
+  .home-top,.car,.week-inner,.prices-cols,.about,.faq-wrap{grid-template-columns:minmax(0,1fr)}
+  .home-top{gap:24px}.about,.faq-wrap{gap:28px}
+  .car .ph{min-height:0;aspect-ratio:16/10}
+  .week-inner{gap:44px}
 }
-
-@media (max-width: 768px) {
-  body { font-size: 16px; }
-  .hero { height: 110vh; min-height: 600px; }
-  .hero-title-block, .hero-actions-block { padding: 0 24px; }
-  .hero-title-block { bottom: 38vh; }
-  .hero-actions-block { padding-bottom: 36px; }
-  .hero h1 { font-size: clamp(36px, 8.5vw, 64px); }
-  .hero-price { font-size: 26px; }
-  .hero-pill { font-size: 11.5px; }
-  .hero-meta { gap: 6px 14px; margin-bottom: 24px; }
-  .btn-sand, .btn-ghost { padding: 14px 24px; font-size: 10.5px; letter-spacing: .22em; }
-  
-  
-  .featured { padding: 64px 0 96px; }
-  .featured-img { aspect-ratio: 4/5; }
-  .featured-content { padding: 28px 24px; }
-  .featured-h2 { font-size: clamp(22px, 6vw, 28px); }
-  .featured-dek { font-size: 13px; }
-  .featured-meta { flex-direction: column; gap: 14px; padding-top: 16px; align-items: flex-start; }
-  .featured-rubric { font-size: 9px; letter-spacing: .22em; }
-  .featured-content > .featured-rubric { justify-self: end; }
-  .featured-h2 { font-size: clamp(26px, 5vw, 32px); }
-  .featured-dek { font-size: 17px; }
-  .featured-meta { flex-direction: column; gap: 18px; }
-  
-  
-  .services { padding: 64px 24px 80px; }
-  .services-head { padding-top: 40px; margin-bottom: 56px; }
-  .service-row { grid-template-columns: 1fr; gap: 18px; padding: 28px 0; }
-  .service-aside { text-align: left; }
-  .service-row:hover { padding-left: 0; padding-right: 0; }
-  .service-headline { font-size: 20px; }
-  
-  
-  .quote { padding: 80px 24px; }
-  .quote-body { font-size: 17px; }
-  
-  .faq { padding: 64px 24px 80px; }
-  .faq-head { padding-top: 40px; margin-bottom: 48px; }
-  .faq-q-text { font-size: 17px; }
-  .faq-q { padding: 24px 0; }
-  
-  
-  .colophon { padding: 64px 24px 28px; }
-  .colophon-grid { grid-template-columns: 1fr; gap: 36px; }
-  .colophon-bottom { font-size: 10px; flex-direction: column; align-items: flex-start; gap: 8px; }
-  
-  .cursor, .cursor-ring { display: none; }
-  body { cursor: auto; }
+@media(max-width:768px){
+  .cursor,.cursor-ring{display:none}
+  body{cursor:auto}
+  .wrap{padding:0 20px}
+  .sec{padding-top:92px}
+  html body .home-photo .hero-photo{height:31vh!important;height:31svh!important;min-height:220px}
+  html body .home-photo h1{font-size:36px!important}
+  .home-top{padding-top:18px;gap:16px}
+  .proof{margin-top:8px;font-size:16px}
+  .finder{margin:0 -8px;border-radius:28px;padding:8px}
+  .seg span{font-size:15px}
+  .row,.row select,.row input{min-height:50px;height:50px}
+  .f-date{display:none}
+  .sum{padding:12px 4px 2px 12px}
+  .sum output{font-size:42px}
+  .q-lead{padding:26px 22px 24px}
+  .q-lead p{font-size:21px;line-height:1.36}
+  /* cards swipe sideways, as in the App Store */
+  .rail{display:flex;gap:12px;margin:24px -20px 0;padding:0 20px 8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .rail>*{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+  html.js .rail>.rv{opacity:1;transform:none}
+  .card .ph{aspect-ratio:4/3!important;flex:none!important;min-height:0!important}.card .ph+.tx{flex:1!important}
+  .card .tx,.card.tone .tx{padding:18px 20px 20px}
+  .car .ph,.list,.price-table,.facts,.week-list,.q{border-radius:24px}
+  .list,.facts,.price-table,.week-list{padding-left:18px;padding-right:18px}
+  .price-table caption{padding-left:18px}
+  .prices-cols{gap:28px;margin-top:24px}
+  .faq-item p{padding-right:0}
+  .close{margin:80px 0 0}
+  .close img{border-radius:30px;height:46vh;width:calc(100% - 20px);margin:0 10px}
+  .acts>a{flex:1 1 100%}
 }
-
-@media (max-width: 480px) {
-  .hero-h1 { font-size: 42px; }
-}
-
-/* ═══════════════════════════════════════════════════════════
-   HOME v2 (December 2026) — one-screen hero, answer, this week,
-   prices, reviews, roadbook. Tokens, fonts and cursor unchanged.
-   ═══════════════════════════════════════════════════════════ */
-.hero { height: 100vh; height: 100svh; min-height: 620px; }
-.hero-bottom { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; padding: 0 96px 56px; }
-.hero-title-block, .hero-actions-block { position: static; padding: 0; }
-.hero-title-block { margin-bottom: 28px; }
-.hero h1 { font-size: clamp(40px, 4.6vw, 76px); }
-.hero-prices {
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(18px, 1.7vw, 24px); line-height: 1.35;
-  color: var(--bone);
-  margin-bottom: 14px;
-  opacity: 0; animation: fadeUp .7s var(--slow) .55s forwards;
-}
-.hero-prices span { white-space: nowrap; }
-.hero-prices i { font-style: normal; color: rgba(196,170,130,.7); padding: 0 10px; }
-
-.answer { padding: 88px 64px 80px; max-width: 1180px; margin: 0 auto; }
-.answer-grid { display: grid; grid-template-columns: 7fr 4fr; gap: 72px; align-items: start; }
-.answer-rubric, .week-rubric, .prices-rubric, .more-rubric, .roadbook-rubric {
-  font-family: var(--sans); font-size: 11px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase; color: var(--terra);
-  margin-bottom: 24px;
-}
-.answer-p {
-  font-family: var(--body); font-weight: 400;
-  font-size: clamp(18px, 1.55vw, 22px); line-height: 1.55;
-  letter-spacing: -.003em; color: var(--warm);
-}
-.answer-p + .answer-p { margin-top: 18px; font-size: 17px; color: var(--slate); }
-.answer-link, .section-link {
-  display: inline-flex; align-items: center; gap: 10px; margin-top: 28px;
-  font-family: var(--sans); font-size: 10.5px; font-weight: 500;
-  letter-spacing: .22em; text-transform: uppercase; color: var(--warm);
-  border-bottom: .5px solid var(--warm); padding-bottom: 4px;
-  transition: color .3s, border-color .3s, gap .3s;
-}
-.answer-link:hover, .section-link:hover { color: var(--terra); border-color: var(--terra); gap: 16px; }
-.facts { border-top: .5px solid var(--rule); }
-.facts div { display: grid; grid-template-columns: 96px 1fr; gap: 16px; padding: 13px 0; border-bottom: .5px solid var(--rule); }
-.facts dt { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--stone); padding-top: 3px; }
-.facts dd { font-family: var(--sans); font-size: 14px; line-height: 1.5; color: var(--warm); }
-.facts dd a { border-bottom: .5px solid var(--sand); }
-.facts dd a:hover { color: var(--terra); }
-
-.week { background: var(--paper-2); }
-.week-inner { max-width: 1180px; margin: 0 auto; padding: 80px 64px 80px; display: grid; grid-template-columns: 4fr 7fr; gap: 72px; align-items: start; }
-.week-h2, .prices-h2, .more-h2, .roadbook-h2 {
-  font-family: var(--serif); font-weight: 300;
-  font-size: clamp(28px, 2.8vw, 38px); line-height: 1.1;
-  letter-spacing: -.012em; color: var(--warm);
-}
-.week-media { position: relative; aspect-ratio: 9/16; overflow: hidden; background: var(--parch); }
-.week-media video, .week-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.week-sound { position: absolute; left: 6px; bottom: 6px; z-index: 2; font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--bone); background: none; border: 0; padding: 12px; cursor: pointer; text-shadow: 0 1px 6px rgba(28,28,26,.75), 0 0 2px rgba(28,28,26,.6); transition: color .3s; }
-.week-sound:hover { color: var(--sand); }
-.week-figure figcaption { font-family: var(--sans); font-size: 13px; line-height: 1.55; color: var(--slate); margin-top: 14px; }
-.week-figure figcaption strong { display: block; font-weight: 500; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--terra); margin-bottom: 6px; }
-.week-list { margin-top: 28px; border-top: .5px solid var(--rule); }
-.week-item { display: block; padding: 18px 0; border-bottom: .5px solid var(--rule); transition: padding .35s; }
-.week-item:hover { padding-left: 12px; }
-.week-item-title { font-family: var(--serif); font-weight: 400; font-size: 21px; line-height: 1.25; color: var(--warm); transition: color .3s; }
-.week-item:hover .week-item-title { color: var(--terra); }
-.week-item-note { font-family: var(--sans); font-size: 14.5px; line-height: 1.55; color: var(--slate); margin-top: 6px; display: block; }
-
-.services-head { margin-bottom: 56px; }
-
-.prices { max-width: 920px; margin: 0 auto; padding: 88px 64px 96px; }
-.prices-head { text-align: center; margin-bottom: 44px; }
-.price-table { width: 100%; border-collapse: collapse; border-top: .5px solid var(--rule); }
-.price-table th { font-family: var(--sans); font-size: 10px; font-weight: 500; letter-spacing: .22em; text-transform: uppercase; color: var(--stone); text-align: left; padding: 14px 0; border-bottom: .5px solid var(--rule); }
-.price-table th:last-child, .price-table td:last-child { text-align: right; white-space: nowrap; }
-.price-table td { padding: 13px 0; border-bottom: .5px solid var(--rule); font-family: var(--sans); font-size: 15px; color: var(--warm); vertical-align: baseline; }
-.price-table td:last-child { font-family: var(--serif); font-size: 19px; }
-.price-table td a { border-bottom: .5px solid var(--sand); }
-.price-table td a:hover { color: var(--terra); }
-.price-table td small { display: block; font-size: 12.5px; color: var(--stone); margin-top: 2px; }
-.prices-note { font-family: var(--sans); font-size: 14px; line-height: 1.65; color: var(--slate); margin-top: 28px; max-width: 720px; }
-.prices-foot { text-align: center; }
-
-.featured { padding: 0 0 0; }
-/* 2026-12-28: one column on the left, over the open sea; the harbour stays clear */
-.featured .featured-content { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; text-align: left; padding: 96px 64px 72px; }
-.featured .featured-content > * { position: static; transform: none; width: auto; margin: 0; align-self: flex-start; text-align: left; }
-.featured .featured-content > .featured-rubric { color: var(--sand); }
-.featured .featured-content > .featured-h2 { max-width: none; margin: 20px 0 26px; text-align: left; }
-.featured .featured-content > .featured-dek { max-width: 520px; }
-.featured .featured-content > .featured-meta { margin: 28px 0 0; }
-.featured .featured-vignette { background: linear-gradient(to right, rgba(28,28,26,.62) 0%, rgba(28,28,26,.42) 38%, rgba(28,28,26,0) 72%), linear-gradient(to bottom, rgba(28,28,26,.12) 0%, rgba(28,28,26,.3) 100%); }
-.more { max-width: 1180px; margin: 0 auto; padding: 72px 64px 96px; }
-.more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
-.more-col h3 { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: var(--stone); padding-bottom: 14px; border-bottom: .5px solid var(--rule); margin-bottom: 6px; }
-.more-col a { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: .5px solid var(--rule); font-family: var(--serif); font-size: 18px; line-height: 1.3; color: var(--warm); transition: color .3s; }
-.more-col a span { font-family: var(--sans); font-size: 12px; color: var(--terra); white-space: nowrap; padding-top: 4px; }
-.more-col a:hover { color: var(--terra); }
-
-.quote { max-width: 1180px; padding-top: 96px; padding-bottom: 96px; }
-.quote-source { margin-bottom: 40px; }
-.faq { padding-top: 40px; padding-bottom: 96px; }
-.hero-kicker { color: var(--sand); }
-.hero-kicker::before { background: var(--sand); }
-.reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px; text-align: left; }
-.reviews-grid .quote-body { font-size: 17px; margin: 0 0 20px; max-width: none; }
-.reviews-grid .quote-attrib { font-style: normal; font-family: var(--sans); font-size: 12px; }
-.quote .section-link { margin-top: 48px; }
-
-.roadbook { max-width: 920px; margin: 0 auto; padding: 96px 64px 128px; border-top: .5px solid var(--rule); }
-.roadbook-head { text-align: center; padding-top: 56px; margin-bottom: 48px; }
-.roadbook-list { border-top: .5px solid var(--rule); }
-.roadbook-foot { text-align: center; }
-
-/* ── MOTION (v2): gated by html.js, off under reduced motion ── */
-.hero h1 { opacity: 1; animation: none; }
-.hero h1 .h1-line { display: block; overflow: hidden; padding-bottom: .08em; }
-.hero h1 .h1-line > * { display: block; }
-html.js .hero h1 .h1-line > * { transform: translateY(110%); animation: lineUp 1.1s var(--slow) .35s forwards; }
-html.js .hero h1 .h1-line + .h1-line > * { animation-delay: .5s; }
-@keyframes lineUp { to { transform: translateY(0); } }
-
-.rv-h { overflow: hidden; padding-bottom: .12em; }
-.rv-h > span { display: block; }
-html.js .rv-h > span { transform: translateY(110%); transition: transform 1.1s var(--slow); }
-html.js .rv-h.visible > span { transform: translateY(0); }
-
-/* the clip sits on the media, never on the observed box: a clipped box is never 'intersecting' */
-html.js .rv-img > img, html.js .rv-img > video { clip-path: inset(0 0 100% 0); transform: scale(1.1); transition: clip-path 1.5s var(--slow), transform 2.2s var(--slow); }
-html.js .rv-img.visible > img, html.js .rv-img.visible > video { clip-path: inset(0 0 0 0); transform: scale(1); }
-html.js .rv-img > .week-sound { opacity: 0; transition: opacity .6s var(--slow) 1s; }
-html.js .rv-img.visible > .week-sound { opacity: 1; }
-
-html.js .rv-zoom .featured-img { transform: scale(1.08); transition: transform 2.6s var(--slow); }
-html.js .rv-zoom.visible .featured-img { transform: scale(1); }
-
-html.js .rv-stagger > * { opacity: 0; transform: translateY(14px); transition: opacity .9s var(--slow), transform .9s var(--slow), padding .35s, color .3s; }
-html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
-.rv-stagger > *:nth-child(2) { transition-delay: .06s } .rv-stagger > *:nth-child(3) { transition-delay: .12s }
-.rv-stagger > *:nth-child(4) { transition-delay: .18s } .rv-stagger > *:nth-child(5) { transition-delay: .24s }
-.rv-stagger > *:nth-child(6) { transition-delay: .30s } .rv-stagger > *:nth-child(7) { transition-delay: .36s }
-.rv-stagger > *:nth-child(8) { transition-delay: .42s } .rv-stagger > *:nth-child(9) { transition-delay: .48s }
-.rv-stagger > *:nth-child(n+10) { transition-delay: .54s }
-
-@media (prefers-reduced-motion: reduce) {
-  html.js .hero h1 .h1-line > *, html.js .rv-h > span, html.js .rv-img img, html.js .rv-img video, html.js .rv-zoom .featured-img, html.js .rv-stagger > * { transform: none; opacity: 1; animation: none; transition: none; }
-  html.js .rv-img > img, html.js .rv-img > video { clip-path: none; }
-  html.js .rv-img > .week-sound { opacity: 1; }
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-photo img { animation: none; }
-}
-
-.mbar { display: none; }
-
-@media (max-width: 1100px) {
-  .hero-bottom { padding: 0 40px 44px; }
-  .answer { padding: 80px 40px 72px; }
-  .answer-grid { gap: 48px; }
-  .week-inner { padding: 72px 40px 80px; gap: 48px; }
-  .prices { padding: 80px 40px 96px; }
-  .more { padding: 64px 40px 96px; }
-  .more-grid { gap: 32px; }
-  .reviews-grid { gap: 36px; }
-  .roadbook { padding: 80px 40px 96px; }
-}
-@media (max-width: 768px) {
-  .hero { height: 100vh; height: 100svh; min-height: 560px; }
-  .hero-bottom { padding: 0 24px 96px; }
-  .hero-title-block { margin-bottom: 20px; }
-  .hero h1 { font-size: clamp(32px, 8.4vw, 48px); }
-  .hero-prices { font-size: 17px; }
-  .hero-prices i { display: none; }
-  .hero-prices span { display: block; }
-  .hero-meta { margin-bottom: 20px; }
-  .hero-kicker { letter-spacing: .16em; gap: 10px; margin-bottom: 16px; }
-  .hero-kicker::before { display: none; }
-  .hero-acts .btn-ghost { display: none; }
-  .prices-head { margin-bottom: 32px; }
-  .quote { padding-top: 64px; padding-bottom: 64px; }
-  .faq { padding-top: 24px; }
-  .answer { padding: 56px 24px 56px; }
-  .answer-grid { grid-template-columns: 1fr; gap: 40px; }
-  .answer-p { font-size: 18px; }
-  .week-inner { grid-template-columns: 1fr; padding: 56px 24px 64px; gap: 36px; }
-  .week-item:hover { padding-left: 0; }
-  .featured-img { aspect-ratio: auto; height: 620px; }
-  .featured-content { padding: 26px 24px 30px; grid-template-rows: auto 1fr auto auto auto; }
-  .featured-content > .featured-h2 { position: static; transform: none; width: auto; max-width: none; text-align: left; grid-row: 3; align-self: end; margin: 0 0 14px; }
-  .featured-content > .featured-dek { grid-row: 4; font-size: 14.5px; line-height: 1.6; }
-  .featured-content > .featured-meta { grid-row: 5; margin-top: 16px; }
-  .featured .featured-content { padding: 26px 24px 34px; }
-  .featured .featured-content > .featured-h2 { margin: 14px 0 14px; align-self: flex-start; }
-  .featured .featured-content > .featured-meta { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 18px; }
-  .featured .featured-vignette { background: linear-gradient(to bottom, rgba(28,28,26,.1) 0%, rgba(28,28,26,.5) 38%, rgba(28,28,26,.66) 100%); }
-  .prices { padding: 56px 24px 72px; }
-  .price-table td { font-size: 14.5px; padding: 14px 0; }
-  .price-table td:last-child { font-size: 18px; padding-left: 12px; }
-  .more { padding: 48px 24px 72px; }
-  .more-grid { grid-template-columns: 1fr; gap: 40px; }
-  .reviews-grid { grid-template-columns: 1fr; gap: 40px; }
-  .roadbook { padding: 56px 24px 80px; }
-  .colophon { padding-bottom: 96px; }
-  .mbar {
-    display: grid; grid-template-columns: 1fr 1fr 1fr;
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
-    background: var(--warm);
-  }
-  .mbar a {
-    font-family: var(--sans); font-size: 10.5px; font-weight: 500;
-    letter-spacing: .2em; text-transform: uppercase;
-    color: var(--bone); text-align: center; padding: 18px 4px calc(18px + env(safe-area-inset-bottom));
-    border-right: .5px solid rgba(247,243,237,.18);
-  }
-  .mbar a:last-child { border-right: 0; background: var(--terra); color: #FFFFFF; }
-}
+/* the plain menu that crawlers read holds no space while nav.js draws the real one */
+#mainNav[data-nav-skeleton]{position:absolute;top:0;left:0;opacity:0;pointer-events:none}
 </style>
-<meta property="article:modified_time" content="2026-09-01T09:00:00+02:00">
+<meta property="article:modified_time" content="2027-01-01T18:00:00+01:00">
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": ["Organization", "LocalBusiness"], "@id": "https://rivierajourneys.fr/#organization", "foundingDate": "2021", "name": "Riviera Journeys", "alternateName": "Riviera Journeys — private tours and transfers, Cannes", "description": "Private driver and tour bureau based in Cannes. Airport transfers, a car with driver by the hour, private day tours and cruise shore excursions on the French Riviera. Mercedes V-Class, up to seven passengers, fixed prices per vehicle.", "url": "https://rivierajourneys.fr", "telephone": "+33669962272", "email": "hello@rivierajourneys.fr", "logo": "https://rivierajourneys.fr/android-chrome-512x512.png", "image": "https://rivierajourneys.fr/photos/villefranche-sur-mer-bay-french-riviera-shore-excursion.avif", "address": {"@type": "PostalAddress", "addressLocality": "Cannes", "postalCode": "06400", "addressRegion": "Provence-Alpes-Côte d'Azur", "addressCountry": "FR"}, "geo": {"@type": "GeoCoordinates", "latitude": 43.5528, "longitude": 7.0174}, "areaServed": [{"@type": "Place", "name": "Cannes"}, {"@type": "Place", "name": "Nice"}, {"@type": "Place", "name": "Monaco"}, {"@type": "Place", "name": "Antibes"}, {"@type": "Place", "name": "Saint-Tropez"}, {"@type": "Place", "name": "Villefranche-sur-Mer"}, {"@type": "Place", "name": "Menton"}, {"@type": "Place", "name": "Èze"}, {"@type": "Place", "name": "Grasse"}, {"@type": "Place", "name": "French Riviera"}, {"@type": "Place", "name": "Italian Riviera"}], "knowsLanguage": ["en", "fr", "ru"], "openingHours": "Mo-Su 07:00-21:00", "priceRange": "€€€", "sameAs": ["https://www.instagram.com/riviera.journeys/", "https://g.co/kgs/rivierajourneys"], "identifier": {"@type": "PropertyValue", "propertyID": "SIREN", "value": "828952432"}, "makesOffer": [{"@type": "Offer", "price": "60", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Nice city"}}, {"@type": "Offer", "price": "120", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-antibes", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Antibes"}}, {"@type": "Offer", "price": "130", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-cannes", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Cannes"}}, {"@type": "Offer", "price": "150", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-monaco", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Monaco"}}, {"@type": "Offer", "price": "170", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Menton"}}, {"@type": "Offer", "price": "240", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/cannes-monaco", "itemOffered": {"@type": "Service", "name": "Private transfer Cannes to Monaco"}}, {"@type": "Offer", "price": "375", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-saint-tropez", "itemOffered": {"@type": "Service", "name": "Private transfer Nice airport to Saint-Tropez"}}, {"@type": "Offer", "price": "350", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/nice-airport-isola-2000", "itemOffered": {"@type": "Service", "name": "Private transfer Nice or Cannes to Isola 2000, Auron or Valberg"}}, {"@type": "Offer", "price": "600", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/transfers/cannes-isola-2000", "itemOffered": {"@type": "Service", "name": "Ski day from Nice or Cannes with the car waiting at the resort"}}, {"@type": "Offer", "price": "100", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/chauffeur-service", "itemOffered": {"@type": "Service", "name": "Car with driver by the hour"}, "description": "Per hour, three hours minimum"}, {"@type": "Offer", "price": "800", "priceCurrency": "EUR", "url": "https://rivierajourneys.fr/tours", "itemOffered": {"@type": "Service", "name": "Private day tour, about eight hours"}}]}
 </script>
@@ -933,7 +230,6 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
 </head>
 
 <body>
-<div class="progress-bar" id="progressBar"></div>
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
@@ -951,60 +247,46 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
 </nav>
 
 
-<section class="hero" aria-label="Riviera Journeys &mdash; private transfers, car with driver and day tours on the French Riviera">
+<main>
+<section class="hero home-photo" aria-label="Riviera Journeys &mdash; private transfers, car with driver and day tours on the French Riviera">
   <div class="hero-photo">
     <img src="/photos/antibes-old-town-ramparts-snowy-alps-winter-hero.avif"
          alt="Antibes old town ramparts with the snow-covered Alps behind &mdash; private transfers and day tours on the French Riviera"
          loading="eager" fetchpriority="high" width="2576" height="1449">
   </div>
-  <div class="hero-v" aria-hidden="true"></div>
-  <div class="hero-g" aria-hidden="true"></div>
-
-  <div class="hero-bottom">
-    <div class="hero-title-block">
-      <div class="hero-inner">
-        <div class="hero-kicker">Cannes &middot; Nice &middot; Villefranche &middot; Monaco</div>
-        <h1>
-          <span class="h1-line h1-sub"><span>Private transfers, a car with driver</span></span>
-          <span class="h1-line"><em>and day tours on the French Riviera.</em></span>
-        </h1>
+  <div class="hero-content">
+    <div class="home-top">
+      <div>
+        <h1>Private transfers, a car with driver <em>and day tours on the French Riviera.</em></h1>
+        <p class="proof"><a href="#reviews"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> <b>{{REVIEWS_RATING}}</b> from {{REVIEWS_COUNT}} Google reviews</a></p>
       </div>
-    </div>
-
-    <div class="hero-actions-block">
-      <div class="hero-inner">
-        <p class="hero-prices"><span>Transfers from &euro;60</span><i>&middot;</i><span>By the hour &euro;100</span><i>&middot;</i><span>Private day or shore excursion &euro;800</span></p>
-        <div class="hero-meta">
-          <span class="hero-pill">Mercedes V-Class</span>
-          <span class="hero-pill">up to 7 passengers</span>
-          <span class="hero-pill">fixed price per vehicle</span>
-          <span class="hero-pill">shore excursions from Cannes &amp; Villefranche</span>
-          <span class="hero-pill">no night or holiday surcharge</span>
+      <form class="finder" id="finder" aria-label="Find your price">
+        <fieldset class="seg"><legend class="vh">What do you need?</legend><i aria-hidden="true"></i>
+          <label><input type="radio" name="kind" value="transfer" checked><span>Transfer</span></label>
+          <label><input type="radio" name="kind" value="day"><span>Day out</span></label>
+          <label><input type="radio" name="kind" value="ship"><span>Ship</span></label>
+          <label><input type="radio" name="kind" value="hour"><span>Hourly</span></label>
+        </fieldset>
+        <div class="row"><label for="fRoute" id="fLabel">Route</label><select id="fRoute"><option value="130">Nice airport to Cannes</option></select></div>
+        <div class="row f-date"><label for="fDate">Date, if you know it</label><input type="date" id="fDate"></div>
+        <div class="sum">
+          <div class="sum-p"><output id="fPrice" for="fRoute">&euro;130</output><span id="fUnit">whole car, one way, up to 7</span></div>
+          <a class="btn-terra" id="fWa" href="https://wa.me/33669962272" target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
-        <div class="hero-acts">
-          <a href="/book" class="btn-bone">
-            <span>Ask for a price</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-          <a href="https://wa.me/33669962272" class="btn-ghost" target="_blank" rel="noopener">
-            WhatsApp us
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
-      </div>
+        <a class="f-form" id="fForm" href="/book">Use the form instead</a>
+      </form>
     </div>
   </div>
 </section>
 
-<section class="answer" aria-label="What Riviera Journeys does">
-  <div class="answer-grid">
-    <div>
-      <div class="answer-rubric">Who we are</div>
-      <p class="answer-p">Riviera Journeys is a private driver and tour bureau based in Cannes. We run airport transfers, a car with driver by the hour, private day tours, and shore excursions for cruise guests at Cannes and Villefranche. Our roads run along the coast from Saint-Tropez to Menton, inland to Grasse, and up to the ski resorts above Nice.</p>
-      <p class="answer-p">One party at a time, never a group. The price is fixed per vehicle, for up to seven passengers, and it is the same at midnight and on a public holiday. We have worked these roads since 2021, and every photograph on this site was taken by us in the field.</p>
-      <a class="answer-link" href="/about">About the bureau</a>
-    </div>
-    <dl class="facts rv-stagger">
+<section class="sec"><div class="wrap about">
+  <div>
+    <h2>What is Riviera Journeys?</h2>
+    <p class="ans">Riviera Journeys is a private driver and tour bureau based in Cannes. We run airport transfers, a car with driver by the hour, private day tours, and shore excursions for cruise guests at Cannes and Villefranche. Our roads run along the coast from Saint-Tropez to Menton, inland to Grasse, and up to the ski resorts above Nice.</p>
+    <p class="ans">One party at a time, never a group. The price is fixed per vehicle, for up to seven passengers, and it is the same at midnight and on a public holiday. We have worked these roads since 2021, and every photograph on this site was taken by us in the field.</p>
+    <a class="more" href="/about">About the bureau</a>
+  </div>
+  <dl class="facts rv-stagger">
       <div><dt>Based in</dt><dd>Cannes</dd></div>
       <div><dt>We work from</dt><dd>Cannes, Nice, Villefranche and Monaco</dd></div>
       <div><dt>Vehicle</dt><dd>Mercedes V-Class, seven passenger seats</dd></div>
@@ -1013,12 +295,91 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
       <div><dt>Surcharges</dt><dd>None at night, none on public holidays</dd></div>
       <div><dt>Reach us</dt><dd><a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a> &middot; <a href="tel:+33669962272">+33 6 69 96 22 72</a></dd></div>
     </dl>
-  </div>
-</section>
+</div></section>
 
-<section class="week" id="this-week" data-until="2027-01-11" aria-label="This week on the Riviera">
-  <div class="week-inner">
-    <figure class="week-figure">
+<section class="sec"><div class="wrap">
+  <h2>What can you do on the French Riviera in winter?</h2>
+  <p class="ans">Mimosa from January to early March, skiing at Isola 2000, Auron or Valberg, and the villages above the coast in clear air, with very few people.</p>
+  <div class="rail">
+    <a class="card c8 rv" href="/tours/cannes/mimosa-tanneron">
+      <div class="ph"><img src="/photos/mimosa-snow-mountains-sunset-cannes-private-tour-hero.avif" alt="Mimosa in flower with snow on the mountains behind at sunset &mdash; mimosa private tour from Cannes" loading="lazy" decoding="async" width="2560" height="1440"></div>
+      <div class="tx"><h3>The mimosa hills above Cannes</h3><p>The season runs from January to early March, with February the fullest month. Half a day in the Tanneron from Cannes or Nice, &euro;400 for the vehicle.</p><span class="pr">from &euro;400 <small>See the day</small></span></div>
+    </a>
+    <a class="card tone c4 rv" href="/transfers/cannes-isola-2000">
+      <div class="tx"><h3>A day on the snow from Cannes or Nice</h3><p>The car leaves at your hour, waits at Isola 2000 or Auron, and brings you back. Winter tyres fitted.</p><span class="pr"><b>&euro;600</b> <small>Plan the ski day</small></span></div>
+    </a>
+  </div>
+  <p class="links"><a class="more" href="/tours/nice/mimosa-tanneron">Mimosa from Nice</a><a class="more" href="/transfers/nice-airport-isola-2000">Nice airport to the ski resorts</a><a class="more" href="/editorial/ski-day-from-nice-cannes">A ski day: how it works</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>How much does a private driver on the French Riviera cost?</h2>
+  <p class="ans">&euro;100 an hour with a minimum of three hours, &euro;800 for a day of about eight hours, and from &euro;60 for a transfer. The price is for the whole car, up to seven passengers.</p>
+  <div class="car">
+    <div class="ph rv"><img src="/photos/mercedes-vclass-private-transfer-cannes-riviera.avif" alt="Mercedes V-Class at sunset by the port &mdash; private transfer and car with driver in Cannes" loading="lazy" decoding="async" width="2400" height="1350"></div>
+    <ul class="list rv">
+      <li><b>Seven seats, one party</b>A Mercedes V-Class for you alone. Never a group, never a shared seat.</li>
+      <li><b>Tolls, parking and fuel included</b>The same price at midnight and on a public holiday.</li>
+      <li><b>Nothing in advance for a transfer</b>You pay the driver at the end of the run, in cash or by card.</li>
+      <li><b>A late landing costs nothing more</b>The fare does not change with the flight.</li>
+    </ul>
+  </div>
+  <p class="links"><a class="more" href="/chauffeur-service">Car with driver by the hour</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>How much is a private day tour from Cannes or Nice?</h2>
+  <p class="ans">&euro;800 per vehicle, not per person, for up to seven guests and about eight hours.</p>
+  <div class="rail">
+    <a class="card c8 rv" href="/tours/cannes/nice-eze-monaco">
+      <div class="ph"><img src="/photos/nice-old-port-promenade-des-anglais-coastline-nice-eze-monaco-tour.avif" alt="Nice old port and Promenade des Anglais coastline &mdash; private day tour from Cannes" loading="lazy" decoding="async" width="2880" height="1620"></div>
+      <div class="tx"><h3>Nice, Eze &amp; Monaco</h3><p>The Promenade des Anglais after the cleaners and before the tour buses. The flower market on cours Saleya is opening, the cafes around place Rossetti are still quiet. Then the Moyenne Corniche to Eze, and on to Monaco.</p><span class="pr">&euro;800 <small>See the day</small></span></div>
+    </a>
+    <a class="card c4 rv" href="/tours/cannes/cannes-antibes-stpaul">
+      <div class="ph"><img src="/photos/saint-paul-de-vence-medieval-village-ramparts-golden-hour-shore-excursion-cannes.avif" alt="Saint-Paul-de-Vence at golden hour &mdash; private day tour from Cannes" loading="lazy" decoding="async" width="3843" height="2162"></div>
+      <div class="tx"><h3>Cannes, Antibes &amp; Saint-Paul-de-Vence</h3><span class="pr">&euro;800 <small>See the day</small></span></div>
+    </a>
+    <a class="card c6 rv" href="/tours/cannes/grasse-gourdon">
+      <div class="ph"><img src="/photos/gourdon-village-cliff-edge-dusk-gorges-du-loup-shore-excursion-cannes.avif" alt="Gourdon on its cliff edge at dusk &mdash; Grasse and Gourdon private day tour" loading="lazy" decoding="async" width="2400" height="1351"></div>
+      <div class="tx"><h3>Grasse, Gourdon &amp; the arri&egrave;re-pays</h3><p>Grasse, Gourdon and Tourrettes in a day.</p><span class="pr">&euro;800 <small>See the day</small></span></div>
+    </a>
+    <a class="card c6 rv" href="/tours/nice/eze-monaco-menton">
+      <div class="ph"><img src="/photos/menton-old-town-basilica-bay-beach-panorama-hero.avif" alt="Menton old town and its bay &mdash; Eze, Monaco and Menton private day tour from Nice" loading="lazy" decoding="async"></div>
+      <div class="tx"><h3>Eze, Monaco &amp; Menton from Nice</h3><p>One of the day tours that start in Nice.</p><span class="pr">&euro;800 <small>See the day</small></span></div>
+    </a>
+  </div>
+  <p class="links"><a class="more" href="/tours">All day tours from Cannes</a><a class="more" href="/tours/nice">All day tours from Nice</a><a class="more" href="/multi-day">Multi-day journeys</a></p>
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>Can you book a private shore excursion from Cannes or Villefranche?</h2>
+  <p class="ans">Yes. One private day ashore, planned around your last tender: &euro;800 for the vehicle, up to seven guests. Shore excursions for the 2027 season can be reserved now.</p>
+  <div class="rail">
+    <a class="card c6 rv" href="/shore-excursions/villefranche">
+      <div class="ph"><img src="/photos/villefranche-sur-mer-bay-french-riviera-shore-excursion.avif" alt="Cruise ship at anchor in the bay of Villefranche-sur-Mer &mdash; shore excursion from Villefranche" loading="lazy" decoding="async" width="2880" height="1620"></div>
+      <div class="tx"><h3>Shore excursions from Villefranche</h3><span class="pr">&euro;800 <small>See the routes</small></span></div>
+    </a>
+    <a class="card c6 rv" href="/shore-excursions/cannes">
+      <div class="ph"><img src="/photos/cannes-old-port-yachts-le-suquet-sunrise-shore-excursions-from-cannes.avif" alt="Cannes Vieux Port at sunrise below Le Suquet &mdash; shore excursions from Cannes" loading="lazy" decoding="async"></div>
+      <div class="tx"><h3>Shore excursions from Cannes</h3><span class="pr">&euro;800 <small>See the routes</small></span></div>
+    </a>
+  </div>
+  <p class="links"><a class="more" href="/villefranche-cruise-schedule">Villefranche cruise ship schedule</a><a class="more" href="/cannes-cruise-schedule">Cannes cruise ship schedule</a></p>
+</div></section>
+
+<section class="sec" id="reviews" aria-label="Reviews on Google"><div class="wrap">
+  <h2>What do guests say about Riviera Journeys?</h2>
+  <p class="ans">Five out of five, from {{REVIEWS_COUNT}} reviews on Google.</p>
+  <div class="rail">
+    <blockquote class="q q-lead rv"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;We took a day tour to Monaco from Cannes. [&hellip;] The organization was perfect. We visited well-known tourist spots like Monaco, &Egrave;ze, and Nice, as well as some hidden local gems with breathtaking views.&rdquo;</p><cite>Google review &middot; day tour from Cannes &middot; April 2025</cite></blockquote>
+    <blockquote class="q rv"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;Extremely professional and efficient service with a smile. I would strongly recommend them for anyone who is considering South of France vacations.&rdquo;</p><cite>Rakesh M. &middot; group of fifty, villa and airport transfers &middot; September 2026</cite></blockquote>
+    <blockquote class="q rv"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>&ldquo;The tour was excellent. [&hellip;] We would definitely book with this tour company again.&rdquo;</p><cite>Iolanda M. &middot; private day tour &middot; October 2026</cite></blockquote>
+  </div>
+  <p class="links"><a class="more" href="https://www.google.com/maps/place/?q=place_id:ChIJlWh5UBVSXaMRxtCV4XZ-EBY" target="_blank" rel="noopener">Read every review on Google</a></p>
+</div></section>
+
+<section class="sec week" id="this-week" data-until="2027-01-11" aria-label="This week on the Riviera"><div class="wrap week-inner">
+  <figure class="week-figure">
       <div class="rv-img week-media">
         <video id="weekVideo" muted loop playsinline controls preload="none" width="720" height="1280"
                poster="/photos/speracedes-village-grasse-hills-saint-cassien-lake-december-2026-poster.avif"
@@ -1029,43 +390,21 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
       </div>
       <figcaption><strong>Monday 28 December 2026.</strong> Clear sky and long views again this morning over Spéracèdes, a tiny village in the hills behind Grasse. Olive trees, a church tower, and on the horizon a strip of silver: the lake of Saint-Cassien.</figcaption>
     </figure>
-    <div>
-      <div class="week-rubric">Week of 28 December 2026</div>
-      <h2 class="week-h2 rv-h"><span>This week on the Riviera.</span></h2>
-      <div class="week-list rv-stagger">
-        <a class="week-item" href="/tours/cannes/grasse-gourdon">
-          <span class="week-item-title">Grasse and the villages above the coast</span>
-          <span class="week-item-note">Clear winter air, long views and very few people. Grasse, Gourdon and Tourrettes in a day, &euro;800 for the vehicle.</span>
-        </a>
-        <a class="week-item" href="/transfers/cannes-isola-2000">
-          <span class="week-item-title">A day on the snow from Cannes or Nice</span>
-          <span class="week-item-note">The car leaves at your hour, waits at Isola 2000 or Auron, and brings you back. &euro;600 for the vehicle.</span>
-        </a>
-        <a class="week-item" href="/transfers/nice-airport-isola-2000">
-          <span class="week-item-title">Nice airport to Isola 2000, Auron and Valberg</span>
-          <span class="week-item-note">From arrivals to the resort door. &euro;350 one way, winter tyres fitted.</span>
-        </a>
-        <a class="week-item" href="/tours/cannes/mimosa-tanneron">
-          <span class="week-item-title">The mimosa hills above Cannes</span>
-          <span class="week-item-note">The season runs from January to early March, with February the fullest month. Half a day in the Tanneron from Cannes or Nice, &euro;400 for the vehicle.</span>
-        </a>
-        <a class="week-item" href="/shore-excursions">
-          <span class="week-item-title">Cruise calls at Cannes and Villefranche in 2027</span>
-          <span class="week-item-note">Shore excursions for next season can be reserved now. &euro;800 for the vehicle, up to seven guests.</span>
-        </a>
-      </div>
+  <div>
+    <h2>This week on the Riviera. <em>Week of 28 December 2026</em></h2>
+    <p class="ans">Every photograph and film on this site is taken by us, on an ordinary iPhone, on the roads we drive.</p>
+    <div class="week-list">
+      <a class="week-item" href="/tours/cannes/grasse-gourdon"><span class="week-item-title">Grasse and the villages above the coast</span><span class="week-item-note">Clear winter air, long views and very few people. Grasse, Gourdon and Tourrettes in a day, &euro;800 for the vehicle.</span></a>
+      <a class="week-item" href="/transfers/nice-airport-isola-2000"><span class="week-item-title">Nice airport to Isola 2000, Auron and Valberg</span><span class="week-item-note">From arrivals to the resort door. &euro;350 one way, winter tyres fitted.</span></a>
+      <a class="week-item" href="/shore-excursions"><span class="week-item-title">Cruise calls at Cannes and Villefranche in 2027</span><span class="week-item-note">Shore excursions for next season can be reserved now. &euro;800 for the vehicle, up to seven guests.</span></a>
     </div>
   </div>
-</section>
+</div></section>
 
-<section class="prices" aria-label="Prices">
-  <div class="prices-head">
-    <div class="prices-rubric">What we offer</div>
-    <h2 class="prices-h2 rv-h"><span>Fixed prices, per vehicle.</span></h2>
-  </div>
-  <table class="price-table">
-    <thead><tr><th scope="col">Route or service</th><th scope="col">Per vehicle</th></tr></thead>
-    <tbody class="rv-stagger">
+<section class="sec" aria-label="Prices"><div class="wrap">
+  <h2>Riviera Journeys prices, per vehicle</h2>
+  <div class="prices-cols">
+    <table class="price-table"><caption>Transfers</caption><thead class="vh"><tr><th scope="col">Route</th><th scope="col">Per vehicle</th></tr></thead><tbody>
       <tr><td><a href="/transfers">Nice airport &harr; Nice city</a></td><td>&euro;60</td></tr>
       <tr><td><a href="/transfers/nice-airport-antibes">Nice airport &rarr; Antibes</a></td><td>&euro;120</td></tr>
       <tr><td><a href="/transfers/nice-airport-cannes">Nice airport &rarr; Cannes</a></td><td>&euro;130</td></tr>
@@ -1074,161 +413,80 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
       <tr><td><a href="/transfers/cannes-monaco">Cannes &harr; Monaco</a></td><td>&euro;240</td></tr>
       <tr><td><a href="/transfers/nice-airport-saint-tropez">Nice airport &rarr; Saint-Tropez</a></td><td>&euro;375</td></tr>
       <tr><td><a href="/transfers/nice-airport-isola-2000">Nice or Cannes &rarr; Isola 2000, Auron, Valberg</a><small>one way</small></td><td>&euro;350</td></tr>
+    </tbody></table>
+    <table class="price-table"><caption>Days and hours</caption><thead class="vh"><tr><th scope="col">Service</th><th scope="col">Per vehicle</th></tr></thead><tbody>
       <tr><td><a href="/transfers/cannes-isola-2000">A day on the snow from Nice or Cannes</a><small>there, the car waits, and back</small></td><td>&euro;600</td></tr>
       <tr><td><a href="/chauffeur-service">Car with driver, by the hour</a><small>three hours minimum</small></td><td>&euro;100</td></tr>
       <tr><td><a href="/tours">Private day tour or day at disposal</a><small>about eight hours</small></td><td>&euro;800</td></tr>
       <tr><td><a href="/shore-excursions">Shore excursion from Cannes or Villefranche</a><small>for cruise guests, timed to the last tender</small></td><td>&euro;800</td></tr>
       <tr><td><a href="/corporate">Corporate and event weeks</a><small>MIPIM, the Film Festival, Cannes Lions</small></td><td>On enquiry</td></tr>
       <tr><td><a href="/multi-day">Multi-day journeys</a><small>Provence, and Cannes to Florence by the coast</small></td><td>On enquiry</td></tr>
-    </tbody>
-  </table>
+    </tbody></table>
+  </div>
   <p class="prices-note">Every price is for the Mercedes V-Class with an English-speaking driver and up to seven passengers. Tolls, parking and fuel are included. There is no night surcharge and no public-holiday surcharge. A transfer is paid to the driver at the end of the run, in cash or by card.</p>
-  <div class="prices-foot"><a class="section-link" href="/transfers">All routes and prices</a></div>
-</section>
+  <p class="links"><a class="more" href="/transfers">All routes and prices</a></p>
+</div></section>
 
-<section class="featured" aria-label="Featured journey: Nice, Eze and Monaco">
-  <div class="featured-img-wrap rv-zoom">
-    <img class="featured-img"
-         src="/photos/nice-old-port-promenade-des-anglais-coastline-nice-eze-monaco-tour.avif"
-         alt="Nice old port and Promenade des Anglais coastline &mdash; private day tour from Cannes"
-         loading="lazy" decoding="async" width="2880" height="1620">
-    <div class="featured-vignette" aria-hidden="true"></div>
-    <div class="featured-content">
-      <div class="featured-rubric">A private day &middot; from Cannes or Nice</div>
-      <h2 class="featured-h2">Nice, Eze &amp; Monaco<br><em>on the right Corniche.</em></h2>
-      <p class="featured-dek">The Promenade des Anglais after the cleaners and before the tour buses. The flower market on cours Saleya is opening, the cafes around place Rossetti are still quiet. Then the Moyenne Corniche to Eze, and on to Monaco.</p>
-      <div class="featured-meta">
-        <span class="featured-price">&euro; 800</span>
-        <span class="featured-pv">per vehicle</span>
-        <a href="/tours/cannes/nice-eze-monaco" class="featured-cta">
-          Plan this journey
-          <svg viewBox="0 0 24 24" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
+<section class="sec" aria-label="Before you book"><div class="wrap faq-wrap">
+  <div>
+    <h2>Questions before you book</h2>
+    <a class="more" href="/editorial/last-bus-train-from-nice-airport">Landing late at Nice airport: the last bus and train</a>
+    <a class="more" href="/editorial/nice-eze-monaco-one-day">Nice, Eze and Monaco in one day</a>
+    <a class="more" href="/editorial">All guides in the Roadbook</a>
   </div>
-</section>
+  <div>
+    <details class="faq-item" name="faq" open>
+      <summary><h3 class="fq">How much is a private transfer from Nice airport?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>The fare is fixed per vehicle, for up to seven passengers: &euro;60 to Nice city, &euro;120 to Antibes, &euro;130 to Cannes, &euro;150 to Monaco, &euro;170 to Menton and &euro;375 to Saint-Tropez. Tolls and parking are included, and the fare does not change if the flight lands late.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">Is there a night or public-holiday surcharge?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>No. The fare is the same at any hour and on any date, a landing after midnight and Christmas Day included.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">What does a car with a driver cost by the hour?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>&euro;100 an hour for the Mercedes V-Class with an English-speaking driver, with a minimum of three hours. Eight hours is &euro;800. Fuel, tolls, parking and waiting are inside the rate.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">How much does a private day tour from Cannes or Nice cost?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>&euro;800 per vehicle, not per person, for up to seven guests and about eight hours. The same price applies to shore excursions for cruise guests at Cannes and Villefranche.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">Do we pay anything in advance?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>For a transfer, nothing: the fare is settled with the driver at the end of the run, in cash or by card, and no card details are held. A full day is confirmed by a deposit of &euro;50, which comes off the total.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">Can you take us skiing for the day?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>Yes. The car leaves at the hour you choose, waits at Isola 2000, Auron or Valberg, and brings you back: &euro;600 for the vehicle from Nice or Cannes. One way is &euro;350. Isola 2000 is about an hour and a half from Nice on a dry road, and Auron a little less; from Cannes, Auron is about an hour and a half and Isola 2000 a little further.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">Our party numbers more than seven. Can you accommodate us?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>The Mercedes V-Class seats seven passengers. For a larger party we arrange two vehicles travelling together on the same route, so the group stays together through the day. The price per vehicle is identical.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">May we adjust the itinerary to suit our own interests?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>Yes. Every route we publish is a suggestion, not a schedule. If you would prefer longer in Eze and no Monaco, or a particular village in the arri&egrave;re-pays, the day is rearranged around that.</p>
+    </details>
+    <details class="faq-item" name="faq">
+      <summary><h3 class="fq">What is the best shore excursion from Villefranche?</h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+      <p>Nice, Eze and Monaco together make the most complete day ashore: Nice old town in the morning, the village of Eze before the crowds, then Monaco. The route is set by your ship&rsquo;s last tender.</p>
+    </details>
+  </div>
+</div></section>
 
-<section class="more" aria-label="Day tours, shore excursions and guides">
-  <div class="more-grid rv-stagger">
-    <div class="more-col">
-      <h3>Private day tours</h3>
-      <a href="/tours/cannes/nice-eze-monaco">Nice, Eze &amp; Monaco <span>&euro;800</span></a>
-      <a href="/tours/cannes/cannes-antibes-stpaul">Cannes, Antibes &amp; Saint-Paul-de-Vence <span>&euro;800</span></a>
-      <a href="/tours/cannes/grasse-gourdon">Grasse, Gourdon &amp; the arri&egrave;re-pays <span>&euro;800</span></a>
-      <a href="/tours/cannes/mimosa-tanneron">The mimosa hills, January to March <span>from &euro;400</span></a>
-      <a href="/tours/nice/mimosa-tanneron">The mimosa hills from Nice <span>from &euro;400</span></a>
-      <a href="/tours/nice">All day tours from Nice</a>
+<section class="close" aria-label="Ask for a price">
+  <img src="/photos/tourrettes-sur-loup-medieval-village-moonrise-golden-hour-shore-excursion-cannes.avif" alt="Tourrettes-sur-Loup at moonrise, above Grasse" loading="lazy" decoding="async">
+  <div class="wrap">
+    <h2>Tell us the day and the place. <em>We answer with a price.</em></h2>
+    <div class="acts">
+      <a class="btn-terra" href="https://wa.me/33669962272" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <a class="btn-ghost" href="/book">Send the form</a>
+      <a class="btn-ghost" href="tel:+33669962272">+33 6 69 96 22 72</a>
     </div>
-    <div class="more-col">
-      <h3>From the ship</h3>
-      <a href="/shore-excursions/cannes">Shore excursions from Cannes <span>&euro;800</span></a>
-      <a href="/shore-excursions/villefranche">Shore excursions from Villefranche <span>&euro;800</span></a>
-      <a href="/cannes-cruise-schedule">Cannes cruise ship schedule</a>
-      <a href="/villefranche-cruise-schedule">Villefranche cruise ship schedule</a>
-    </div>
-    <div class="more-col">
-      <h3>The Roadbook</h3>
-      <a href="/editorial/last-bus-train-from-nice-airport">Landing late at Nice airport: the last bus and train</a>
-      <a href="/editorial/ski-day-from-nice-cannes">A ski day from Nice or Cannes: how it works</a>
-      <a href="/editorial/nice-eze-monaco-one-day">Nice, Eze and Monaco in one day</a>
-      <a href="/editorial">All guides</a>
-    </div>
+    <p class="updated">Prices and details on this page last updated 1 January 2027.</p>
   </div>
 </section>
-
-<section class="quote" aria-label="Reviews on Google">
-  <div class="quote-rubric">From our guests</div>
-  <div class="quote-stars">&#9733; &#9733; &#9733; &#9733; &#9733;</div>
-  <div class="quote-source">Five out of five &middot; {{REVIEWS_COUNT}} reviews on Google</div>
-  <div class="reviews-grid rv-stagger">
-    <div>
-      <blockquote class="quote-body">&ldquo;Extremely professional and efficient service with a smile. I would strongly recommend them for anyone who is considering South of France vacations.&rdquo;</blockquote>
-      <div class="quote-attrib">Rakesh M. &middot; group of fifty, villa and airport transfers &middot; September 2026</div>
-    </div>
-    <div>
-      <blockquote class="quote-body">&ldquo;We took a day tour to Monaco from Cannes. [&hellip;] The organization was perfect. We visited well-known tourist spots like Monaco, &Egrave;ze, and Nice, as well as some hidden local gems with breathtaking views.&rdquo;</blockquote>
-      <div class="quote-attrib">Google review &middot; day tour from Cannes &middot; April 2025</div>
-    </div>
-    <div>
-      <blockquote class="quote-body">&ldquo;The tour was excellent. [&hellip;] We would definitely book with this tour company again.&rdquo;</blockquote>
-      <div class="quote-attrib">Iolanda M. &middot; private day tour &middot; October 2026</div>
-    </div>
-  </div>
-  <a class="section-link" href="https://www.google.com/maps/place/?q=place_id:ChIJlWh5UBVSXaMRxtCV4XZ-EBY" target="_blank" rel="noopener">Read every review on Google</a>
-</section>
-
-<section class="faq" aria-label="Before you book">
-  <div class="faq-head">
-    <div class="faq-rubric">Before You Book</div>
-    <h2 class="faq-h2 rv-h"><span>Questions and answers</span></h2>
-  </div>
-  <div class="faq-list">
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">How much is a private transfer from Nice airport?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">The fare is fixed per vehicle, for up to seven passengers: &euro;60 to Nice city, &euro;120 to Antibes, &euro;130 to Cannes, &euro;150 to Monaco, &euro;170 to Menton and &euro;375 to Saint-Tropez. Tolls and parking are included, and the fare does not change if the flight lands late.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Is there a night or public-holiday surcharge?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">No. The fare is the same at any hour and on any date, a landing after midnight and Christmas Day included.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">What does a car with a driver cost by the hour?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">&euro;100 an hour for the Mercedes V-Class with an English-speaking driver, with a minimum of three hours. Eight hours is &euro;800. Fuel, tolls, parking and waiting are inside the rate.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">How much does a private day tour from Cannes or Nice cost?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">&euro;800 per vehicle, not per person, for up to seven guests and about eight hours. The same price applies to shore excursions for cruise guests at Cannes and Villefranche.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Do we pay anything in advance?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">For a transfer, nothing: the fare is settled with the driver at the end of the run, in cash or by card, and no card details are held. A full day is confirmed by a deposit of &euro;50, which comes off the total.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Can you take us skiing for the day?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">Yes. The car leaves at the hour you choose, waits at Isola 2000, Auron or Valberg, and brings you back: &euro;600 for the vehicle from Nice or Cannes. One way is &euro;350. Isola 2000 is about an hour and a half from Nice on a dry road, and Auron a little less; from Cannes, Auron is about an hour and a half and Isola 2000 a little further.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">Our party numbers more than seven. Can you accommodate us?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">The Mercedes V-Class seats seven passengers. For a larger party we arrange two vehicles travelling together on the same route, so the group stays together through the day. The price per vehicle is identical.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">May we adjust the itinerary to suit our own interests?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">Yes. Every route we publish is a suggestion, not a schedule. If you would prefer longer in Eze and no Monaco, or a particular village in the arri&egrave;re-pays, the day is rearranged around that.</div></div>
-    </div>
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span class="faq-q-text">What is the best shore excursion from Villefranche?</span>
-        <span class="faq-icon"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
-      </div>
-      <div class="faq-a"><div class="faq-a-inner">Nice, Eze and Monaco together make the most complete day ashore: Nice old town in the morning, the village of Eze before the crowds, then Monaco. The route is set by your ship&rsquo;s last tender.</div></div>
-    </div>
-  </div>
-</section>
+</main>
 
 <!-- ═══════════════════════════════════════════════════════════
      COLOPHON — minimal black footer
@@ -1266,17 +524,12 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
       </div>
     </div>
     <div class="colophon-bottom">
-      <span>&copy; 2026 Riviera Journeys. Cannes, France.</span>
+      <span>&copy; 2027 Riviera Journeys. Cannes, France.</span>
       <span><a href="https://instagram.com/riviera.journeys" target="_blank" rel="noopener">Instagram</a> &middot; <a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a></span>
     </div>
   </div>
 </footer>
 
-<div class="mbar" aria-label="Contact">
-  <a href="https://wa.me/33669962272" target="_blank" rel="noopener">WhatsApp</a>
-  <a href="tel:+33669962272">Call</a>
-  <a href="/book">Ask for a price</a>
-</div>
 
 <!-- ═══════════════════════════════════════════════════════════
      SCRIPTS
@@ -1291,7 +544,7 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
   document.addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;c.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'});
   function loop(){rx+=(x-rx)*.15;ry+=(y-ry)*.15;r.style.transform='translate('+rx+'px,'+ry+'px) translate(-50%,-50%)';requestAnimationFrame(loop)}
   loop();
-  document.querySelectorAll('a,button,.faq-q,.week-item,.week-sound,.more-col a').forEach(function(el){
+  document.querySelectorAll('a,button,summary,label,select,input').forEach(function(el){
     el.addEventListener('mouseenter',function(){c.classList.add('hover');r.classList.add('hover')});
     el.addEventListener('mouseleave',function(){c.classList.remove('hover');r.classList.remove('hover')});
   });
@@ -1302,7 +555,7 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
   var io=new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})
   },{threshold:.12,rootMargin:'0px 0px -60px 0px'});
-  document.querySelectorAll('.reveal,.rv-h,.rv-img,.rv-zoom,.rv-stagger').forEach(function(el){io.observe(el)});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
 })();
 
 // Progress bar
@@ -1344,13 +597,51 @@ html.js .rv-stagger.visible > * { opacity: 1; transform: translateY(0); }
   });
 })();
 
-// FAQ
-function toggleFaq(el){
-  var item=el.parentElement;
-  var wasOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});
-  if(!wasOpen)item.classList.add('open');
-}
+// Price finder: every figure here is also in the price table on this page
+(function(){
+  var f=document.getElementById('finder'); if(!f)return;
+  var T={
+    transfer:{label:'Route',unit:'whole car, one way',g:{
+      'From Nice airport':[['Nice airport to Cannes',130],['Nice airport to Monaco',150],['Nice airport to Antibes',120],['Nice airport to Nice city',60],['Nice airport to Menton',170],['Nice airport to Saint-Tropez',375],['Nice airport to Isola 2000, Auron or Valberg',350]],
+      'From Cannes':[['Cannes to Nice airport',130],['Cannes to Monaco',240],['Cannes to Saint-Tropez',310],['Cannes to Antibes',90],['Cannes to Isola 2000, Auron or Valberg',350]],
+      'From Monaco':[['Monaco to Nice airport',150],['Monaco to Cannes',240],['Monaco to Saint-Tropez',550]],
+      'From Saint-Tropez':[['Saint-Tropez to Nice airport',375],['Saint-Tropez to Cannes',310],['Saint-Tropez to Monaco',550]]}},
+    day:{label:'Day',unit:'whole car',g:{
+      'This winter':[['Mimosa hills, half a day',400],['Mimosa hills, full day',800],['A day on the snow from Nice or Cannes',600]],
+      'All year':[['Nice, Eze and Monaco',800],['Cannes, Antibes and Saint-Paul-de-Vence',800],['Grasse, Gourdon and Tourrettes',800]]}},
+    ship:{label:'Route',unit:'whole car',g:{
+      'Villefranche':[['Nice, Eze and Monaco',800],['Cannes, Antibes, Saint-Paul',800],['Grasse, Gourdon, Tourrettes',800]],
+      'Cannes port':[['Nice, Eze and Monaco',800],['Cannes, Antibes, Saint-Paul',800],['Grasse, Gourdon, Tourrettes',800]]}},
+    hour:{label:'Hours',unit:'whole car',g:{
+      'Car with driver':[['Three hours with driver',300],['Four hours with driver',400],['Five hours with driver',500],['Six hours with driver',600],['Eight hours with driver',800]]}}
+  };
+  var sel=f.querySelector('select'),lab=document.getElementById('fLabel'),price=document.getElementById('fPrice'),
+      unit=document.getElementById('fUnit'),date=f.querySelector('input[type=date]'),wa=document.getElementById('fWa'),fm=document.getElementById('fForm');
+  var d=new Date();date.min=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  function kind(){return f.querySelector('input[name=kind]:checked').value}
+  function fill(){
+    var t=T[kind()],n=['transfer','day','ship','hour'].indexOf(kind());f.querySelector('.seg i').style.transform='translateX('+n*100+'%)';lab.textContent=t.label;unit.textContent=t.unit+', up to 7';sel.innerHTML='';
+    Object.keys(t.g).forEach(function(n){
+      var o=document.createElement('optgroup');o.label=n;
+      t.g[n].forEach(function(r){var p=document.createElement('option');p.value=r[1];p.textContent=r[0];o.appendChild(p)});
+      sel.appendChild(o);
+    });
+    show();
+  }
+  function show(){
+    var o=sel.options[sel.selectedIndex],port=kind()==='ship'?o.parentNode.label:'',name=(port?'Ship at '+port.replace(' port','')+': ':'')+o.text,eur='\u20AC'+sel.value,
+        when=date.value?new Date(date.value+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'}):'';
+    if(port)lab.textContent=port;
+    price.textContent=eur;
+    price.classList.remove('tick');void price.offsetWidth;price.classList.add('tick');
+    var line=name+', '+eur+' for the vehicle.';
+    wa.href='https://wa.me/33669962272?text='+encodeURIComponent('Hello, I would like to ask about: '+line+'\nDate: '+when+'\nPassengers: ')+'&utm_source=site&utm_medium=whatsapp&utm_campaign=home-price';
+    fm.setAttribute('href','/book?trip='+encodeURIComponent(line)+(date.value?'&date='+encodeURIComponent(when):''));
+  }
+  f.addEventListener('change',function(e){e.target.name==='kind'?fill():show()});
+  f.addEventListener('submit',function(e){e.preventDefault()});
+  fill();f.hidden=false;
+})();
 </script>
 
 <!-- ═══════════════════════════════════════════════════════════
@@ -1364,6 +655,6 @@ function toggleFaq(el){
 {"@context": "https://schema.org", "@type": "VideoObject", "name": "Spéracèdes: a village in the hills behind Grasse", "description": "The village of Spéracèdes in the hills behind Grasse, seen over olive trees, with the lake of Saint-Cassien on the horizon. Filmed in December 2026.", "thumbnailUrl": "https://rivierajourneys.fr/photos/speracedes-village-grasse-hills-saint-cassien-lake-december-2026-poster.jpg", "contentUrl": "https://rivierajourneys.fr/video/speracedes-village-grasse-hills-saint-cassien-lake-december-2026-sound.mp4", "uploadDate": "2026-12-28T12:00:00+01:00", "duration": "PT18S", "publisher": {"@id": "https://rivierajourneys.fr/#organization"}}
 </script>
 
-<script src="/nav.js?v=20261228b" defer></script>
+<script src="/nav.js?v=20270101" defer></script>
 </body>
 </html>

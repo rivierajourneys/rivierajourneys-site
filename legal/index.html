@@ -6,6 +6,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F6F5F2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Analytics + Cookie Consent (Consent Mode v2) -->
 <script src="/cookie-consent.js?v=20261228" defer></script>
@@ -20,24 +21,21 @@
 <meta property="og:site_name" content="Riviera Journeys">
 <meta name="robots" content="noindex, follow">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Cormorant+SC:wght@300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bone:   #FDFAF6;
-  --bone2:  #F7F3ED;
-  --parch:  #EAE3D7;
-  --sand:   #C4AA82;
-  --stone:  #8C8880;
-  --slate:  #3D3D38;
-  --warm:   #1C1C1A;
-  --terra:  #A86543;
-  --deep:   #2B2B27;
-  --serif:  'Cormorant Garamond', Georgia, serif;
-  --sc:     'Cormorant SC', Georgia, serif;
-  --sans:   'Jost', sans-serif;
+  --bone:   #FFFFFF;
+  --bone2:  #F6F5F2;
+  --parch:  #E6E4DF;
+  --sand:   #4D6570;
+  --stone:#66645F;
+  --slate:  #3B3A37;
+  --warm:   #17181A;
+  --terra:  #13465B;
+  --deep:   #232528;
+  --serif:ui-serif,'New York','RJ Serif',Georgia,serif;
+  --sc:-apple-system,BlinkMacSystemFont,'RJ Inter',system-ui,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,'RJ Inter',system-ui,sans-serif;
   --ease:   cubic-bezier(0.25, 0.46, 0.45, 0.94);
   --slow:   cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -48,7 +46,7 @@ body {
   background: var(--bone);
   color: var(--slate);
   font-family: var(--sans);
-  font-weight: 300;
+  font-weight:400;
   font-size: 16px;
   line-height: 1.7;
   cursor: none;
@@ -92,10 +90,10 @@ a:hover { opacity: .7; }
 }
 .page-header-overline {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size:14px;
   font-weight: 500;
-  letter-spacing: .24em;
-  text-transform: uppercase;
+  letter-spacing:0;
+  text-transform:none;
   color: var(--sand);
   display: flex;
   align-items: center;
@@ -108,19 +106,19 @@ a:hover { opacity: .7; }
 }
 .page-header h1 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight:400;
   font-size: clamp(36px, 4.5vw, 60px);
   color: var(--warm);
   line-height: 1.08;
   margin-bottom: 20px;
 }
-.page-header h1 em { font-style: italic; }
+.page-header h1 em { font-style:normal; }
 .page-header .subtitle {
   font-family: var(--sans);
-  font-size: 13px;
-  font-weight: 300;
+  font-size:15px;
+  font-weight:400;
   color: var(--stone);
-  letter-spacing: .04em;
+  letter-spacing:0;
 }
 
 /* CONTENT */
@@ -139,7 +137,7 @@ a:hover { opacity: .7; }
 .brand-callout p {
   font-family: var(--serif);
   font-size: 18px;
-  font-weight: 300;
+  font-weight:400;
   line-height: 1.65;
   color: var(--warm);
 }
@@ -159,10 +157,10 @@ a:hover { opacity: .7; }
 }
 .legal-section h2 {
   font-family: var(--sc);
-  font-size: 10px;
-  font-weight: 300;
-  letter-spacing: .24em;
-  text-transform: uppercase;
+  font-size:14px;
+  font-weight:400;
+  letter-spacing:0;
+  text-transform:none;
   color: var(--sand);
   margin-bottom: 24px;
 }
@@ -180,16 +178,16 @@ a:hover { opacity: .7; }
 }
 .legal-table td {
   padding: 12px 0;
-  font-size: 14px;
-  font-weight: 300;
+  font-size:15px;
+  font-weight:400;
   vertical-align: top;
 }
 .legal-table td:first-child {
   color: var(--stone);
   width: 220px;
   padding-right: 24px;
-  font-size: 13px;
-  letter-spacing: .03em;
+  font-size:15px;
+  letter-spacing:0;
 }
 .legal-table td:last-child {
   color: var(--slate);
@@ -197,8 +195,8 @@ a:hover { opacity: .7; }
 
 /* BODY TEXT */
 .legal-body p {
-  font-size: 14px;
-  font-weight: 300;
+  font-size:15px;
+  font-weight:400;
   color: var(--slate);
   line-height: 1.85;
   margin-bottom: 16px;
@@ -209,7 +207,7 @@ a:hover { opacity: .7; }
 footer {
   background: var(--warm);
   padding: 72px 72px 48px;
-  border-top: .5px solid rgba(196,170,130,.1);
+  border-top: .5px solid rgba(102,100,95,.1);
 }
 .footer-grid {
   display: grid;
@@ -221,51 +219,51 @@ footer {
 .footer-logo {
   font-family: var(--sc);
   font-size: 20px;
-  font-weight: 300;
-  letter-spacing: .14em;
+  font-weight:400;
+  letter-spacing:0;
   color: var(--bone2);
 }
 .footer-rule { width: 32px; height: .5px; background: var(--sand); }
 .footer-tagline {
   font-family: var(--serif);
   font-size: 17px;
-  font-weight: 300;
-  font-style: italic;
-  color: rgba(247,243,237,.55);
+  font-weight:400;
+  font-style:normal;
+  color: rgba(246,245,242,.55);
   line-height: 1.5;
 }
 .footer-desc {
   font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 300;
-  color: rgba(196,170,130,.5);
+  font-size:15px;
+  font-weight:400;
+  color: rgba(102,100,95,.5);
   line-height: 1.8;
   max-width: 280px;
 }
 .footer-col-title {
   font-family: var(--sans);
-  font-size: 9px;
+  font-size:14px;
   font-weight: 500;
-  letter-spacing: .2em;
-  text-transform: uppercase;
+  letter-spacing:0;
+  text-transform:none;
   color: var(--sand);
   margin-bottom: 20px;
   padding-bottom: 12px;
-  border-bottom: .5px solid rgba(196,170,130,.15);
+  border-bottom: .5px solid rgba(102,100,95,.15);
 }
 .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .footer-links a {
   font-family: var(--sans);
-  font-size: 12px;
-  font-weight: 300;
-  color: rgba(247,243,237,.45);
-  letter-spacing: .04em;
+  font-size:15px;
+  font-weight:400;
+  color: rgba(246,245,242,.45);
+  letter-spacing:0;
   transition: color .3s, padding-left .3s;
   display: block;
 }
-.footer-links a:hover { color: rgba(247,243,237,.8); padding-left: 6px; }
+.footer-links a:hover { color: rgba(246,245,242,.8); padding-left: 6px; }
 .footer-bottom {
-  border-top: .5px solid rgba(196,170,130,.1);
+  border-top: .5px solid rgba(102,100,95,.1);
   padding-top: 28px;
   display: flex;
   justify-content: space-between;
@@ -273,21 +271,21 @@ footer {
 }
 .footer-copy {
   font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 300;
-  color: rgba(196,170,130,.3);
-  letter-spacing: .06em;
+  font-size:14px;
+  font-weight:400;
+  color: rgba(102,100,95,.3);
+  letter-spacing:0;
 }
 .footer-legal { display: flex; gap: 24px; }
 .footer-legal a {
   font-family: var(--sans);
-  font-size: 10px;
-  font-weight: 300;
-  color: rgba(196,170,130,.3);
-  letter-spacing: .06em;
+  font-size:14px;
+  font-weight:400;
+  color: rgba(102,100,95,.3);
+  letter-spacing:0;
   transition: color .3s;
 }
-.footer-legal a:hover { color: rgba(196,170,130,.6); }
+.footer-legal a:hover { color: rgba(102,100,95,.6); }
 
 @media (max-width: 768px) {
   .page-header { padding: 100px 24px 48px; }
@@ -298,6 +296,7 @@ footer {
   .footer-bottom { flex-direction: column; gap: 16px; align-items: flex-start; }
 }
 </style>
+<link rel="stylesheet" href="/nav.css?v=20270101">
 </head>
 <body>
 
@@ -509,7 +508,7 @@ footer {
   },{passive:true});
 })();
 </script>
-<script src="/nav.js?v=20261228b" defer></script>
+<script src="/nav.js?v=20270101" defer></script>
 
 </body>
 </html>

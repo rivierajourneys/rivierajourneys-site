@@ -6,21 +6,19 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#F6F5F2">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <!-- Analytics + Cookie Consent (Consent Mode v2) -->
 <script src="/cookie-consent.js?v=20261228" defer></script>
 <title>Book a Transfer | Riviera Journeys</title>
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,300&family=Cormorant+SC:wght@300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bone:#FDFAF6;--bone2:#F7F3ED;--parch:#EAE3D7;--sand:#C4AA82;
-  --stone:#8C8880;--slate:#3D3D38;--warm:#1C1C1A;--terra:#A86543;--deep:#2B2B27;
-  --serif:'Cormorant Garamond',Georgia,serif;
-  --sc:'Cormorant SC',Georgia,serif;
-  --sans:'Jost',sans-serif;
+  --bone:#FFFFFF;--bone2:#F6F5F2;--parch:#E6E4DF;--sand:#4D6570;
+  --stone:#66645F;--slate:#3B3A37;--warm:#17181A;--terra:#13465B;--deep:#232528;
+  --serif:ui-serif,'New York','RJ Serif',Georgia,serif;
+  --sc:-apple-system,BlinkMacSystemFont,'RJ Inter',system-ui,sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,'RJ Inter',system-ui,sans-serif;
   --slow:cubic-bezier(0.16,1,0.3,1);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -36,20 +34,20 @@ body{
 /* ── HEADER ── */
 .card-header{padding-bottom:32px}
 .kicker{
-  font-family:var(--sans);font-size:10px;font-weight:500;
-  letter-spacing:.26em;text-transform:uppercase;
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  letter-spacing:0;text-transform:none;
   color:var(--terra);
   display:flex;align-items:center;gap:12px;margin-bottom:20px;
 }
 .kicker::before{content:'';width:24px;height:.5px;background:var(--terra);display:block}
 .panel-h{
   font-family:var(--serif);font-size:clamp(30px,4vw,42px);
-  font-weight:300;color:var(--warm);line-height:1.06;
+  font-weight:400;color:var(--warm);line-height:1.06;
   margin-bottom:12px;
 }
-.panel-h em{font-style:italic;color:rgba(28,28,26,.28)}
+.panel-h em{font-style:normal;color:rgba(23,24,26,.28)}
 .panel-sub{
-  font-family:var(--sans);font-size:14px;font-weight:400;
+  font-family:var(--sans);font-size:15px;font-weight:400;
   color:var(--stone);line-height:1.75;
 }
 .divider{height:.5px;background:var(--parch);margin:28px 0}
@@ -58,10 +56,10 @@ body{
 .field{display:flex;flex-direction:column;gap:8px;margin-bottom:22px}
 .field:last-of-type{margin-bottom:0}
 .field label{
-  font-family:var(--sans);font-size:10px;font-weight:500;
-  letter-spacing:.22em;text-transform:uppercase;color:var(--slate);
+  font-family:var(--sans);font-size:14px;font-weight:500;
+  letter-spacing:0;text-transform:none;color:var(--slate);
 }
-.opt{font-weight:400;opacity:.5;letter-spacing:.02em;text-transform:none;font-size:9px}
+.opt{font-weight:400;opacity:.5;letter-spacing:.02em;text-transform:none;font-size:14px}
 .field input,.field select,.field textarea{
   font-family:var(--sans);font-size:15px;font-weight:400;
   color:var(--warm);background:var(--bone2);
@@ -70,7 +68,7 @@ body{
   transition:border-color .3s,background .3s;width:100%;
   border-radius:0;-webkit-appearance:none;appearance:none;
 }
-.field input::placeholder,.field textarea::placeholder{color:var(--sand);opacity:.55;font-weight:300}
+.field input::placeholder,.field textarea::placeholder{color:var(--sand);opacity:.55;font-weight:400}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--sand);background:#fff}
 .field input.error,.field select.error{border-color:var(--terra)}
 .field input[type="date"],.field input[type="time"]{color-scheme:light;accent-color:var(--sand)}
@@ -81,12 +79,12 @@ body{
 }
 .field select{
   cursor:pointer;
-  background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%238C8880' stroke-width='.8'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%2366645F' stroke-width='.8'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:right 14px center;padding-right:32px;
 }
 .field select option{background:var(--bone);color:var(--warm)}
-.field textarea{resize:none;height:72px;line-height:1.65;font-size:14px}
-.field-note{font-family:var(--sans);font-size:11px;font-weight:400;color:var(--stone);margin-top:2px;line-height:1.55}
+.field textarea{resize:none;height:72px;line-height:1.65;font-size:15px}
+.field-note{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--stone);margin-top:2px;line-height:1.55}
 
 .row-2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .row-3{display:grid;grid-template-columns:2fr 130px 100px;gap:20px;align-items:end}
@@ -99,21 +97,21 @@ body{
   border-top:.5px solid var(--parch);
 }
 .cta-note{
-  grid-column:1/-1;font-family:var(--sans);font-size:11px;font-weight:400;
-  color:var(--stone);text-align:center;margin-top:8px;line-height:1.5;letter-spacing:.04em;
+  grid-column:1/-1;font-family:var(--sans);font-size:14px;font-weight:400;
+  color:var(--stone);text-align:center;margin-top:8px;line-height:1.5;letter-spacing:0;
 }
 .btn-submit{
-  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;
   color:var(--bone);background:var(--terra);padding:16px 12px;border:none;cursor:pointer;
   position:relative;overflow:hidden;transition:background .3s,letter-spacing .4s;
   display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
 }
-.btn-submit:hover{background:#7E4B32;letter-spacing:.24em}
+.btn-submit:hover{background:#0C2F3E;letter-spacing:0}
 .btn-submit:disabled{opacity:.4;cursor:not-allowed}
 .btn-submit svg{transition:transform .3s}
 .btn-submit:hover svg{transform:translateX(3px)}
 .btn-wa{
-  font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;
+  font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;
   color:var(--warm);background:transparent;border:.5px solid var(--warm);
   padding:16px 12px;cursor:pointer;position:relative;overflow:hidden;transition:all .3s;
   display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;width:100%;
@@ -124,8 +122,8 @@ body{
   display:none;flex-direction:column;align-items:center;
   justify-content:center;padding:56px 0;text-align:center;
 }
-.success-state h3{font-family:var(--serif);font-size:32px;font-weight:300;color:var(--warm);margin-bottom:12px}
-.success-state p{font-family:var(--sans);font-size:14px;font-weight:400;color:var(--stone);line-height:1.8}
+.success-state h3{font-family:var(--serif);font-size:32px;font-weight:400;color:var(--warm);margin-bottom:12px}
+.success-state p{font-family:var(--sans);font-size:15px;font-weight:400;color:var(--stone);line-height:1.8}
 
 /* ── CLOSE ── */
 .card{position:relative}
@@ -146,6 +144,7 @@ body{
   .cta-row{grid-template-columns:1fr}
 }
 </style>
+<link rel="stylesheet" href="/nav.css?v=20270101">
 </head>
 <body>
 <div class="card">
@@ -245,6 +244,6 @@ var form=document.getElementById('form'),btn=document.getElementById('submitBtn'
 var srcEl=form&&form.querySelector('input[name="Source page"]');if(srcEl)srcEl.value=location.href;
 if(form){form.addEventListener('submit',function(e){e.preventDefault();var req=form.querySelectorAll('[required]'),ok=true;req.forEach(function(el){el.classList.remove('error');if(!el.value.trim()){el.classList.add('error');ok=false;}});if(!ok)return;btn.querySelector('span').textContent='Sending\u2026';btn.disabled=true;fetch(form.action,{method:'POST',body:new FormData(form),headers:{Accept:'application/json'}}).then(function(r){if(r.ok){form.style.display='none';document.getElementById('success').style.display='flex';}else{btn.querySelector('span').textContent='Request Transfer';btn.disabled=false;alert('Please WhatsApp us: +33 6 69 96 22 72');}}).catch(function(){btn.querySelector('span').textContent='Request Transfer';btn.disabled=false;alert('Please WhatsApp us: +33 6 69 96 22 72');});})}
 </script>
-<script src="/nav.js?v=20261228b" defer></script>
+<script src="/nav.js?v=20270101" defer></script>
 </body>
 </html>
