@@ -426,3 +426,8 @@ html #rj-consent .rj-c-body a{color:var(--terra)!important;border-color:currentC
 }
 @media(prefers-reduced-transparency:reduce){html body .nav,html body .rj-mbar{background:var(--bone)!important}}
 @media(prefers-reduced-motion:reduce){html body *,html body *::before,html body *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Answer line under a question heading */
+html body .q-lead{font-family:var(--body,var(--sans));font-size:18px;line-height:1.6;color:var(--slate);max-width:38em;margin:14px 0 32px;text-wrap:pretty}
+html body h2:has(+ .q-lead){margin-bottom:0!important}
+html body h2 + .meeting-inner{margin-top:32px!important}

@@ -26,25 +26,25 @@
   <!-- ── Hubs ───────────────────────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/tours</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/shore-excursions</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/corporate</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -77,7 +77,7 @@
 
   <url>
     <loc>https://rivierajourneys.fr/multi-day</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -85,7 +85,7 @@
   <!-- ── Tours from Nice ────────────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/tours/nice</loc>
-    <lastmod>2026-08-04</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -117,7 +117,7 @@
   <!-- ── Shore Excursions from Cannes ───────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/shore-excursions/cannes</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -143,7 +143,7 @@
   <!-- ── Shore Excursions from Villefranche ─────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/shore-excursions/villefranche</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -169,97 +169,97 @@
   <!-- ── Transfers ──────────────────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/transfers/nice-airport-cannes</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/nice-airport-monaco</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/nice-airport-antibes</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/nice-airport-isola-2000</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/cannes-isola-2000</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/nice-airport-saint-tropez</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/cannes-nice-airport</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/cannes-monaco</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/cannes-saint-tropez</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/cannes-antibes</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/monaco-nice-airport</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/monaco-cannes</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/monaco-saint-tropez</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/saint-tropez-nice-airport</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/saint-tropez-cannes</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/transfers/saint-tropez-monaco</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -267,25 +267,25 @@
   <!-- ── Corporate ──────────────────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/corporate/festival</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/corporate/mipim-transfers</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/corporate/lions</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/corporate/monaco</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -293,13 +293,13 @@
   <!-- ── Cruise Schedules ───────────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/villefranche-cruise-schedule</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/cannes-cruise-schedule</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -307,37 +307,37 @@
   <!-- ── Editorial / Roadbook ───────────────────────────── -->
   <url>
     <loc>https://rivierajourneys.fr/editorial</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/villefranche-cruise-port-guide</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/cannes-cruise-port-guide</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/nice-eze-monaco-one-day</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/book-direct</loc>
-    <lastmod>2026-09-01</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/cannes-congress-calendar-2027</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -349,20 +349,20 @@
   </url>
   <url>
     <loc>https://rivierajourneys.fr/editorial/ski-day-from-nice-cannes</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://rivierajourneys.fr/about</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://rivierajourneys.fr/chauffeur-service</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
