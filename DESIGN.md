@@ -8,7 +8,7 @@ Almost every guest opens the site on an iPhone, and every photograph on it was t
 
 ## Rules
 
-1. **Photographs stay as taken.** No shade, gradient, grain, filter or text over them. Words stand underneath.
+1. **Photographs stay as taken.** No shade, gradient, grain, filter or text over them. The photograph at the top of a page is shown whole, never cropped, and starts below the menu. Words stand underneath.
 2. **Two voices.** New York (`ui-serif`) for headings, prices and guests' words. San Francisco (`-apple-system`) for everything a guest reads or taps. Both are already on the iPhone. Newsreader and Inter, in `/fonts/`, load only on other devices.
 3. **No weight above 500.** Headings are 400.
 4. **One accent.** The deep sea in our photograph of Antibes, for buttons, links and labels. Colour comes from the photographs.
@@ -27,7 +27,7 @@ Almost every guest opens the site on an iPhone, and every photograph on it was t
 | Quiet text | `#66645F` | `--stone` |
 | Accent | `#13465B` | `--terra` (old name kept) |
 
-Radius: 32px hero, 28px card, 22px inner photograph, capsule for buttons. Running text 17px.
+Radius: 28px hero (22px on a phone), 28px card, 22px inner photograph, capsule for buttons. Running text 17px.
 
 ## Where it lives
 
