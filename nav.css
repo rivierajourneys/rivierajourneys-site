@@ -204,7 +204,7 @@ html body .mob-sub li a{font-family:var(--sys);font-size:16px;font-weight:400;le
 html body .mobile-menu-cta{align-self:stretch;text-align:center;margin-top:20px;border-radius:27px;background:var(--terra);color:#fff;font-family:var(--sys);font-size:17px;font-weight:500;letter-spacing:-.01em;text-transform:none;padding:16px}
 
 /* ── Hero: the photograph as taken, then the words ── */
-html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp,.hero-nophoto){display:flex!important;flex-direction:column;position:relative;height:auto!important;min-height:0!important;background:transparent!important;overflow:visible!important;padding:88px 24px 0!important;max-width:1680px;margin:0 auto;--hw:max(720px,min(100%,108vh))}
+html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp,.hero-nophoto){display:flex!important;flex-direction:column;position:relative;height:auto!important;min-height:0!important;background:transparent!important;overflow:visible!important;padding:88px 24px 0!important;max-width:1680px;margin:0 auto;--hw:100%}
 html body .hub-hero::before,html body .hub-hero::after,html body .hero-nophoto::before,html body .hero-nophoto::after{display:none!important}
 html body :is(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg),html body .hub-hero>img{position:relative!important;inset:auto!important;width:var(--hw)!important;max-width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0 auto!important;border-radius:28px;overflow:hidden;background:var(--parch)!important;opacity:1!important;object-fit:contain;animation:none!important;transform:none!important}
 html body :is(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg) img{display:block;position:static!important;width:100%!important;height:auto!important;min-height:0!important;object-fit:contain;opacity:1!important;filter:none!important;animation:none!important;transform:none!important}
@@ -393,16 +393,22 @@ html #rj-consent .rj-c-btn--accept{background:var(--terra)!important;color:#fff!
 html #rj-consent .rj-c-body a{color:var(--terra)!important;border-color:currentColor!important}
 
 @media(min-width:769px){
-  html body .page-hero:has(img[width="1300"][height="1100"]){--hw:max(640px,min(100%,76vh))}
-  html:has(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg,.hub-hero) body :is(.bc-bar,.hub-bc,.breadcrumb-bar){box-sizing:border-box;width:max(720px,min(100% - 48px,108vh))!important;max-width:1632px!important;margin-left:auto!important;margin-right:auto!important;padding-left:0!important;padding-right:0!important}
-  html:has(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg,.hub-hero) body :is(.bc-bar,.hub-bc,.breadcrumb-bar)>*{max-width:none!important;margin-left:0!important;padding-left:0!important}
-  html:has(.page-hero img[width="1300"][height="1100"]) body .breadcrumb-bar{width:max(640px,min(100% - 48px,76vh))!important}
-}
-@media(min-width:769px){
   html #rj-consent{display:flex;align-items:center;gap:22px;width:auto!important;max-width:calc(100% - 48px)!important;padding:10px 12px 10px 22px!important;border-radius:32px!important}
   html #rj-consent .rj-c-headline{display:none}
   html #rj-consent .rj-c-body{margin:0!important}
   html #rj-consent .rj-c-actions{flex-wrap:nowrap!important;gap:4px!important}
+}
+
+/* ── Wide screens: words on the left, the whole photograph on the right ── */
+@media(min-width:1100px){
+  html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp){display:grid!important;grid-template-columns:minmax(400px,33fr) minmax(0,67fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:48px;max-width:1920px!important;padding:92px 24px 0!important}
+  html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp)>:is(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg,.hub-hero>img){grid-column:2;grid-row:1/-1;align-self:center;justify-self:end;width:min(100%,(100svh - 116px)*var(--ar,1.5))!important;margin:0!important}
+  html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp)>:is(.hero-title-block,.hero-content,.page-hero-content,.page--content,.hub-hero-content){grid-column:1;grid-row:2;padding:0 0 0 22px!important}
+  html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp)>.hero-actions-block{grid-column:1;grid-row:3;padding:18px 0 0 22px!important}
+  html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp)>:is(.hero-credit,.page-hero-credit,.page--credit){grid-column:1;grid-row:4;padding:0 0 0 22px!important}
+  html body :is(.hero,.page-hero,[class="page-"],.hub-hero,.hero-photo-corp) h1{font-size:clamp(38px,3.35vw,60px)!important;line-height:1.05!important}
+  html:has(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg,.hub-hero) body :is(.bc-bar,.hub-bc,.breadcrumb-bar){box-sizing:border-box;max-width:1920px!important;margin-left:auto!important;margin-right:auto!important;padding-left:46px!important;padding-right:46px!important}
+  html:has(.hero-photo,.page-hero-img,.page--img,.hero-photo-bg,.hub-hero) body :is(.bc-bar,.hub-bc,.breadcrumb-bar)>*{max-width:none!important;margin-left:0!important;padding-left:0!important}
 }
 
 /* ── Phones ── */
